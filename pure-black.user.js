@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Pure Black — Adaptive Dark Theme
 // @namespace    https://pure-black.local/
-// @version      1.0.0
-// @description  Dynamically converts unwanted page colors to absolute #000000 while preserving media, brand accents, native dark themes, and controls.
+// @version      2.0.0
+// @description  Dynamically converts unwanted page colors to a dark palette (pure #000000 by default) while preserving media, brand accents, native dark themes, and controls.
 // @author       Pure Black
 // @license      MIT
 // @match        *://*/*
@@ -37,58 +37,415 @@
     catch (_) { return window; }
   })();
 
-  const VERSION = '1.0.0';
+  const VERSION = '2.0.0';
   const PREFIX = 'data-pb-';
   const STYLE_ID = 'pure-black-theme-style';
-  const CONFIG_KEY = 'pure-black-config-v1';
+  const LEGACY_CONFIG_KEY = 'pure-black-config-v1';
+  const CONFIG_KEY = 'pure-black-settings-v2';
+  const DEFAULT_SHORTCUT = 'Alt+Shift+B';
   const BLACK = { r: 0, g: 0, b: 0, a: 1 };
   const WHITE = { r: 1, g: 1, b: 1, a: 1 };
   const LIGHT_TEXT = '#f2f2f2';
   const MUTED_BORDER = 'rgba(255,255,255,0.16)';
 
   // ---------------------------------------------------------------------------
-  // Configuration
+  // Settings, presets and storage
   // ---------------------------------------------------------------------------
-  const DEFAULT_CONFIG = { mode: 'auto', disabledHosts: [] };
+  const PRESET_DEFINITIONS = {
+    'pure-black': {
+      label: 'Pure Black', tagline: 'Absolute #000 surfaces with crisp contrast.',
+      colors: { bg: '#000000', surface: '#000000', text: '#f2f2f2', secondaryText: '#b0b0b0', border: MUTED_BORDER, accent: '#0d6efd' },
+      derived: { soft: '#d9d9d9', dim: '#969696' }
+    },
+    'amoled': {
+      label: 'AMOLED', tagline: 'True black dominance for OLED panels with carefully tuned contrast.',
+      colors: { bg: '#000000', surface: '#060606', text: '#f5f5f5', secondaryText: '#bdbdbd', border: 'rgba(255,255,255,0.2)', accent: '#4d8dff' }
+    },
+    'midnight': {
+      label: 'Midnight', tagline: 'Deep navy-ink surfaces with calm blue-tinted neutrals.',
+      colors: { bg: '#0b1220', surface: '#111b30', text: '#e8eefc', secondaryText: '#aebdd8', border: '#2b3a57', accent: '#6ea8fe' }
+    },
+    'dim': {
+      label: 'Dim', tagline: 'Low-glare charcoal surfaces for long sessions.',
+      colors: { bg: '#121212', surface: '#1b1b1b', text: '#e8e8e8', secondaryText: '#b8b8b8', border: '#343434', accent: '#7aa2f7' }
+    }
+  };
+  const COLOR_FIELDS = ['bg', 'surface', 'text', 'secondaryText', 'border', 'accent'];
+  const DEFAULT_CUSTOM_COLORS = {
+    bg: '#000000', surface: '#000000', text: '#f2f2f2', secondaryText: '#b0b0b0', border: MUTED_BORDER, accent: '#0d6efd'
+  };
+  const DEFAULT_CONFIG = {
+    version: 2, enabled: true, mode: 'auto', disabledHosts: [], preset: 'pure-black',
+    customColors: DEFAULT_CUSTOM_COLORS, excludedSelectors: [], shortcut: DEFAULT_SHORTCUT,
+    floatingButton: true, debug: false
+  };
+  let colorProbe = null;
   let config = loadConfig();
+  let activePalette = resolvePalette(config);
 
-  function loadConfig() {
-    let raw;
-    try {
-      raw = typeof GM_getValue === 'function' ? GM_getValue(CONFIG_KEY, null)
-        : pageWindow.localStorage.getItem(CONFIG_KEY);
-    } catch (_) { raw = null; }
-    if (typeof raw === 'string') { try { raw = JSON.parse(raw); } catch (_) { raw = null; } }
-    const out = Object.assign({}, DEFAULT_CONFIG, raw && typeof raw === 'object' ? raw : {});
-    if (!Array.isArray(out.disabledHosts)) out.disabledHosts = [];
-    if (!/^(auto|blackout|off)$/.test(out.mode)) out.mode = 'auto';
+  function cloneJson(value) {
+    try { return JSON.parse(JSON.stringify(value)); } catch (_) { return null; }
+  }
+  function uniqueStrings(list) {
+    const seen = new Set(), out = [];
+    for (const value of list) { const text = String(value == null ? '' : value).trim(); if (text && !seen.has(text)) { seen.add(text); out.push(text); } }
     return out;
   }
-
-  function saveConfig() {
-    const raw = JSON.stringify(config);
+  function storageGet(key, fallback) {
     try {
-      if (typeof GM_setValue === 'function') GM_setValue(CONFIG_KEY, raw);
-      else pageWindow.localStorage.setItem(CONFIG_KEY, raw);
-    } catch (_) { /* storage is optional */ }
+      if (typeof GM_getValue === 'function') { const v = GM_getValue(key, fallback); return v == null ? fallback : v; }
+      const v = pageWindow.localStorage.getItem(key);
+      return v == null ? fallback : v;
+    } catch (_) { return fallback; }
+  }
+  function storageSet(key, raw) {
+    if (typeof GM_setValue === 'function') GM_setValue(key, raw);
+    else pageWindow.localStorage.setItem(key, raw);
+  }
+  function readStoredJson(key) {
+    let raw = storageGet(key, null);
+    if (typeof raw === 'string') { try { raw = JSON.parse(raw); } catch (_) { return null; } }
+    return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : null;
+  }
+
+  function loadConfig() {
+    const storedV2 = readStoredJson(CONFIG_KEY);
+    const legacy = storedV2 ? null : readStoredJson(LEGACY_CONFIG_KEY);
+    const normalized = normalizeSettings(storedV2 || legacy || {});
+    if (!storedV2 && legacy) {
+      // Migrate once from the v1 key; all future writes use the v2 schema.
+      try { storageSet(CONFIG_KEY, JSON.stringify(normalized)); } catch (_) { /* storage may be unavailable */ }
+    }
+    return normalized;
+  }
+  function saveConfig() {
+    try { storageSet(CONFIG_KEY, JSON.stringify(config)); } catch (err) { recordDiagError('settings', err); }
+  }
+
+  function isValidColorValue(value) {
+    if (typeof value !== 'string') return false;
+    const s = value.trim();
+    if (/^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(s)) return true;
+    if (s === 'black' || s === 'white' || s === 'transparent') return true;
+    return /^(?:rgb|rgba|hsl|hsla|hwb|oklch|oklab|lab|lch|color)\([^)]+\)$/i.test(s) && !!parseColor(s);
+  }
+  function isValidSelectorText(selector) {
+    if (typeof selector !== 'string' || !selector.trim()) return false;
+    const s = selector.trim();
+    try {
+      if (typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && !CSS.supports('selector(' + s + ')')) return false;
+    } catch (_) { return false; }
+    try { document.createDocumentFragment().querySelector(s); return true; } catch (_) { return false; }
+  }
+  function normalizeHostPattern(value) {
+    let text = String(value == null ? '' : value).trim().toLowerCase();
+    if (!text) return '';
+    if (text === '*') return '*';
+    if (/^[a-z][a-z0-9+.-]*:\/\//.test(text)) { try { text = new URL(text).hostname.toLowerCase(); } catch (_) { return ''; } }
+    else text = text.split('/')[0].split(':')[0];
+    if (text.startsWith('*.')) text = text.slice(2);
+    if (!text || !/^[a-z0-9.-]+$/.test(text) || text.includes('..')) return '';
+    return text;
+  }
+  function parseShortcut(value) {
+    if (typeof value !== 'string' || !value.trim()) return null;
+    const parts = value.split('+').map(part => part.trim()).filter(Boolean);
+    if (parts.length < 2) return null;
+    const keyRaw = parts.pop();
+    const mods = { ctrl: false, alt: false, shift: false, meta: false };
+    for (const raw of parts) {
+      const token = raw.toLowerCase();
+      if (token === 'ctrl' || token === 'control') mods.ctrl = true;
+      else if (token === 'alt' || token === 'option') mods.alt = true;
+      else if (token === 'shift') mods.shift = true;
+      else if (token === 'meta' || token === 'cmd' || token === 'command') mods.meta = true;
+      else return null;
+    }
+    const key = keyRaw.toLowerCase();
+    if (!key || !/^(?:[a-z0-9]|f(?:[1-9]|1[0-2])|space|enter|escape|tab|arrow(?:up|down|left|right)|home|end|pageup|pagedown|insert|delete|backspace)$/.test(key)) return null;
+    if (!mods.ctrl && !mods.alt && !mods.meta) return null;
+    mods.key = key;
+    return mods;
+  }
+  function normalizeShortcut(value) {
+    const mods = parseShortcut(value);
+    if (!mods) return '';
+    const parts = value.split('+').map(part => part.trim()).filter(Boolean);
+    const key = parts.pop().toLowerCase();
+    const tokens = [];
+    if (mods.ctrl) tokens.push('Ctrl');
+    if (mods.alt) tokens.push('Alt');
+    if (mods.shift) tokens.push('Shift');
+    if (mods.meta) tokens.push('Meta');
+    tokens.push(key.length === 1 ? key.toUpperCase() : key[0].toUpperCase() + key.slice(1));
+    return tokens.join('+');
+  }
+  function normalizeSettings(raw) {
+    const src = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    const out = cloneJson(DEFAULT_CONFIG);
+    out.enabled = src.enabled !== false;
+    out.mode = typeof src.mode === 'string' && /^(auto|blackout|off)$/.test(src.mode) ? src.mode : 'auto';
+    out.disabledHosts = Array.isArray(src.disabledHosts) ? uniqueStrings(src.disabledHosts.map(normalizeHostPattern).filter(Boolean)) : [];
+    out.preset = src.preset === 'custom' || Object.prototype.hasOwnProperty.call(PRESET_DEFINITIONS, src.preset) ? src.preset : 'pure-black';
+    const custom = src.customColors && typeof src.customColors === 'object' ? src.customColors : {};
+    for (const field of COLOR_FIELDS) {
+      if (isValidColorValue(custom[field])) out.customColors[field] = String(custom[field]).trim();
+    }
+    out.excludedSelectors = Array.isArray(src.excludedSelectors) ? uniqueStrings(src.excludedSelectors).filter(isValidSelectorText) : [];
+    out.shortcut = normalizeShortcut(src.shortcut) || DEFAULT_SHORTCUT;
+    out.floatingButton = src.floatingButton !== false;
+    out.debug = src.debug === true;
+    out.version = 2;
+    return out;
+  }
+  function resolvePalette(settings) {
+    const custom = settings.preset === 'custom';
+    const def = PRESET_DEFINITIONS[settings.preset] || PRESET_DEFINITIONS['pure-black'];
+    const base = custom ? Object.assign({}, DEFAULT_CUSTOM_COLORS, settings.customColors || {}) : def.colors;
+    const colors = {};
+    for (const field of COLOR_FIELDS) colors[field] = isValidColorValue(base[field]) ? base[field] : DEFAULT_CUSTOM_COLORS[field];
+    let soft = def.derived && def.derived.soft, dim = def.derived && def.derived.dim;
+    if (custom || !soft || !dim) {
+      const text = parseColor(colors.text) || WHITE, secondary = parseColor(colors.secondaryText) || WHITE, bg = parseColor(colors.bg) || BLACK;
+      soft = cssColor(mix(text, secondary, 0.35));
+      dim = cssColor(mix(secondary, bg, 0.3));
+    }
+    return {
+      id: settings.preset, custom, label: custom ? 'Custom' : def.label,
+      bg: colors.bg, surface: colors.surface, text: colors.text, soft, secondaryText: colors.secondaryText,
+      dim, border: colors.border, accent: colors.accent
+    };
+  }
+  function paletteSignature(palette) {
+    return [palette.id, palette.bg, palette.surface, palette.text, palette.soft, palette.secondaryText, palette.dim, palette.border, palette.accent].join('|');
   }
 
   const hostname = (() => { try { return location.hostname.toLowerCase(); } catch (_) { return ''; } })();
 
-  function hostMatches(pattern) {
+  function hostMatches(pattern, host) {
+    const target = host == null ? hostname : String(host).toLowerCase();
     pattern = String(pattern).trim().toLowerCase();
-    return pattern === '*' || pattern === hostname || hostname.endsWith('.' + pattern);
+    if (pattern.startsWith('*.')) pattern = pattern.slice(2);
+    return pattern === '*' || pattern === target || (!!pattern && target.endsWith('.' + pattern));
+  }
+  function isDisabledHere() {
+    return !config.enabled || config.mode === 'off' || config.disabledHosts.some(pattern => hostMatches(pattern));
   }
 
-  function isDisabledHere() {
-    return config.mode === 'off' || config.disabledHosts.some(hostMatches);
+  // ---------------------------------------------------------------------------
+  // ExclusionManager: attribute and selector based exclusions
+  // ---------------------------------------------------------------------------
+  const ExclusionManager = {
+    selectors: [], epoch: 0, cache: new WeakMap(),
+    setSelectors(list) {
+      const next = uniqueStrings(Array.isArray(list) ? list : []).filter(isValidSelectorText);
+      const changed = next.join('\n') !== this.selectors.join('\n');
+      if (changed) { this.selectors = next; this.epoch++; this.cache = new WeakMap(); }
+      return changed;
+    },
+    matches(el) {
+      if (!this.selectors.length || !el || el.nodeType !== 1) return false;
+      const cached = this.cache.get(el);
+      if (cached && cached.epoch === this.epoch) return cached.value;
+      let value = false;
+      for (const selector of this.selectors) {
+        try { if (el.matches(selector)) { value = true; break; } } catch (_) { /* ignore invalid runtime selector */ }
+      }
+      this.cache.set(el, { epoch: this.epoch, value });
+      return value;
+    },
+    allRoots() {
+      const roots = [document];
+      for (const record of rootRecords.values()) {
+        if (record.root && record.root.nodeType === 9) { if (!roots.includes(record.root)) roots.push(record.root); }
+        else if (record.root) roots.push(record.root);
+      }
+      return roots;
+    },
+    releaseMatches() {
+      if (!this.selectors.length) return 0;
+      let released = 0;
+      for (const root of this.allRoots()) {
+        for (const selector of this.selectors) {
+          let matches;
+          try { matches = root.querySelectorAll(selector); } catch (_) { continue; }
+          for (const el of matches) {
+            if (el && el.isConnected) { releaseSubtree(el); released++; }
+          }
+        }
+      }
+      return released;
+    }
+  };
+
+  // ---------------------------------------------------------------------------
+  // SiteCompatibility: host rules, frame discovery and compatibility notes
+  // ---------------------------------------------------------------------------
+  const SiteCompatibility = {
+    issues: new Map(), frames: { sameOrigin: 0, crossOrigin: 0, restricted: 0 },
+    noteIssue(key, message) {
+      let issue = this.issues.get(key);
+      if (!issue) {
+        issue = { id: key, message, count: 0, firstSeen: new Date().toISOString(), lastSeen: null };
+        this.issues.set(key, issue);
+        debugLog('compatibility', message);
+      }
+      issue.count++;
+      issue.lastSeen = new Date().toISOString();
+    },
+    getIssues() {
+      return Array.from(this.issues.values()).map(issue => Object.assign({}, issue));
+    },
+    hostMatches(pattern, host) { return hostMatches(pattern, host); },
+    normalizeHostPattern(value) { return normalizeHostPattern(value); },
+    isCurrentHostDisabled() { return config.disabledHosts.some(pattern => hostMatches(pattern)); },
+    setHostEnabled(host, enabled) {
+      const target = normalizeHostPattern(host) || hostname;
+      if (!target) return false;
+      let next = config.disabledHosts.slice();
+      if (enabled) next = next.filter(pattern => !hostMatches(pattern, target));
+      else if (!next.some(pattern => hostMatches(pattern, target))) next.push(target);
+      SettingsManager.update({ disabledHosts: next });
+      return true;
+    }
+  };
+
+  // ---------------------------------------------------------------------------
+  // PerformanceMonitor / DiagnosticsManager
+  // ---------------------------------------------------------------------------
+  const PerformanceMonitor = {
+    startedAt: Date.now(), processingPasses: 0, visits: 0, totalProcessingMs: 0, lastProcessingMs: 0,
+    maxProcessingMs: 0, themeChecks: 0, fullRescans: 0, observerCallbacks: 0, mutations: 0,
+    addedNodes: 0, removedNodes: 0, attributeMutations: 0, characterDataMutations: 0,
+    queued: 0, styleRecoveries: 0, transitionsTracked: 0,
+    beginPass() { return nowMs(); },
+    endPass(start, visited) {
+      const ms = Math.max(0, nowMs() - start);
+      this.processingPasses++; this.visits += visited || 0; this.totalProcessingMs += ms;
+      this.lastProcessingMs = ms; if (ms > this.maxProcessingMs) this.maxProcessingMs = ms;
+    },
+    snapshot() {
+      return {
+        uptimeMs: Math.max(0, Date.now() - this.startedAt),
+        processingPasses: this.processingPasses, elementsVisited: this.visits,
+        totalProcessingMs: roundMs(this.totalProcessingMs), lastProcessingMs: roundMs(this.lastProcessingMs),
+        maxProcessingMs: roundMs(this.maxProcessingMs), averagePassMs: this.processingPasses ? roundMs(this.totalProcessingMs / this.processingPasses) : 0,
+        themeChecks: this.themeChecks, fullRescans: this.fullRescans, styleRecoveries: this.styleRecoveries,
+        observerCallbacks: this.observerCallbacks, mutationsObserved: this.mutations,
+        queuedElements: this.queued,
+        queues: { dirty: dirty.size, rootDirty: rootDirty.size, pendingWork: work.length },
+        trackedRoots: rootRecords.size, activeTransitions: transitioningCount
+      };
+    }
+  };
+  function nowMs() { try { return performance.now(); } catch (_) { return Date.now(); } }
+  function roundMs(value) { return Math.round(value * 100) / 100; }
+  const diagCounters = { processed: 0, skipped: { excluded: 0, media: 0, hidden: 0, transitioning: 0 }, invalidSelectors: 0 };
+  const diagErrors = [];
+
+  function errorMessage(error) {
+    if (!error) return 'Unknown error';
+    return String(error && error.message ? error.message : error);
   }
+  function recordDiagError(scope, error) {
+    const entry = { time: new Date().toISOString(), scope: String(scope || 'script'), message: errorMessage(error) };
+    if (error && error.stack) entry.stack = String(error.stack).split('\n').slice(0, 4).join('\n');
+    const dup = diagErrors.find(item => item.scope === entry.scope && item.message === entry.message);
+    if (dup) { dup.count = (dup.count || 1) + 1; dup.lastTime = entry.time; }
+    else { entry.count = 1; diagErrors.push(entry); if (diagErrors.length > 40) diagErrors.shift(); }
+    if (config.debug) { try { console.warn('[Pure Black]', entry.scope + ':', entry.message); } catch (_) { /* ignore */ } }
+    return entry;
+  }
+  function debugLog(scope, ...args) {
+    if (!config.debug) return;
+    try { console.info('[Pure Black]', scope, ...args); } catch (_) { /* ignore */ }
+  }
+  function recordSkip(kind) { if (kind in diagCounters.skipped) diagCounters.skipped[kind]++; }
+  function elementDisplayLabel(el) {
+    const tag = (el.tagName || 'node').toLowerCase();
+    const id = el.getAttribute && el.getAttribute('id');
+    const cls = typeof el.className === 'string' ? el.className.trim().split(/\s+/).filter(Boolean).slice(0, 2) : [];
+    return tag + (id ? '#' + id : '') + (cls.length ? '.' + cls.join('.') : '');
+  }
+
+  const DiagnosticsManager = {
+    errors() { return diagErrors.map(entry => Object.assign({}, entry)); },
+    inspector(filterText, limit) {
+      const query = String(filterText || '').trim().toLowerCase();
+      const max = limit || 60, out = [];
+      for (const el of processed) {
+        if (!el || !el.isConnected) continue;
+        const st = states.get(el);
+        if (!st) continue;
+        const label = elementDisplayLabel(el);
+        const text = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 48);
+        if (query && !(label.toLowerCase().includes(query) || text.toLowerCase().includes(query))) continue;
+        const cs = computedStyleOf(el), orig = st.original || {};
+        out.push({
+          label, text, flags: Object.keys(st.attrs).map(key => PREFIX + key + '="' + st.attrs[key] + '"'),
+          custom: Object.keys(st.custom).map(key => key + ': ' + st.custom[key]),
+          original: { background: orig.backgroundColor || '', color: orig.color || '', border: orig.borderTopColor || '' },
+          current: {
+            background: cs ? cs.backgroundColor : '', color: cs ? cs.color : '', border: cs ? cs.borderTopColor : ''
+          }
+        });
+        if (out.length >= max) break;
+      }
+      return out;
+    },
+    report() {
+      const skipped = Object.assign({}, diagCounters.skipped);
+      const skippedTotal = skipped.excluded + skipped.media + skipped.hidden + skipped.transitioning;
+      const issues = SiteCompatibility.getIssues();
+      return {
+        generatedAt: new Date().toISOString(),
+        hostname, page: { url: (() => { try { return location.href; } catch (_) { return ''; } })(), title: document.title || '' },
+        version: VERSION,
+        theme: { detected: lastNativeTheme === 'nativeDark' ? 'native-dark' : 'light', policy: policy.kind, appliedTheme: policy.themeAttr, palette: activePalette.id },
+        counts: {
+          processed: diagCounters.processed, modified: processed.size, currentlyProcessed: processed.size,
+          skipped: skippedTotal, skippedBreakdown: skipped,
+          excludedSelectors: ExclusionManager.selectors.length, disabledHosts: config.disabledHosts.length
+        },
+        settings: {
+          enabled: config.enabled, mode: config.mode, preset: config.preset, debug: config.debug,
+          siteEnabled: !isDisabledHere(), disabledHosts: config.disabledHosts.slice(),
+          excludedSelectors: config.excludedSelectors.slice(), shortcut: config.shortcut, floatingButton: config.floatingButton
+        },
+        observer: {
+          callbacks: PerformanceMonitor.observerCallbacks, mutations: PerformanceMonitor.mutations,
+          addedNodes: PerformanceMonitor.addedNodes, removedNodes: PerformanceMonitor.removedNodes,
+          attributeMutations: PerformanceMonitor.attributeMutations, characterDataMutations: PerformanceMonitor.characterDataMutations
+        },
+        performance: PerformanceMonitor.snapshot(),
+        compatibility: { issues, frames: Object.assign({}, SiteCompatibility.frames) },
+        errors: this.errors()
+      };
+    },
+    exportReport() { return JSON.stringify(this.report(), null, 2); }
+  };
+
+  // ---------------------------------------------------------------------------
+  // ExportManager helpers
+  // ---------------------------------------------------------------------------
+  const ExportManager = {
+    download(filename, text, mime) {
+      try {
+        const blob = new Blob([text], { type: mime || 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.setAttribute(PREFIX + 'own', 'export');
+        a.href = url; a.download = filename; a.style.display = 'none';
+        document.documentElement.appendChild(a); a.click(); a.remove();
+        setTimeout(() => { try { URL.revokeObjectURL(url); } catch (_) { /* ignore */ } }, 1500);
+        return true;
+      } catch (err) { recordDiagError('export', err); return false; }
+    }
+  };
 
   // ---------------------------------------------------------------------------
   // Color math (all colors are sRGB components in 0..1 plus alpha)
   // ---------------------------------------------------------------------------
-  let colorProbe = null;
-
   function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
   function canvasColor(input) {
@@ -249,20 +606,19 @@
 
   function buildBaseCss() {
     const r = [];
-    r.push('html[' + PREFIX + 'boot]{background-color:#000000 !important;}');
-    r.push(sel('bg="black"') + '{background-color:#000000 !important;}');
+    r.push('html[' + PREFIX + 'boot]{background-color:var(--pb-palette-bg,#000000) !important;}');
+    r.push(sel('bg="black"') + '{background-color:var(--pb-palette-bg,#000000) !important;}');
+    r.push(sel('bg="surface"') + '{background-color:var(--pb-palette-surface,var(--pb-palette-bg,#000000)) !important;}');
     r.push(sel('bg="custom"') + '{background-color:var(--pb-bg) !important;}');
-    r.push(sel('bg="muted"') + '{background-color:rgba(255,255,255,0.16) !important;}');
+    r.push(sel('bg="muted"') + '{background-color:var(--pb-palette-border,' + MUTED_BORDER + ') !important;}');
     r.push(sel('bgi="none"') + '{background-image:none !important;}');
     r.push(sel('bgi="custom"') + '{background-image:var(--pb-bgi) !important;}');
-    r.push(sel('fg="light"') + '{color:#f2f2f2 !important;}');
-    r.push(sel('fg="soft"') + '{color:#d9d9d9 !important;}');
-    r.push(sel('fg="muted"') + '{color:#b0b0b0 !important;}');
-    r.push(sel('fg="dim"') + '{color:#969696 !important;}');
-    r.push(sel('fg="custom"') + '{color:var(--pb-fg) !important;}');
-    for (const [cat, col] of [['light', '#f2f2f2'], ['soft', '#d9d9d9'], ['muted', '#b0b0b0'], ['dim', '#969696']]) {
-      r.push(sel('fill="' + cat + '"') + '{-webkit-text-fill-color:' + col + ' !important;}');
+    const FG_VARS = [['light', 'fg', '#f2f2f2'], ['soft', 'fg-soft', '#d9d9d9'], ['muted', 'fg2', '#b0b0b0'], ['dim', 'fg-dim', '#969696']];
+    for (const [cat, varName, fallback] of FG_VARS) {
+      r.push(sel('fg="' + cat + '"') + '{color:var(--pb-palette-' + varName + ',' + fallback + ') !important;}');
+      r.push(sel('fill="' + cat + '"') + '{-webkit-text-fill-color:var(--pb-palette-' + varName + ',' + fallback + ') !important;}');
     }
+    r.push(sel('fg="custom"') + '{color:var(--pb-fg) !important;}');
     r.push(sel('fill="custom"') + '{-webkit-text-fill-color:var(--pb-fg) !important;}');
     r.push(sel('shadow="none"') + '{box-shadow:none !important;}');
     r.push(sel('tshadow="none"') + '{text-shadow:none !important;}');
@@ -271,24 +627,27 @@
       ['bb', 'border-bottom-color', '--pb-bb'], ['bl', 'border-left-color', '--pb-bl']];
     for (const [key, prop, v] of sides) {
       r.push(sel(key + '="black"') + '{' + prefixed(prop, '#000000') + '}');
-      r.push(sel(key + '="muted"') + '{' + prefixed(prop, MUTED_BORDER) + '}');
+      r.push(sel(key + '="muted"') + '{' + prefixed(prop, 'var(--pb-palette-border,' + MUTED_BORDER + ')') + '}');
       r.push(sel(key + '="custom"') + '{' + prefixed(prop, 'var(' + v + ')') + '}');
     }
     for (const [key, prop] of [['outline', 'outline-color'], ['caret', 'caret-color'], ['deco', 'text-decoration-color'], ['accent', 'accent-color'], ['colrule', 'column-rule-color']]) {
-      r.push(sel(key + '="light"') + '{' + prefixed(prop, '#f2f2f2') + '}');
+      const lightVar = key === 'outline' || key === 'accent' ? 'var(--pb-palette-accent,#0d6efd)' : 'var(--pb-palette-fg,#f2f2f2)';
+      r.push(sel(key + '="light"') + '{' + prefixed(prop, lightVar) + '}');
       r.push(sel(key + '="custom"') + '{' + prefixed(prop, 'var(--pb-' + key + ')') + '}');
     }
     r.push(sel('notrans') + '{transition:none !important;}');
     for (const pseudo of ['before', 'after']) {
       const p = '::' + pseudo;
       const a = pseudo + '-';
-      r.push(sel(a + 'bg="black"') + p + '{background-color:#000000 !important;}');
+      r.push(sel(a + 'bg="black"') + p + '{background-color:var(--pb-palette-bg,#000000) !important;}');
+      r.push(sel(a + 'bg="surface"') + p + '{background-color:var(--pb-palette-surface,var(--pb-palette-bg,#000000)) !important;}');
       r.push(sel(a + 'bg="custom"') + p + '{background-color:var(--pb-' + a + 'bg) !important;}');
       r.push(sel(a + 'bgi="none"') + p + '{background-image:none !important;}');
       r.push(sel(a + 'bgi="custom"') + p + '{background-image:var(--pb-' + a + 'bgi) !important;}');
-      for (const [cat, col] of [['light', '#f2f2f2'], ['soft', '#d9d9d9'], ['muted', '#b0b0b0'], ['dim', '#969696']]) {
-        r.push(sel(a + 'fg="' + cat + '"') + p + '{color:' + col + ' !important;}');
-        r.push(sel(a + 'fill="' + cat + '"') + p + '{-webkit-text-fill-color:' + col + ' !important;}');
+      for (const [cat, varName, fallback] of FG_VARS) {
+        const value = 'var(--pb-palette-' + varName + ',' + fallback + ')';
+        r.push(sel(a + 'fg="' + cat + '"') + p + '{color:' + value + ' !important;}');
+        r.push(sel(a + 'fill="' + cat + '"') + p + '{-webkit-text-fill-color:' + value + ' !important;}');
       }
       r.push(sel(a + 'fg="custom"') + p + '{color:var(--pb-' + a + 'fg) !important;}');
       r.push(sel(a + 'fill="custom"') + p + '{-webkit-text-fill-color:var(--pb-' + a + 'fg) !important;}');
@@ -297,12 +656,13 @@
       r.push(sel(a + 'bimage="none"') + p + '{border-image-source:none !important;}');
       for (const [key, prop] of [['bt', 'border-top-color'], ['br', 'border-right-color'], ['bb', 'border-bottom-color'], ['bl', 'border-left-color'], ['outline', 'outline-color'], ['deco', 'text-decoration-color']]) {
         r.push(sel(a + key + '="black"') + p + '{' + prefixed(prop, '#000000') + '}');
-        r.push(sel(a + key + '="light"') + p + '{' + prefixed(prop, '#f2f2f2') + '}');
-        r.push(sel(a + key + '="muted"') + p + '{' + prefixed(prop, MUTED_BORDER) + '}');
+        const lightValue = key === 'outline' ? 'var(--pb-palette-accent,#0d6efd)' : 'var(--pb-palette-fg,#f2f2f2)';
+        r.push(sel(a + key + '="light"') + p + '{' + prefixed(prop, lightValue) + '}');
+        r.push(sel(a + key + '="muted"') + p + '{' + prefixed(prop, 'var(--pb-palette-border,' + MUTED_BORDER + ')') + '}');
         r.push(sel(a + key + '="custom"') + p + '{' + prefixed(prop, 'var(--pb-' + a + key + ')') + '}');
       }
     }
-    r.push('html[data-pb-theme="light"],html[data-pb-theme="blackout"]{background-color:#000000 !important;color-scheme:dark !important;scrollbar-color:rgba(255,255,255,0.38) #000000;}');
+    r.push('html[data-pb-theme="light"],html[data-pb-theme="blackout"]{background-color:var(--pb-palette-bg,#000000) !important;color-scheme:dark !important;scrollbar-color:var(--pb-palette-border,rgba(255,255,255,0.38)) var(--pb-palette-bg,#000000);}');
     // YouTube player progress bar (played portion, hover preview, scrubber dot).
     // ytp-* classes are specific to YouTube's player; kept independent of the
     // blackout policy so the bar stays a readable reddish gray in every mode.
@@ -391,8 +751,10 @@
   const useConstructed = !!(baseSheet && lightSheet);
   const rootRecords = new Map();
 
-  function appendDomStyle(parent, text, marker) {
-    const style = document.createElement('style');
+  function recordDocument(record) { return record.doc || (record.isDoc ? record.root : null) || document; }
+
+  function appendDomStyle(parent, text, marker, doc) {
+    const style = (doc || parent.ownerDocument || document).createElement('style');
     style.setAttribute(PREFIX + 'own', marker);
     style.textContent = text;
     parent.appendChild(style);
@@ -410,10 +772,11 @@
         return;
       } catch (_) { /* fall through to DOM style */ }
     }
-    const parent = record.isDoc ? (document.head || document.documentElement) : record.root;
+    const doc = recordDocument(record);
+    const parent = record.isDoc ? (doc.head || doc.documentElement) : record.root;
     if (!parent) return;
-    if (record.isDoc && !document.head) return; // wait for <head>; never inject early siblings into <html>
-    record.baseEl = appendDomStyle(parent, BASE_CSS, 'base');
+    if (record.isDoc && !doc.head) return; // wait for <head>; never inject early siblings into <html>
+    record.baseEl = appendDomStyle(parent, BASE_CSS, 'base', doc);
     record.baseMode = 'dom';
   }
 
@@ -427,10 +790,11 @@
         return;
       } catch (_) { /* fallback */ }
     }
-    const parent = record.isDoc ? document.head : record.root;
+    const doc = recordDocument(record);
+    const parent = record.isDoc ? doc.head : record.root;
     if (!parent) return;
-    if (record.isDoc && !document.head) return;
-    record.lightEl = appendDomStyle(parent, ROOT_LIGHT_CSS, 'light');
+    if (record.isDoc && !doc.head) return;
+    record.lightEl = appendDomStyle(parent, ROOT_LIGHT_CSS, 'light', doc);
     record.lightAttached = 'dom';
   }
 
@@ -470,7 +834,8 @@
           }
         } catch (_) { /* ignore */ }
       } else {
-        const parent = record.isDoc ? document.head : record.root;
+        const doc = recordDocument(record);
+        const parent = record.isDoc ? doc.head : record.root;
         if (parent && (!record.baseEl || !record.baseEl.isConnected)) {
           record.baseMode = null; record.baseEl = null; attachBaseStyle(record);
         }
@@ -538,9 +903,50 @@
   }
 
   // ---------------------------------------------------------------------------
+  // Palette application (CSS variables are inherited by open shadow roots)
+  // ---------------------------------------------------------------------------
+  let paletteBgColor = parseColor(activePalette.bg) || BLACK;
+  let paletteSurfaceColor = parseColor(activePalette.surface) || paletteBgColor;
+  let ROOT_CTX = { bg: paletteBgColor, onMedia: false, gradientText: false };
+
+  function paletteVariables(palette) {
+    return {
+      '--pb-palette-bg': palette.bg, '--pb-palette-surface': palette.surface, '--pb-palette-fg': palette.text,
+      '--pb-palette-fg-soft': palette.soft, '--pb-palette-fg2': palette.secondaryText,
+      '--pb-palette-fg-dim': palette.dim, '--pb-palette-border': palette.border, '--pb-palette-accent': palette.accent
+    };
+  }
+  const PALETTE_VAR_NAMES = ['--pb-palette-bg', '--pb-palette-surface', '--pb-palette-fg', '--pb-palette-fg-soft', '--pb-palette-fg2', '--pb-palette-fg-dim', '--pb-palette-border', '--pb-palette-accent'];
+  function applyPaletteVariablesTo(docEl, palette, includeNonPalette) {
+    if (!docEl || !docEl.style) return;
+    const vars = paletteVariables(palette);
+    for (const name in vars) { try { docEl.style.setProperty(name, vars[name], 'important'); } catch (_) { /* ignore */ } }
+  }
+  function clearPaletteVariablesFrom(docEl) {
+    if (!docEl || !docEl.style) return;
+    for (const name of PALETTE_VAR_NAMES) { try { docEl.style.removeProperty(name); } catch (_) { /* ignore */ } }
+  }
+  function ensurePaletteVars() {
+    applyPaletteVariablesTo(document.documentElement, activePalette, true);
+    for (const record of rootRecords.values()) {
+      if (record.isDoc && record.doc && record.doc !== document) applyPaletteVariablesTo(record.doc.documentElement, activePalette, true);
+    }
+  }
+  function setActivePalette(palette) {
+    activePalette = palette;
+    paletteBgColor = parseColor(palette.bg) || BLACK;
+    paletteSurfaceColor = parseColor(palette.surface) || paletteBgColor;
+    ROOT_CTX = { bg: paletteBgColor, onMedia: false, gradientText: false };
+  }
+  function colorForCategory(category) {
+    return category === 'surface' ? paletteSurfaceColor : paletteBgColor;
+  }
+
+  // ---------------------------------------------------------------------------
   // Theme detection and policy
   // ---------------------------------------------------------------------------
   let policy = { kind: 'light', themeAttr: 'light', version: 0 };
+  let lastNativeTheme = 'light';
   function themeKind() { return policy.kind; }
   function lightLike() { return policy.kind !== 'nativeDark'; }
   function darkAttrOf(el) {
@@ -596,6 +1002,7 @@
 
   function computePolicy() {
     const native = detectNativeTheme();
+    lastNativeTheme = native;
     const kind = config.mode === 'blackout' ? 'blackout' : (config.mode === 'auto' && native === 'nativeDark' ? 'nativeDark' : 'light');
     return { kind, themeAttr: kind === 'nativeDark' ? 'dark' : kind === 'blackout' ? 'blackout' : 'light', version: policy.version + 1 };
   }
@@ -605,7 +1012,7 @@
   // ---------------------------------------------------------------------------
   const states = new WeakMap();
   const processed = new Set();
-  const ROOT_CTX = { bg: BLACK, onMedia: false, gradientText: false };
+  const ROOT_CTX_LEGACY_UNUSED = null;
   const pendingNoTrans = new Set();
   let noTransTimer = 0;
 
@@ -660,6 +1067,21 @@
     return p && p.host ? p.host : null;
   }
 
+  function docOf(node) {
+    if (!node) return document;
+    if (node.nodeType === 9) return node;
+    return node.ownerDocument || document;
+  }
+  function viewOf(node) {
+    const doc = docOf(node);
+    try { if (doc.defaultView) return doc.defaultView; } catch (_) { /* ignore */ }
+    return pageWindow;
+  }
+  function computedStyleOf(el, pseudo) {
+    try { return viewOf(el).getComputedStyle(el, pseudo || null); }
+    catch (_) { try { return getComputedStyle(el, pseudo || null); } catch (__) { return null; } }
+  }
+
   function releaseSubtree(rootEl) {
     const stack = [rootEl];
     while (stack.length) {
@@ -710,15 +1132,19 @@
   function approxContext(el, ctx) {
     const st = states.get(el);
     if (st) {
-      if (st.attrs.bg === 'black') return { bg: BLACK, onMedia: false, gradientText: false };
+      if (st.attrs.bg === 'black' || st.attrs.bg === 'surface') return { bg: colorForCategory(st.attrs.bg), onMedia: false, gradientText: false };
       if (st.attrs.bg === 'custom') {
         const c = parseColor(st.custom['--pb-bg']) || BLACK;
         return { bg: composite(c, ctx.bg), onMedia: ctx.onMedia && alphaOf(c) < 0.95, gradientText: false };
       }
-      if (st.attrs.bg === 'muted') return { bg: composite({ r: 1, g: 1, b: 1, a: 0.16 }, ctx.bg), onMedia: ctx.onMedia, gradientText: false };
+      if (st.attrs.bg === 'muted') {
+        const border = parseColor(activePalette.border) || { r: 1, g: 1, b: 1, a: 0.16 };
+        return { bg: composite(border, ctx.bg), onMedia: ctx.onMedia, gradientText: false };
+      }
     }
     let cs;
-    try { cs = getComputedStyle(el); } catch (_) { return ctx; }
+    try { cs = computedStyleOf(el); } catch (_) { return ctx; }
+    if (!cs) return ctx;
     const bg = parseColor(cs.backgroundColor) || { r: 0, g: 0, b: 0, a: 0 };
     if (hasUrlBackground(cs.backgroundImage) && isLargeMediaSurface(el, cs, null)) return { bg: ctx.bg, onMedia: true, gradientText: false };
     return { bg: composite(bg, ctx.bg), onMedia: ctx.onMedia && alphaOf(bg) < 0.95, gradientText: false };
@@ -751,7 +1177,7 @@
 
   function isProtectedElement(el) {
     return el.hasAttribute('data-pure-black') && el.getAttribute('data-pure-black') !== 'on' ||
-      el.hasAttribute(PREFIX + 'ignore') || el.hasAttribute(PREFIX + 'own');
+      el.hasAttribute(PREFIX + 'ignore') || el.hasAttribute(PREFIX + 'own') || ExclusionManager.matches(el);
   }
 
   // ---------------------------------------------------------------------------
@@ -819,6 +1245,14 @@
     return 'dim';
   }
 
+  function paletteNeutralColor(cat) {
+    if (cat === 'light') return parseColor(activePalette.text);
+    if (cat === 'soft') return parseColor(activePalette.soft);
+    if (cat === 'muted') return parseColor(activePalette.secondaryText);
+    if (cat === 'dim') return parseColor(activePalette.dim);
+    return null;
+  }
+
   // Returns null when the original color is already readable; otherwise a
   // category + optional concrete color preserving hue where possible.
   function planForeground(color, bg, allowBand) {
@@ -827,7 +1261,14 @@
     const target = luminance(bg) < 0.03 ? 4.5 : 3.0; // preserve designer accents on colored controls
     if (contrast(eff, bg) >= target) return null;
     const colored = chroma(eff) >= 0.085;
-    if (!colored && allowBand && luminance(bg) < 0.025) return { cat: neutralBandFor(luminance(eff)) };
+    if (!colored && allowBand) {
+      const cat = neutralBandFor(luminance(eff));
+      const paletteColor = paletteNeutralColor(cat);
+      // Prefer the configured palette tier whenever it remains readable on the
+      // active surface (important for custom palettes with lighter surfaces).
+      if (paletteColor && contrast(paletteColor, bg) >= target) return { cat };
+      if (!activePalette.custom && luminance(bg) < 0.025) return { cat };
+    }
     return { cat: 'custom', value: cssColor(ensureContrast(eff, bg, target + 0.08)) };
   }
 
@@ -883,13 +1324,15 @@
   // Recolor a background to black while keeping the original translucency.
   // Opaque scrims/overlays must stay see-through (e.g. modal backdrops over
   // photos); otherwise media behind them would look completely blacked out.
-  function darkenBackground(attrs, custom, prefix, bg, parentBg, parentOnMedia) {
+  function darkenBackground(attrs, custom, prefix, bg, parentBg, parentOnMedia, category) {
     const a = alphaOf(bg);
+    const surface = category || 'black';
     if (a >= 0.999) {
-      attrs[prefix + 'bg'] = 'black';
-      return { bg: BLACK, onMedia: false };
+      attrs[prefix + 'bg'] = surface;
+      return { bg: colorForCategory(surface), onMedia: false };
     }
-    const c = { r: 0, g: 0, b: 0, a };
+    const base = colorForCategory(surface);
+    const c = { r: base.r, g: base.g, b: base.b, a };
     attrs[prefix + 'bg'] = 'custom';
     custom['--pb-' + prefix + 'bg'] = cssColor(c);
     return { bg: composite(c, parentBg), onMedia: parentOnMedia && a < 0.95 };
@@ -898,7 +1341,8 @@
   function processPseudo(el, pseudo, hostStyle, rect, parentBg, parentOnMedia, info, attrs, custom) {
     const prefix = pseudo + '-';
     let ps;
-    try { ps = getComputedStyle(el, '::' + pseudo); } catch (_) { return; }
+    try { ps = computedStyleOf(el, '::' + pseudo); } catch (_) { return; }
+    if (!ps) return;
     const content = ps.content;
     if (!content || content === 'none' || content === 'normal' || content === '-moz-alt-content') return;
 
@@ -930,7 +1374,7 @@
         } else if (policy.kind === 'nativeDark' && luminance(eff) <= 0.18 && luminance(bg) <= 0.18) {
           curBg = eff;
         } else {
-          const dark = darkenBackground(attrs, custom, prefix, bg, curBg, onMedia);
+          const dark = darkenBackground(attrs, custom, prefix, bg, curBg, onMedia, info.controlLike ? 'surface' : 'black');
           curBg = dark.bg; onMedia = dark.onMedia; surfaceChanged = true;
         }
       } else if (hasGrad && gradAllowed) {
@@ -984,19 +1428,31 @@
 
   function processElement(el, parentCtx) {
     const tag = el.tagName;
-    if (el.namespaceURI !== HTML_NS || NEVER_TRAVERSE.has(tag) || isProtectedElement(el)) return null;
-    if (tag === 'INPUT' && (el.getAttribute('type') || '').toLowerCase() === 'image') return null;
+    if (el.namespaceURI !== HTML_NS || NEVER_TRAVERSE.has(tag) || isProtectedElement(el)) {
+      if (NEVER_TRAVERSE.has(tag) && tag !== 'HEAD' && tag !== 'TITLE' && tag !== 'BASE' && tag !== 'LINK' && tag !== 'META') recordSkip('media');
+      else if (isProtectedElement(el)) recordSkip('excluded');
+      return null;
+    }
+    if (tag === 'INPUT' && (el.getAttribute('type') || '').toLowerCase() === 'image') { recordSkip('media'); return null; }
 
     const st = getState(el);
-    const style = getComputedStyle(el);
-    if (style.display === 'none') { st.ctxValid = false; return null; }
+    const style = computedStyleOf(el);
+    if (!style) return null;
+    if (style.display === 'none') { st.ctxValid = false; recordSkip('hidden'); return null; }
     if (style.display === 'contents') {
       st.childCtx = parentCtx; st.ctxValid = true; st.version = policy.version;
+      diagCounters.processed++;
       return parentCtx;
     }
+    st.original = {
+      backgroundColor: style.backgroundColor, color: style.color,
+      borderTopColor: style.borderTopColor, boxShadow: style.boxShadow
+    };
+    diagCounters.processed++;
 
     const rect = el.getBoundingClientRect();
-    const viewportArea = Math.max(1, (pageWindow.innerWidth || 1) * (pageWindow.innerHeight || 1));
+    const view = viewOf(el);
+    const viewportArea = Math.max(1, (view.innerWidth || 1) * (view.innerHeight || 1));
     const interactive = isDirectInteractive(el, tag, style);
     const controlLike = isControlLike(el, tag, interactive);
     const role = (el.getAttribute('role') || '').toLowerCase();
@@ -1005,6 +1461,8 @@
       /^(switch|checkbox|radio|slider)$/.test(role) || hasClassMatching(el, CONTROL_SKIN_RE);
     const structural = isStructural(el, tag, interactive);
     const accentLike = tag === 'MARK' || hasClassMatching(el, ACCENT_CLASS_RE) || (style.cursor === 'pointer' && !structural);
+    const surfaceCategory = (tag === 'HTML' || tag === 'BODY') ? 'black'
+      : (structural || interactive || controlLike) ? 'surface' : 'black';
 
     const attrs = Object.create(null), custom = Object.create(null);
     const bg = bgColorOf(style);
@@ -1035,13 +1493,15 @@
           curBg = eff;
           onMedia = parentCtx.onMedia && alphaOf(bg) < 0.95;
         } else if (policy.kind !== 'nativeDark' && alphaOf(bg) >= 0.999 && luminance(bg) <= 0.0001) {
-          curBg = BLACK; onMedia = false;
+          curBg = colorForCategory(surfaceCategory); onMedia = false;
+          attrs.bg = surfaceCategory;
         } else {
-          const dark = darkenBackground(attrs, custom, '', bg, parentCtx.bg, parentCtx.onMedia);
+          const dark = darkenBackground(attrs, custom, '', bg, parentCtx.bg, parentCtx.onMedia, surfaceCategory);
           curBg = dark.bg; onMedia = dark.onMedia; surfaceChanged = true;
         }
         if (tag === 'HR' && !hasVisibleBorder(style)) {
-          attrs.bg = 'muted'; curBg = composite({ r: 1, g: 1, b: 1, a: 0.16 }, parentCtx.bg);
+          const borderColor = parseColor(activePalette.border) || { r: 1, g: 1, b: 1, a: 0.16 };
+          attrs.bg = 'muted'; curBg = composite(borderColor, parentCtx.bg);
           accentBg = false; surfaceChanged = true;
         }
       } else if (hasGrad) {
@@ -1055,7 +1515,7 @@
       }
       if (gradientText) skipFg = true;
       if (hasGrad && !preserveGradient && alphaOf(bg) <= 0.01 && luminance(parentCtx.bg) < 0.02 && !parentCtx.onMedia) {
-        attrs.bg = 'black'; curBg = BLACK; surfaceChanged = true; onMedia = false;
+        attrs.bg = surfaceCategory; curBg = colorForCategory(surfaceCategory); surfaceChanged = true; onMedia = false;
       }
     }
 
@@ -1139,20 +1599,42 @@
   let lastStructuralMutation = 0;
   let lastPrune = 0;
 
-  function docRecord() { return rootRecords.get(document) || null; }
+  function docRecord(doc) { return rootRecords.get(doc || document) || null; }
   function ensureRoot(rootNode, host) {
     let record = rootRecords.get(rootNode);
     if (record) return record;
-    record = { root: rootNode, isDoc: rootNode === document, host: host || null, observed: false,
+    const isDoc = rootNode.nodeType === 9;
+    const doc = isDoc ? rootNode : (rootNode.ownerDocument || document);
+    let frame = null;
+    if (isDoc && doc !== document) { try { frame = doc.defaultView && doc.defaultView.frameElement || null; } catch (_) { frame = null; } }
+    record = { root: rootNode, doc, isDoc, isTop: isDoc && doc === document, frame, host: host || frame || null, observed: false,
       baseMode: null, baseEl: null, lightAttached: null, lightEl: null, shadowListeners: false };
     rootRecords.set(rootNode, record);
     if (!started) return record;
+    applyPaletteVariablesTo(doc.documentElement, activePalette, true);
+    applyPolicyToDoc(doc);
+    installPageHooks(viewOf(rootNode));
     observeRecord(record);
     attachBaseStyle(record);
+    if (!record.isDoc && !record.host && host) record.host = host;
     if (lightLike()) attachLightStyle(record);
     if (!record.isDoc && !record.shadowListeners) {
       record.shadowListeners = true;
       attachRootEvents(rootNode);
+    }
+    if (isDoc) {
+      attachRootEvents(rootNode);
+      if (!record.isTop) {
+        try { doc.addEventListener('load', onStylesheetLoad, true); } catch (_) { /* ignore */ }
+        try {
+          doc.addEventListener('pointerover', handlePointerState, true);
+          doc.addEventListener('pointerout', handlePointerState, true);
+          doc.addEventListener('focusin', handleFocusState, true);
+          doc.addEventListener('focusout', handleFocusState, true);
+          doc.addEventListener('pointerdown', handlePress, true);
+          doc.addEventListener('pointerup', handlePress, true);
+        } catch (_) { /* ignore */ }
+      }
     }
     return record;
   }
@@ -1166,7 +1648,8 @@
   }
 
   function topElementsOfRecord(record) {
-    if (record.isDoc) return document.documentElement ? [document.documentElement] : [];
+    const rootEl = record.isDoc ? record.doc.documentElement : null;
+    if (record.isDoc) return rootEl ? [rootEl] : [];
     const out = [];
     const children = record.root.children;
     for (let i = 0; i < children.length; i++) if (!children[i].hasAttribute(PREFIX + 'own')) out.push(children[i]);
@@ -1231,28 +1714,32 @@
     if (!started) return;
     if (!work.length) buildWork();
     if (!work.length) { maybePrune(); return; }
-    const start = performance.now();
+    const start = PerformanceMonitor.beginPass();
+    const wallStart = nowMs();
     let count = 0;
     while (work.length) {
-      if (count > 0 && performance.now() - start > 7) break;
+      if (count > 0 && nowMs() - wallStart > 7) break;
       const item = work.pop();
       count++;
       const el = item.el;
-      if (!el || !el.isConnected) continue;
-      if (insideProtected(el)) continue;
-      if (transitioningCount > 0 && hasTransitioningSelfOrAncestor(el)) continue;
-      const ctx = contextForElement(el);
-      if (states.has(el)) {
-        // Repaint this element atomically: disable its transitions, release its
-        // own flags so computed styles reflect the site again, then re-apply
-        // before yielding. Never strip a whole subtree up front, because slow
-        // time-sliced scans would leave parts of the page unstyled for frames.
-        beginNoTrans(el);
-        releaseElement(el, true);
-      }
-      const childCtx = processElement(el, ctx);
-      if (childCtx) pushElementChildren(el, work);
+      try {
+        if (!el || !el.isConnected) continue;
+        if (insideProtected(el)) { recordSkip('excluded'); continue; }
+        if (transitioningCount > 0 && hasTransitioningSelfOrAncestor(el)) { recordSkip('transitioning'); continue; }
+        const ctx = contextForElement(el);
+        if (states.has(el)) {
+          // Repaint this element atomically: disable its transitions, release its
+          // own flags so computed styles reflect the site again, then re-apply
+          // before yielding. Never strip a whole subtree up front, because slow
+          // time-sliced scans would leave parts of the page unstyled for frames.
+          beginNoTrans(el);
+          releaseElement(el, true);
+        }
+        const childCtx = processElement(el, ctx);
+        if (childCtx) pushElementChildren(el, work);
+      } catch (err) { recordDiagError('processElement', err); }
     }
+    PerformanceMonitor.endPass(start, count);
     if (work.length) scheduleFlush();
     else { maybePrune(); if (dirty.size || rootDirty.size) scheduleFlush(); }
   }
@@ -1262,6 +1749,7 @@
     if (insideProtected(el) || isProtectedElement(el)) return;
     const prev = dirty.get(el);
     dirty.set(el, rescan === true || prev === true);
+    PerformanceMonitor.queued++;
     scheduleFlush();
   }
 
@@ -1274,10 +1762,14 @@
     queueDirty(el, true);
   }
 
-  function queueFullRescan() {
+  function queueFullRescan(onlyDoc) {
     if (!started) return;
-    const rec = docRecord();
-    if (rec) rootDirty.add(rec);
+    PerformanceMonitor.fullRescans++;
+    for (const record of rootRecords.values()) {
+      if (!record.observed || !record.isDoc) continue;
+      if (onlyDoc && record.doc !== onlyDoc) continue;
+      rootDirty.add(record);
+    }
     scheduleFlush();
   }
 
@@ -1297,7 +1789,17 @@
     lastPrune = now;
     for (const el of Array.from(processed)) if (!el.isConnected) releaseElement(el);
     for (const [rootNode, record] of Array.from(rootRecords)) {
-      if (!record.isDoc && record.host && !record.host.isConnected) {
+      if (record.isDoc && !record.isTop) {
+        let stale = !record.frame || !record.frame.isConnected;
+        try { if (!stale && record.frame.contentDocument !== record.doc) stale = true; } catch (_) { stale = true; }
+        if (stale) {
+          try { observer.unobserve(rootNode); } catch (_) { /* ignore */ }
+          detachLightStyle(record);
+          if (record.baseMode === 'adopted' && baseSheet) { try { rootNode.adoptedStyleSheets = (rootNode.adoptedStyleSheets || []).filter(s => s !== baseSheet); } catch (_) { /* ignore */ } }
+          else if (record.baseEl) { try { record.baseEl.remove(); } catch (_) { /* ignore */ } }
+          rootRecords.delete(rootNode);
+        }
+      } else if (!record.isDoc && record.host && !record.host.isConnected) {
         try { observer.unobserve(rootNode); } catch (_) { /* ignore */ }
         rootRecords.delete(rootNode);
       }
@@ -1365,7 +1867,7 @@
   const PICK_INTERACTIVE_TAG_RE = /^(?:A|BUTTON|INPUT|SELECT|TEXTAREA|LABEL|SUMMARY|OPTION)$/;
   function hasOwnSurfaceStyle(el) {
     let s;
-    try { s = getComputedStyle(el); } catch (_) { return false; }
+    try { s = computedStyleOf(el); } catch (_) { return false; }
     if (!s) return false;
     const bg = parseColor(s.backgroundColor);
     if (bg && alphaOf(bg) > 0.05) return true;
@@ -1378,16 +1880,16 @@
   }
 
   function pickChangedGroup(changed) {
-    const body = document.body, html = document.documentElement;
-    const vp = Math.max(1, (pageWindow.innerWidth || 1) * (pageWindow.innerHeight || 1));
-    const maxArea = vp * 0.45;
     let fallback = null, surfaced = null, seen = 0;
     for (const el of changed) {
-      if (!el || el === body || el === html || !el.isConnected) continue;
-      if (el.tagName === 'MAIN') continue;
+      if (!el || !el.isConnected) continue;
+      const doc = el.ownerDocument || document, body = doc.body, html = doc.documentElement;
+      if (el === body || el === html || el.tagName === 'MAIN') continue;
+      const view = viewOf(el);
+      const vp = Math.max(1, (view.innerWidth || 1) * (view.innerHeight || 1));
       const r = el.getBoundingClientRect();
       const area = r.width * r.height;
-      if (!(area > 0 && area <= maxArea)) continue;
+      if (!(area > 0 && area <= vp * 0.45)) continue;
       if (!fallback) fallback = el;
       const tag = el.tagName;
       const role = (el.getAttribute('role') || '').toLowerCase();
@@ -1420,8 +1922,9 @@
   }
 
   function groupFor(el, maxLevels) {
-    const body = document.body, html = document.documentElement;
-    const vp = Math.max(1, (pageWindow.innerWidth || 1) * (pageWindow.innerHeight || 1));
+    const doc = el.ownerDocument || document, body = doc.body, html = doc.documentElement;
+    const view = viewOf(el);
+    const vp = Math.max(1, (view.innerWidth || 1) * (view.innerHeight || 1));
     let best = null, cur = el;
     for (let i = 0; i < maxLevels && cur && cur !== body && cur !== html; i++) {
       const r = cur.getBoundingClientRect();
@@ -1465,10 +1968,14 @@
     if (e.type !== 'change' && e.type !== 'input') return;
     const levels = e.type === 'change' ? 4 : 1;
     const group = groupFor(el, levels);
-    if (group && group !== document.body && group !== document.documentElement) releaseAndQueue(group);
+    const doc = el.ownerDocument || document;
+    if (group && group !== doc.body && group !== doc.documentElement) releaseAndQueue(group);
   }
 
+  const eventRootsAttached = new WeakSet();
   function attachRootEvents(root) {
+    if (!root || eventRootsAttached.has(root)) return;
+    eventRootsAttached.add(root);
     root.addEventListener('transitionrun', onTransitionRun, true);
     root.addEventListener('transitionend', onTransitionFinish, true);
     root.addEventListener('transitioncancel', onTransitionFinish, true);
@@ -1483,12 +1990,18 @@
 
   function onMutations(mutations) {
     if (!started || !booted) return;
-    let needCss = false, needRecheck = false, queued = false;
+    PerformanceMonitor.observerCallbacks++;
+    PerformanceMonitor.mutations += mutations.length;
+    let needCssTop = false, needRecheck = false, queued = false, framesTouched = false;
+    const frameRescanDocs = new Set();
     for (let i = 0; i < mutations.length; i++) {
       const m = mutations[i];
+      const targetDoc = docOf(m.target);
+      const topDoc = targetDoc === document;
       if (m.type === 'characterData') {
+        PerformanceMonitor.characterDataMutations++;
         const parent = m.target && m.target.parentElement;
-        if (parent && parent.tagName === 'STYLE') needCss = true;
+        if (parent && parent.tagName === 'STYLE') { if (topDoc) needCssTop = true; else frameRescanDocs.add(targetDoc); }
         else if (parent && parent.isConnected && parent.nodeType === 1 && !NEVER_TRAVERSE.has(parent.tagName)) {
           queueDirty(parent, false); queued = true;
         }
@@ -1496,7 +2009,8 @@
       }
       if (m.type === 'childList') {
         const target = m.target;
-        if (target && target.nodeType === 1 && target.tagName === 'STYLE') { needCss = true; continue; }
+        PerformanceMonitor.addedNodes += m.addedNodes.length; PerformanceMonitor.removedNodes += m.removedNodes.length;
+        if (target && target.nodeType === 1 && target.tagName === 'STYLE') { if (topDoc) needCssTop = true; else frameRescanDocs.add(targetDoc); continue; }
         const added = m.addedNodes, removed = m.removedNodes;
         let textChanged = false;
         for (let j = 0; j < added.length; j++) {
@@ -1505,8 +2019,9 @@
           if (n.nodeType === 3) { textChanged = true; continue; }
           if (n.nodeType !== 1) continue;
           const tag = n.tagName;
-          if (tag === 'STYLE' || tag === 'LINK') { needCss = true; continue; }
+          if (tag === 'STYLE' || tag === 'LINK') { if (topDoc) needCssTop = true; else frameRescanDocs.add(targetDoc); continue; }
           if (tag === 'META') { if (/color-scheme|theme-color/i.test(n.getAttribute('name') || '')) needRecheck = true; continue; }
+          if (tag === 'IFRAME' || tag === 'FRAME') { framesTouched = true; continue; }
           if (NEVER_TRAVERSE.has(tag) || insideProtected(n)) continue;
           queueDirty(n, false); queued = true;
         }
@@ -1516,10 +2031,15 @@
           if (n.nodeType === 3) { textChanged = true; continue; }
           if (n.nodeType !== 1) continue;
           const tag = n.tagName;
-          if (tag === 'STYLE' || tag === 'LINK') { needCss = true; continue; }
+          if (tag === 'STYLE' || tag === 'LINK') { if (topDoc) needCssTop = true; else frameRescanDocs.add(targetDoc); continue; }
+          if (tag === 'IFRAME' || tag === 'FRAME') {
+            if (!n.isConnected) releaseFrameDocsUnder(n);
+            else framesTouched = true;
+            continue;
+          }
           // A node moved or removed-then-reinserted in the same batch is still
           // connected: reprocess it in place instead of stripping its flags.
-          if (!n.isConnected) releaseSubtree(n);
+          if (!n.isConnected) { releaseSubtree(n); releaseFrameDocsUnder(n); }
           else { queueDirty(n, false); queued = true; }
         }
         if (textChanged && target && target.nodeType === 1 && target.tagName !== 'STYLE' &&
@@ -1528,26 +2048,38 @@
         }
         lastStructuralMutation = Date.now();
       } else if (m.type === 'attributes') {
+        PerformanceMonitor.attributeMutations++;
         const el = m.target, name = m.attributeName || '';
         if (!el || el.nodeType !== 1 || name.startsWith(PREFIX)) continue;
         if (el.namespaceURI !== HTML_NS) continue;
         if (insideProtected(el)) { releaseSubtree(el); continue; }
-        if (el.tagName === 'STYLE' || (el.tagName === 'LINK' && /^(media|disabled|rel|href)$/i.test(name))) { needCss = true; continue; }
+        if (el.tagName === 'STYLE' || (el.tagName === 'LINK' && /^(media|disabled|rel|href)$/i.test(name))) {
+          if (topDoc) needCssTop = true; else frameRescanDocs.add(targetDoc); continue;
+        }
         if (name === 'style') {
           const st = states.get(el);
           const now = el.getAttribute('style');
           if (st && st.lastStyle === now) continue; // our own --pb-* write
+          if (el === targetDoc.documentElement) {
+            // A site style write can wipe our palette variables; restore them
+            // before deciding whether the mutation matters for colors.
+            applyPaletteVariablesTo(targetDoc.documentElement, activePalette, true);
+          }
           const old = m.oldValue == null ? '' : m.oldValue;
           if (!styleMutationRelevant(old, now || '')) continue;
         } else if (!RECHECK_ATTRS.test(name) && !name.startsWith('data-') && !name.startsWith('aria-')) {
           continue;
         }
-        if (el === document.documentElement || el === document.body) { needRecheck = true; continue; }
+        if (topDoc && (el === document.documentElement || el === document.body)) { needRecheck = true; continue; }
+        if (el === targetDoc.documentElement || el === targetDoc.body) { queueDirty(el, true); queued = true; continue; }
+        if (name === 'src' && (el.tagName === 'IFRAME' || el.tagName === 'FRAME')) { framesTouched = true; continue; }
         queueDirty(el, true); queued = true;
       }
     }
-    if (needCss) scheduleThemeCheck(true, 180);
+    if (needCssTop) scheduleThemeCheck(true, 180);
     if (needRecheck) scheduleThemeCheck(false, 35);
+    for (const doc of frameRescanDocs) queueFrameRescan(doc);
+    if (framesTouched) scheduleFrameScan();
     if (queued && !work.length && !flushScheduled) scheduleFlush();
   }
 
@@ -1563,10 +2095,14 @@
     themeTimer = setTimeout(runThemeCheck, Math.max(0, delay || 0));
   }
 
+  function applyPolicyToDoc(doc) {
+    try { if (doc && doc.documentElement) doc.documentElement.setAttribute(attrName('theme'), policy.themeAttr); } catch (_) { /* ignore */ }
+  }
+
   function applyPolicy(next) {
     policy = next;
-    const html = document.documentElement;
-    if (html) html.setAttribute(attrName('theme'), next.themeAttr);
+    for (const record of rootRecords.values()) if (record.isDoc) applyPolicyToDoc(record.doc);
+    applyPolicyToDoc(document);
     syncLightStyles(next.kind !== 'nativeDark');
   }
 
@@ -1578,15 +2114,21 @@
     transitionProps = new WeakMap();
     transitioningCount = 0;
     cleanupPendingNoTrans();
+    ensurePaletteVars();
+    for (const record of rootRecords.values()) {
+      if (record.observed && record.isDoc) rootDirty.add(record);
+    }
     const rec = docRecord();
-    if (rec) rootDirty.add(rec);
+    if (rec && !rootDirty.has(rec)) rootDirty.add(rec);
     scheduleFlush();
   }
 
   function runThemeCheck() {
     themeTimer = 0;
+    const checkStart = nowMs();
     const force = pendingForceRescan; pendingForceRescan = false;
-    if (!started || !booted || !document.documentElement) return;
+    if (!started || !booted || !document.documentElement) return false;
+    PerformanceMonitor.themeChecks++;
     const html = document.documentElement, body = document.body;
     // Briefly expose the site's own root/body colors for accurate signals, then
     // re-style both synchronously in this same task so nothing can paint with
@@ -1598,19 +2140,18 @@
     if (next.kind !== policy.kind) {
       applyPolicy(next);
       resetForPolicyChange();
-      return;
+      return true;
     }
-    html.setAttribute(attrName('theme'), policy.themeAttr);
+    applyPolicyToDoc(document);
+    ensurePaletteVars();
     if (!insideProtected(html)) processElement(html, ROOT_CTX);
     if (body && !insideProtected(body)) processElement(body, contextForElement(body));
     if (force) {
-      const rec = docRecord();
-      if (rec) {
-        rootDirty.add(rec);
-        scheduleFlush();
-      }
+      queueFullRescan();
       ensureStyles();
     }
+    debugLog('themeCheck', 'policy=' + policy.kind, 'ms=' + roundMs(nowMs() - checkStart));
+    return false;
   }
 
   function attachSizeObserver() {
@@ -1655,42 +2196,175 @@
     if (Date.now() - lastStructuralMutation < 160) return;
     scheduleThemeCheck(true, 220);
   }
+  const frameRescanTimers = new WeakMap();
+  function queueFrameRescan(doc, delay) {
+    if (!started || !booted || !doc || doc === document) { if (started && booted) scheduleThemeCheck(true, delay || 180); return; }
+    if (frameRescanTimers.has(doc)) clearTimeout(frameRescanTimers.get(doc));
+    frameRescanTimers.set(doc, setTimeout(() => {
+      frameRescanTimers.delete(doc);
+      if (!started || !booted) return;
+      let rec = rootRecords.get(doc);
+      if (!rec) rec = ensureFrameRecord(doc);
+      if (!rec) return;
+      ensurePaletteVars();
+      attachBaseStyle(rec); if (lightLike()) attachLightStyle(rec);
+      rootDirty.add(rec); scheduleFlush();
+    }, delay || 180));
+  }
 
-  function installPageHooks() {
+  function onFrameStylesheetChanged(doc) {
+    if (!started || !booted) return;
+    if (Date.now() - lastStructuralMutation < 160) return;
+    queueFrameRescan(doc, 200);
+  }
+
+  function installPageHooks(targetWin, doc) {
+    targetWin = targetWin || pageWindow;
+    doc = doc || (targetWin.document || document);
     try {
       const key = '__pureBlackHooks_v1__';
-      let hub = pageWindow[key];
+      let hub = targetWin[key];
       if (!hub || !(hub.shadow instanceof Set) || !(hub.css instanceof Set)) {
         hub = { shadow: new Set(), css: new Set() };
-        try { Object.defineProperty(pageWindow, key, { value: hub, configurable: true }); }
-        catch (_) { pageWindow[key] = hub; }
-        const ElementProto = pageWindow.Element && pageWindow.Element.prototype;
+        try { Object.defineProperty(targetWin, key, { value: hub, configurable: true }); }
+        catch (_) { targetWin[key] = hub; }
+        const ElementProto = targetWin.Element && targetWin.Element.prototype;
         if (ElementProto && typeof ElementProto.attachShadow === 'function') {
           const original = ElementProto.attachShadow;
           ElementProto.attachShadow = function (init) {
             const root = original.apply(this, arguments);
-            if (root && init && init.mode !== 'closed') {
-              for (const fn of hub.shadow) { try { fn(this, root); } catch (_) { /* ignore */ } }
+            if (root && init) {
+              if (init.mode === 'closed') SiteCompatibility.noteIssue('closed-shadow', 'Closed shadow roots cannot be inspected or themed (browser security boundary).');
+              else for (const fn of hub.shadow) { try { fn(this, root); } catch (err) { recordDiagError('shadowHook', err); } }
             }
             return root;
           };
         }
-        const SheetProto = pageWindow.CSSStyleSheet && pageWindow.CSSStyleSheet.prototype;
+        const SheetProto = targetWin.CSSStyleSheet && targetWin.CSSStyleSheet.prototype;
         if (SheetProto) {
           for (const method of ['insertRule', 'deleteRule', 'replaceSync', 'replace']) {
             const original = SheetProto[method];
             if (typeof original !== 'function') continue;
             SheetProto[method] = function () {
               const result = original.apply(this, arguments);
-              for (const fn of hub.css) { try { fn(); } catch (_) { /* ignore */ } }
+              for (const fn of hub.css) { try { fn(); } catch (err) { recordDiagError('cssomHook', err); } }
               return result;
             };
           }
         }
       }
       hub.shadow.add(onShadowAttached);
-      hub.css.add(onStylesheetChanged);
-    } catch (_) { /* discovery via DOM scans remains available */ }
+      if (targetWin === pageWindow && doc === document) hub.css.add(onStylesheetChanged);
+      else hub.css.add(() => onFrameStylesheetChanged(doc));
+    } catch (err) { recordDiagError('hooks', err); /* discovery via DOM scans remains available */ }
+  }
+
+  const notedFrameIssues = new WeakSet();
+  const seenSameOriginFrames = new WeakSet();
+  let frameScanTimer = 0;
+
+  function scheduleFrameScan(delay) {
+    if (frameScanTimer || !started || !booted) return;
+    frameScanTimer = setTimeout(() => {
+      frameScanTimer = 0;
+      if (started && booted) scanFrames(document, 0);
+    }, delay || 70);
+  }
+
+  function ensureFrameRecord(doc) {
+    if (!started || !booted || !doc || doc === document) return null;
+    let rec = rootRecords.get(doc);
+    if (rec) return rec;
+    let frame = null;
+    try { frame = doc.defaultView && doc.defaultView.frameElement || null; } catch (_) { frame = null; }
+    if (!frame || !frame.isConnected) return null;
+    // A navigated frame gets a new document; drop its previous record/styles.
+    for (const [rootNode, old] of Array.from(rootRecords)) {
+      if (old.isDoc && !old.isTop && old.frame === frame && old.doc !== doc) forgetFrameDoc(rootNode);
+    }
+    rec = ensureRoot(doc, frame);
+    if (rec) { rec.frame = frame; rec.host = frame; }
+    return rec;
+  }
+
+  function forgetFrameDoc(doc) {
+    if (!doc || doc === document) return;
+    const rec = rootRecords.get(doc);
+    if (!rec) return;
+    for (const el of Array.from(processed)) if (docOf(el) === doc) releaseElement(el);
+    detachLightStyle(rec);
+    if (rec.baseMode === 'adopted' && baseSheet) {
+      try { doc.adoptedStyleSheets = (doc.adoptedStyleSheets || []).filter(s => s !== baseSheet); } catch (_) { /* ignore */ }
+    } else if (rec.baseEl) { try { rec.baseEl.remove(); } catch (_) { /* ignore */ } }
+    try { if (observer) observer.unobserve(doc); } catch (_) { /* ignore */ }
+    rootRecords.delete(doc);
+    rootDirty.delete(rec);
+  }
+
+  function releaseFrameDocsUnder(node) {
+    if (!node || !started) return;
+    for (const [rootNode, rec] of Array.from(rootRecords)) {
+      if (!rec.isDoc || rec.isTop) continue;
+      const frame = rec.frame;
+      if (frame && (frame === node || (node.contains && node.contains(frame)) || !frame.isConnected)) forgetFrameDoc(rootNode);
+    }
+  }
+
+  function scanFrames(rootDoc, depth) {
+    if (!started || !booted || depth > 8) return;
+    const root = rootDoc || document;
+    let frames;
+    try { frames = root.querySelectorAll('iframe,frame'); } catch (_) { return; }
+    for (const frame of frames) {
+      if (!frame.isConnected) continue;
+      let doc = null;
+      try { doc = frame.contentDocument; } catch (_) { doc = null; }
+      if (!doc) {
+        if (!notedFrameIssues.has(frame)) {
+          notedFrameIssues.add(frame);
+          const sandbox = frame.getAttribute('sandbox');
+          if (sandbox != null && !/allow-same-origin/i.test(sandbox)) {
+            SiteCompatibility.frames.restricted++;
+            SiteCompatibility.noteIssue('restricted-frame', 'Sandboxed frames without allow-same-origin cannot be themed (browser security boundary).');
+          } else {
+            let cross = true;
+            const src = frame.getAttribute('src');
+            if (src) { try { cross = new URL(src, root.baseURI || location.href).origin !== location.origin; } catch (_) { cross = true; } }
+            if (cross) {
+              SiteCompatibility.frames.crossOrigin++;
+              SiteCompatibility.noteIssue('cross-origin-frame', 'Cross-origin iframes are left untouched (browser security boundary).');
+            }
+          }
+        }
+        continue;
+      }
+      if (!doc.documentElement) continue;
+      let rec = ensureFrameRecord(doc);
+      if (!rec) continue;
+      rec.frame = frame; rec.host = frame;
+      rootDirty.add(rec); scheduleFlush();
+      if (!seenSameOriginFrames.has(frame)) {
+        seenSameOriginFrames.add(frame);
+        SiteCompatibility.frames.sameOrigin++;
+      }
+      scanFrames(doc, depth + 1);
+    }
+  }
+
+  function onFrameLoad(frame) {
+    if (!started || !booted || !frame) return;
+    let doc = null;
+    try { doc = frame.contentDocument; } catch (_) { doc = null; }
+    if (!doc) { scheduleFrameScan(30); return; }
+    if (doc.documentElement) {
+      const rec = ensureFrameRecord(doc);
+      if (rec) queueFrameRescan(doc, 0);
+      scanFrames(doc, 1);
+    } else scheduleFrameScan(30);
+  }
+
+  function isFrameElement(node) {
+    return !!node && node.nodeType === 1 && (node.tagName === 'IFRAME' || node.tagName === 'FRAME');
   }
 
   let globalListenersInstalled = false;
@@ -1704,7 +2378,12 @@
 
   function onStylesheetLoad(e) {
     const t = e.target;
-    if (t && t.nodeType === 1 && t.tagName === 'LINK') scheduleThemeCheck(true, 60);
+    if (!t || t.nodeType !== 1) return;
+    if (isFrameElement(t)) { onFrameLoad(t); return; }
+    if (t.tagName === 'LINK') {
+      const doc = docOf(t);
+      if (doc === document) scheduleThemeCheck(true, 60); else queueFrameRescan(doc, 80);
+    }
   }
 
   function onDomReady() {
@@ -1743,6 +2422,79 @@
   }
 
   // ---------------------------------------------------------------------------
+  // SettingsManager: persistence, migration, import/export and live apply
+  // ---------------------------------------------------------------------------
+  const settingsSubscribers = new Set();
+  function notifySettingsChanged(prev, next) {
+    for (const fn of Array.from(settingsSubscribers)) { try { fn(prev, next); } catch (err) { recordDiagError('settingsSubscriber', err); } }
+  }
+  function applySettingsChange(prev, next) {
+    const prevPalette = resolvePalette(prev), nextPalette = resolvePalette(next);
+    const paletteChanged = paletteSignature(prevPalette) !== paletteSignature(nextPalette);
+    const selectorsChanged = prev.excludedSelectors.join('\n') !== next.excludedSelectors.join('\n');
+    const modeChanged = prev.mode !== next.mode;
+    if (selectorsChanged) ExclusionManager.setSelectors(next.excludedSelectors);
+    if (paletteChanged) {
+      setActivePalette(nextPalette);
+      ensurePaletteVars();
+    }
+    if (selectorsChanged && started) ExclusionManager.releaseMatches();
+    const enabledNow = !isDisabledHere();
+    if (!enabledNow) {
+      if (started) shutdown();
+      debugLog('settings', 'theming paused for', hostname || 'this page');
+      return;
+    }
+    if (!started) { start(); return; }
+    if (!booted) {
+      // The initial boot will compute policy and perform a full rescan.
+      return;
+    }
+    if (modeChanged || paletteChanged) {
+      if (paletteChanged) policy = Object.assign({}, policy, { version: policy.version + 1 });
+      const resetHappened = runThemeCheck();
+      if (!resetHappened) resetForPolicyChange();
+    } else if (selectorsChanged) {
+      queueFullRescan();
+    }
+  }
+  function commitSettings(rawNext) {
+    const prev = config;
+    const next = normalizeSettings(rawNext);
+    if (JSON.stringify(prev) === JSON.stringify(next)) return false;
+    config = next;
+    saveConfig();
+    try { applySettingsChange(prev, next); } catch (err) { recordDiagError('applySettings', err); }
+    notifySettingsChanged(prev, next);
+    try { registerMenus(); } catch (_) { /* optional */ }
+    debugLog('settings', 'updated', JSON.stringify({ mode: next.mode, preset: next.preset, enabled: next.enabled, siteDisabled: isDisabledHere() }));
+    return true;
+  }
+  const SettingsManager = {
+    get() { return cloneJson(config); },
+    activePalette() { return Object.assign({}, activePalette); },
+    update(patch) {
+      const merged = Object.assign({}, config, patch || {});
+      if (patch && patch.customColors) merged.customColors = Object.assign({}, config.customColors, patch.customColors);
+      return commitSettings(merged);
+    },
+    replace(raw) { return commitSettings(raw); },
+    reset() { return commitSettings(cloneJson(DEFAULT_CONFIG)); },
+    subscribe(fn) { settingsSubscribers.add(fn); return () => settingsSubscribers.delete(fn); },
+    exportSettings() { return JSON.stringify(config, null, 2); },
+    importSettings(text) {
+      try {
+        const parsed = typeof text === 'string' ? JSON.parse(text) : text;
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Settings JSON must be an object.');
+        const before = config;
+        const next = normalizeSettings(parsed);
+        commitSettings(next);
+        return { ok: true, changed: JSON.stringify(before) !== JSON.stringify(config), settings: cloneJson(config) };
+      } catch (err) { recordDiagError('import', err); return { ok: false, error: errorMessage(err) }; }
+    }
+  };
+
+  // ---------------------------------------------------------------------------
   // Lifecycle
   // ---------------------------------------------------------------------------
   let startAttempts = 0;
@@ -1750,11 +2502,18 @@
   function start() {
     if (started || isDisabledHere()) return;
     started = true;
-    installPageHooks();
+    ExclusionManager.setSelectors(config.excludedSelectors);
+    setActivePalette(resolvePalette(config));
+    ensurePaletteVars();
+    installPageHooks(pageWindow, document);
     installGlobalListeners();
-    try { observer = new MutationObserver(onMutations); } catch (_) { observer = null; }
+    try { observer = new MutationObserver(batchedMutations); } catch (err) { observer = null; recordDiagError('observer', err); }
     attachSizeObserver();
     for (const record of rootRecords.values()) {
+      if (record.isDoc && record.doc && record.doc.documentElement) {
+        applyPaletteVariablesTo(record.doc.documentElement, activePalette, true);
+        applyPolicyToDoc(record.doc);
+      }
       record.observed = false;
       observeRecord(record);
       attachBaseStyle(record);
@@ -1763,6 +2522,7 @@
     const docRec = ensureRoot(document, null);
     observeRecord(docRec);
     attachBaseStyle(docRec);
+    if (lightLike()) attachLightStyle(docRec);
     attachRootEvents(document);
     armBoot();
   }
@@ -1798,6 +2558,7 @@
     booted = true;
     if (bootObserver) { try { bootObserver.disconnect(); } catch (_) { /* ignore */ } bootObserver = null; }
     html.removeAttribute(PREFIX + 'boot');
+    ensurePaletteVars();
     const next = computePolicy();
     applyPolicy(next);
     const docRec = docRecord();
@@ -1806,6 +2567,7 @@
       if (lightLike()) attachLightStyle(docRec);
       rootDirty.add(docRec);
     }
+    scanFrames(document, 0);
     scheduleFlush();
   }
 
@@ -1827,12 +2589,27 @@
         try { record.baseEl.remove(); } catch (_) { /* ignore */ }
       }
       record.baseMode = null; record.baseEl = null; record.observed = false;
+      if (record.isDoc && record.doc) {
+        const rootEl = record.doc.documentElement;
+        if (rootEl) {
+          try { rootEl.removeAttribute(attrName('theme')); rootEl.removeAttribute(PREFIX + 'boot'); } catch (_) { /* ignore */ }
+          clearPaletteVariablesFrom(rootEl);
+        }
+      }
     }
-    const html = document.documentElement;
-    if (html) { html.removeAttribute(attrName('theme')); html.removeAttribute(PREFIX + 'boot'); }
+    // Frames sharing a document with no record are handled defensively too.
+    for (const frame of Array.from(document.querySelectorAll('iframe,frame'))) {
+      try { if (frame.contentDocument) clearPaletteVariablesFrom(frame.contentDocument.documentElement); } catch (_) { /* cross-origin */ }
+    }
     transitionProps = new WeakMap();
     transitioningCount = 0;
+    if (frameScanTimer) { clearTimeout(frameScanTimer); frameScanTimer = 0; }
     cleanupPendingNoTrans();
+  }
+
+  function batchedMutations(mutations) {
+    try { onMutations(mutations); }
+    catch (err) { recordDiagError('mutationObserver', err); }
   }
 
   // ---------------------------------------------------------------------------
@@ -1850,16 +2627,12 @@
     const modeLabel = config.mode === 'blackout' ? 'Blackout' : 'Auto';
     const entries = [
       [disabled ? `Pure Black: enable on ${hostname || 'this site'}` : `Pure Black: disable on ${hostname || 'this site'}`, () => {
-        if (disabled) config.disabledHosts = config.disabledHosts.filter(p => !hostMatches(p));
-        else if (hostname) config.disabledHosts = Array.from(new Set(config.disabledHosts.concat(hostname)));
-        saveConfig();
-        try { pageWindow.location.reload(); } catch (_) { /* ignore */ }
+        if (hostname) SiteCompatibility.setHostEnabled(hostname, disabled);
       }],
       [`Pure Black: mode: ${modeLabel} (click for ${config.mode === 'blackout' ? 'Auto' : 'Blackout'})`, () => {
-        config.mode = config.mode === 'blackout' ? 'auto' : 'blackout';
-        saveConfig();
-        try { pageWindow.location.reload(); } catch (_) { /* ignore */ }
+        SettingsManager.update({ mode: config.mode === 'blackout' ? 'auto' : 'blackout' });
       }],
+      ['Pure Black: open settings dashboard', () => { DashboardManager.open(); }],
       ['Pure Black: re-scan this page now', () => {
         if (isDisabledHere()) return;
         if (!started) start(); else { scheduleThemeCheck(true, 0); }
@@ -1942,8 +2715,996 @@
   }
 
   // ---------------------------------------------------------------------------
+  // DashboardManager: Shadow-DOM settings UI, live preview and diagnostics
+  // ---------------------------------------------------------------------------
+  const DASHBOARD_CSS = `
+:host{all:initial;color-scheme:dark;}
+*,*::before,*::after{box-sizing:border-box;}
+[hidden]{display:none !important;}
+.pb-root{--pb-ui-bg:#0c1016;--pb-ui-panel:#121821;--pb-ui-elevated:#182130;--pb-ui-border:#2a3547;--pb-ui-text:#eef3fb;--pb-ui-muted:#9eabbf;--pb-ui-accent:#6ea8fe;--pb-ui-danger:#ff8b8b;position:fixed;inset:0;z-index:2147483647;pointer-events:none;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.45;color:var(--pb-ui-text);-webkit-font-smoothing:antialiased;}
+.pb-fab{position:fixed;right:18px;bottom:18px;pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--pb-ui-accent);background:rgba(12,16,22,.92);color:var(--pb-ui-text);box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;display:flex;align-items:center;justify-content:center;font:700 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.04em;transition:transform .15s ease,border-color .15s ease,background .15s ease;}
+.pb-fab:hover{transform:translateY(-2px);background:#151d2b;border-color:#9cc2ff;}
+.pb-fab:focus-visible,.pb-btn:focus-visible,.pb-icon-btn:focus-visible,.pb-tab:focus-visible,.pb-preset:focus-visible,.pb-chip-remove:focus-visible,.pb-root input:focus-visible,.pb-root select:focus-visible,.pb-root textarea:focus-visible{outline:2px solid var(--pb-ui-accent);outline-offset:2px;}
+.pb-overlay{position:fixed;inset:0;pointer-events:auto;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.58);backdrop-filter:blur(5px);}
+.pb-panel{width:min(940px,100%);max-height:min(90vh,860px);display:flex;flex-direction:column;background:var(--pb-ui-panel);border:1px solid var(--pb-ui-border);border-radius:18px;box-shadow:0 26px 80px rgba(0,0,0,.62);overflow:hidden;outline:none;}
+.pb-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 20px 14px;border-bottom:1px solid var(--pb-ui-border);}
+.pb-header h2{margin:0;font-size:19px;line-height:1.2;font-weight:700;letter-spacing:-.01em;color:var(--pb-ui-text);}
+.pb-sub{margin:4px 0 0;color:var(--pb-ui-muted);font-size:12.5px;}
+.pb-icon-btn{pointer-events:auto;appearance:none;border:1px solid var(--pb-ui-border);background:var(--pb-ui-elevated);color:var(--pb-ui-text);width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center;}
+.pb-icon-btn:hover{background:#223047;border-color:#41506a;}
+.pb-tabs{display:flex;gap:4px;padding:8px 14px 0;border-bottom:1px solid var(--pb-ui-border);background:#0f141c;overflow-x:auto;}
+.pb-tab{appearance:none;border:0;background:transparent;color:var(--pb-ui-muted);padding:9px 13px 10px;border-radius:9px 9px 0 0;cursor:pointer;font:600 13px/1.2 inherit;white-space:nowrap;border-bottom:2px solid transparent;}
+.pb-tab:hover{color:var(--pb-ui-text);background:rgba(255,255,255,.04);}
+.pb-tab[aria-selected="true"]{color:var(--pb-ui-text);border-bottom-color:var(--pb-ui-accent);background:rgba(110,168,254,.08);}
+.pb-body{padding:16px 20px 20px;overflow:auto;flex:1;scrollbar-color:#3a4760 transparent;}
+.pb-section{padding:14px 16px;border:1px solid var(--pb-ui-border);border-radius:13px;background:rgba(255,255,255,.018);margin-bottom:13px;}
+.pb-section:last-child{margin-bottom:0;}
+.pb-section h3{margin:0 0 8px;font-size:13.5px;font-weight:650;letter-spacing:.01em;color:var(--pb-ui-text);}
+.pb-heading-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
+.pb-heading-row h3{margin:0;}
+.pb-hint{margin:6px 0 9px;color:var(--pb-ui-muted);font-size:12px;}
+.pb-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;border:1px solid var(--pb-ui-border);background:var(--pb-ui-elevated);color:var(--pb-ui-accent);font-size:11px;font-weight:650;letter-spacing:.02em;}
+.pb-toggle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 18px;align-items:center;}
+.pb-check{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--pb-ui-text);font-size:13px;user-select:none;}
+.pb-root input[type="checkbox"]{accent-color:var(--pb-ui-accent);width:16px;height:16px;margin:0;}
+.pb-root input[type="checkbox"]:disabled{opacity:.45;cursor:not-allowed;}
+.pb-inline{display:inline-flex;align-items:center;gap:8px;color:var(--pb-ui-muted);font-size:12.5px;}
+.pb-root input[type="text"],.pb-root select,.pb-root textarea{appearance:none;background:#0c1118;color:var(--pb-ui-text);border:1px solid var(--pb-ui-border);border-radius:8px;padding:8px 10px;font:inherit;font-size:12.5px;min-width:0;}
+.pb-root input[type="text"]{flex:1;}
+.pb-root select{padding-right:28px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--pb-ui-muted) 50%),linear-gradient(135deg,var(--pb-ui-muted) 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;}
+.pb-root textarea{width:100%;min-height:96px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;line-height:1.5;}
+.pb-inline-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;}
+.pb-inline-form input[type="text"]{min-width:160px;}
+.pb-presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:9px;}
+.pb-preset{appearance:none;text-align:left;border:1px solid var(--pb-ui-border);background:var(--pb-ui-elevated);color:var(--pb-ui-text);border-radius:11px;padding:11px 12px;cursor:pointer;display:flex;flex-direction:column;gap:4px;font:inherit;transition:border-color .15s ease,background .15s ease,transform .15s ease;}
+.pb-preset:hover{transform:translateY(-1px);border-color:#465978;background:#1c283a;}
+.pb-preset[aria-pressed="true"]{border-color:var(--pb-ui-accent);background:rgba(110,168,254,.13);box-shadow:inset 0 0 0 1px rgba(110,168,254,.28);}
+.pb-preset-name{font-weight:650;font-size:13px;}
+.pb-preset-tag{font-size:11.5px;color:var(--pb-ui-muted);line-height:1.35;}
+.pb-colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:9px 14px;}
+.pb-color-row{display:flex;flex-direction:column;gap:4px;}
+.pb-color-row label{font-size:12px;color:var(--pb-ui-muted);}
+.pb-color-inputs{display:flex;align-items:center;gap:7px;}
+.pb-root input[type="color"]{appearance:none;-webkit-appearance:none;width:38px;height:34px;padding:2px;border:1px solid var(--pb-ui-border);border-radius:8px;background:#0c1118;cursor:pointer;flex:0 0 auto;}
+.pb-root input[type="color"]::-webkit-color-swatch-wrapper{padding:0;}
+.pb-root input[type="color"]::-webkit-color-swatch{border:0;border-radius:5px;}
+.pb-root input[type="color"]::-moz-color-swatch{border:0;border-radius:5px;}
+.pb-color-inputs input[type="text"]{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;}
+.pb-preview{background:var(--pv-bg,#000);border:1px solid var(--pv-border,rgba(255,255,255,.16));border-radius:12px;padding:14px;color:var(--pv-fg,#f2f2f2);transition:background-color .15s ease,border-color .15s ease,color .15s ease;}
+.pb-preview-card{background:var(--pv-surface,#000);border:1px solid var(--pv-border,rgba(255,255,255,.16));border-radius:10px;padding:14px;}
+.pb-preview-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:9px;}
+.pb-preview-title{font-weight:650;color:var(--pv-fg,#f2f2f2);font-size:13.5px;}
+.pb-preview-sub{color:var(--pv-fg2,#b0b0b0);font-size:12px;margin-top:2px;}
+.pb-preview-dot{width:12px;height:12px;border-radius:50%;background:var(--pv-accent,#0d6efd);box-shadow:0 0 0 3px color-mix(in srgb,var(--pv-accent,#0d6efd) 22%,transparent);flex:0 0 auto;margin-top:2px;}
+.pb-preview-text{margin:0 0 12px;color:var(--pv-fg,#f2f2f2);font-size:12.5px;}
+.pb-preview-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.pb-preview-btn{display:inline-flex;align-items:center;justify-content:center;padding:6px 11px;border-radius:15px;background:var(--pv-accent,#0d6efd);color:var(--pv-on-accent,#fff);font-size:11.5px;font-weight:650;}
+.pb-preview-chip{display:inline-flex;align-items:center;padding:5px 10px;border:1px solid var(--pv-border,rgba(255,255,255,.16));border-radius:999px;color:var(--pv-fg2,#b0b0b0);font-size:11.5px;background:var(--pv-bg,#000);}
+.pb-btn{appearance:none;pointer-events:auto;border:1px solid var(--pb-ui-border);background:var(--pb-ui-elevated);color:var(--pb-ui-text);padding:7px 11px;border-radius:8px;cursor:pointer;font:600 12px/1.2 inherit;white-space:nowrap;}
+.pb-btn:hover{background:#223047;border-color:#41506a;}
+.pb-btn-danger{border-color:rgba(255,139,139,.35);color:#ffc0c0;background:rgba(255,139,139,.08);}
+.pb-btn-danger:hover{background:rgba(255,139,139,.16);border-color:rgba(255,139,139,.6);}
+.pb-btn-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.pb-list{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+.pb-list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 9px;border:1px solid var(--pb-ui-border);border-radius:8px;background:#0d131c;}
+.pb-list-item code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:var(--pb-ui-text);overflow-wrap:anywhere;}
+.pb-chip-remove{appearance:none;border:1px solid transparent;background:transparent;color:var(--pb-ui-muted);cursor:pointer;font:600 11px/1.2 inherit;padding:4px 7px;border-radius:6px;flex:0 0 auto;}
+.pb-chip-remove:hover{color:#ffc0c0;border-color:rgba(255,139,139,.35);background:rgba(255,139,139,.08);}
+.pb-empty{color:var(--pb-ui-muted);font-size:12px;padding:2px 0;}
+.pb-diag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:9px;}
+.pb-stat{border:1px solid var(--pb-ui-border);background:#0d131c;border-radius:9px;padding:8px 10px;min-width:0;}
+.pb-stat-label{display:block;color:var(--pb-ui-muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;}
+.pb-stat-value{display:block;color:var(--pb-ui-text);font-size:12px;font-weight:600;overflow-wrap:anywhere;}
+.pb-issue-item{border:1px solid rgba(255,196,120,.32);background:rgba(255,196,120,.07);color:#ffe0b5;border-radius:8px;padding:8px 10px;font-size:12px;overflow-wrap:anywhere;}
+.pb-error-item{border:1px solid rgba(255,139,139,.36);background:rgba(255,139,139,.08);color:#ffd0d0;border-radius:8px;padding:8px 10px;font-size:12px;overflow-wrap:anywhere;}
+.pb-inspector-item{border:1px solid var(--pb-ui-border);border-radius:9px;background:#0d131c;padding:9px 10px;}
+.pb-inspector-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.pb-inspector-head code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:var(--pb-ui-accent);}
+.pb-inspector-text{font-size:12px;color:var(--pb-ui-muted);overflow-wrap:anywhere;}
+.pb-inspector-colors{margin-top:5px;display:grid;gap:2px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;color:var(--pb-ui-muted);overflow-wrap:anywhere;}
+.pb-inspector-flags{margin-top:5px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;color:#c6d5ef;overflow-wrap:anywhere;}
+.pb-report{margin:8px 0 0;padding:10px 12px;border:1px solid var(--pb-ui-border);border-radius:9px;background:#080c12;color:#c8d5e8;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;line-height:1.5;max-height:260px;overflow:auto;white-space:pre;tab-size:2;}
+.pb-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;border-top:1px solid var(--pb-ui-border);background:#0f141c;flex-wrap:wrap;}
+.pb-status{font-size:12px;color:var(--pb-ui-muted);min-height:16px;flex:1 1 180px;}
+.pb-status.is-error{color:#ffb3b3;}
+.pb-footer-actions{display:flex;gap:8px;flex-wrap:wrap;}
+@media (max-width:640px){
+ .pb-overlay{padding:0;align-items:flex-end;}
+ .pb-panel{width:100%;max-height:92vh;border-radius:16px 16px 0 0;}
+ .pb-header{padding:15px 16px 12px;}
+ .pb-body{padding:13px 14px 16px;}
+ .pb-footer{padding:10px 14px;}
+}
+@media (prefers-reduced-motion:reduce){
+ .pb-fab,.pb-preset,.pb-preview{transition:none;}
+}
+`;
+
+  const COLOR_FIELD_LABELS = {
+    bg: 'Background', surface: 'Secondary background', text: 'Text',
+    secondaryText: 'Secondary text', border: 'Border', accent: 'Accent'
+  };
+  const dashboardColorFields = [];
+  let dashboardHost = null, dashboardRoot = null, dashboardPanel = null, dashboardOverlay = null, dashboardFab = null;
+  let dashboardInitialized = false, dashboardOpen = false, dashboardTab = 'appearance';
+  let dashboardInitTimer = 0, dashboardInitAttempts = 0;
+  let dashboardStatusTimer = 0, dashboardDiagTimer = 0, dashboardColorTimer = 0;
+  let dashboardDraftCustom = null, dashboardLastFocus = null, dashboardUnsubscribe = null;
+
+  function dashboardQuery(selector) { return dashboardRoot ? dashboardRoot.querySelector(selector) : null; }
+  function dashboardQueryAll(selector) { return dashboardRoot ? Array.from(dashboardRoot.querySelectorAll(selector)) : []; }
+
+  function colorInputValue(value) {
+    const c = parseColor(value);
+    if (!c) return '#000000';
+    const hex = v => Math.round(clamp01(v) * 255).toString(16).padStart(2, '0');
+    return '#' + hex(c.r) + hex(c.g) + hex(c.b);
+  }
+  function paletteToColorMap(palette) {
+    return {
+      bg: palette.bg, surface: palette.surface, text: palette.text,
+      secondaryText: palette.secondaryText, border: palette.border, accent: palette.accent
+    };
+  }
+  function readableOn(color) {
+    const c = parseColor(color) || BLACK;
+    return contrast(c, WHITE) >= contrast(c, BLACK) ? '#ffffff' : '#000000';
+  }
+  function dashboardSetStatus(message, isError) {
+    const el = dashboardQuery('[data-pb-role="status"]');
+    if (!el) return;
+    el.textContent = message || '';
+    el.classList.toggle('is-error', !!isError);
+    if (dashboardStatusTimer) { clearTimeout(dashboardStatusTimer); dashboardStatusTimer = 0; }
+    if (message) {
+      dashboardStatusTimer = setTimeout(() => {
+        dashboardStatusTimer = 0;
+        if (!el) return;
+        el.textContent = ''; el.classList.remove('is-error');
+      }, isError ? 8000 : 4000);
+    }
+  }
+  function cancelDashboardColorDraft() {
+    if (dashboardColorTimer) { clearTimeout(dashboardColorTimer); dashboardColorTimer = 0; }
+    dashboardDraftCustom = null;
+  }
+
+  function dashboardSkeleton() {
+    const presetCards = Object.keys(PRESET_DEFINITIONS).map(id => {
+      const def = PRESET_DEFINITIONS[id];
+      return '<button type="button" class="pb-preset" data-pb-preset="' + id + '" aria-pressed="false">' +
+        '<span class="pb-preset-name">' + def.label + '</span>' +
+        '<span class="pb-preset-tag">' + def.tagline + '</span></button>';
+    }).join('');
+    const colorRows = COLOR_FIELDS.map(field => {
+      const label = COLOR_FIELD_LABELS[field];
+      return '<div class="pb-color-row"><label for="pb-color-text-' + field + '">' + label + '</label>' +
+        '<div class="pb-color-inputs">' +
+        '<input type="color" id="pb-color-picker-' + field + '" data-pb-color-picker="' + field + '" aria-label="' + label + ' picker">' +
+        '<input type="text" id="pb-color-text-' + field + '" data-pb-color-text="' + field + '" spellcheck="false" autocomplete="off" aria-label="' + label + ' CSS color">' +
+        '</div></div>';
+    }).join('');
+    return '<style>' + DASHBOARD_CSS + '</style>' +
+      '<div class="pb-root">' +
+        '<button type="button" class="pb-fab" data-pb-action="open" aria-label="Open Pure Black settings" title="Pure Black settings (Alt+Shift+B)" aria-expanded="false">PB</button>' +
+        '<div class="pb-overlay" data-open="false" hidden>' +
+          '<section class="pb-panel" role="dialog" aria-modal="true" aria-labelledby="pb-dialog-title" tabindex="-1">' +
+            '<header class="pb-header">' +
+              '<div><h2 id="pb-dialog-title">Pure Black</h2><p class="pb-sub">Appearance, exclusions and diagnostics</p></div>' +
+              '<button type="button" class="pb-icon-btn" data-pb-action="close" aria-label="Close settings" title="Close (Escape)">&#10005;</button>' +
+            '</header>' +
+            '<div class="pb-tabs" role="tablist" aria-label="Settings sections">' +
+              '<button type="button" class="pb-tab" role="tab" id="pb-tab-appearance" aria-controls="pb-panel-appearance" aria-selected="true" data-pb-tab="appearance">Appearance</button>' +
+              '<button type="button" class="pb-tab" role="tab" id="pb-tab-site" aria-controls="pb-panel-site" aria-selected="false" tabindex="-1" data-pb-tab="site">Site &amp; exclusions</button>' +
+              '<button type="button" class="pb-tab" role="tab" id="pb-tab-diagnostics" aria-controls="pb-panel-diagnostics" aria-selected="false" tabindex="-1" data-pb-tab="diagnostics">Diagnostics</button>' +
+            '</div>' +
+            '<div class="pb-body">' +
+              '<section id="pb-panel-appearance" role="tabpanel" aria-labelledby="pb-tab-appearance" data-pb-panel="appearance">' +
+                '<div class="pb-section">' +
+                  '<h3>Theme policy</h3>' +
+                  '<div class="pb-toggle-grid">' +
+                    '<label class="pb-check"><input type="checkbox" data-pb-toggle="enabled"><span>Enable Pure Black globally</span></label>' +
+                    '<label class="pb-inline" for="pb-mode-select">Mode' +
+                      '<select id="pb-mode-select" data-pb-field="mode">' +
+                        '<option value="auto">Auto (preserve native dark)</option>' +
+                        '<option value="blackout">Blackout (force dark palette)</option>' +
+                        '<option value="off">Off</option>' +
+                      '</select></label>' +
+                  '</div>' +
+                  '<p class="pb-hint" data-pb-role="mode-hint"></p>' +
+                '</div>' +
+                '<div class="pb-section">' +
+                  '<div class="pb-heading-row"><h3>Preset</h3><span class="pb-pill" data-pb-role="palette-badge"></span></div>' +
+                  '<div class="pb-presets" role="group" aria-label="Appearance presets">' + presetCards + '</div>' +
+                '</div>' +
+                '<div class="pb-section">' +
+                  '<h3>Custom colors</h3>' +
+                  '<p class="pb-hint">Editing any color switches to a custom palette. Values accept hex, rgb(), hsl() or CSS color names.</p>' +
+                  '<div class="pb-colors">' + colorRows + '</div>' +
+                '</div>' +
+                '<div class="pb-section">' +
+                  '<h3>Live preview</h3>' +
+                  '<div class="pb-preview" data-pb-preview>' +
+                    '<div class="pb-preview-card">' +
+                      '<div class="pb-preview-top">' +
+                        '<div><div class="pb-preview-title" data-pb-preview="title">Pure Black</div>' +
+                        '<div class="pb-preview-sub">Secondary text on the surface layer</div></div>' +
+                        '<span class="pb-preview-dot" aria-hidden="true"></span>' +
+                      '</div>' +
+                      '<p class="pb-preview-text">Readable body text on the primary background.</p>' +
+                      '<div class="pb-preview-row"><span class="pb-preview-btn">Accent action</span><span class="pb-preview-chip">Bordered chip</span></div>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</section>' +
+              '<section id="pb-panel-site" role="tabpanel" aria-labelledby="pb-tab-site" data-pb-panel="site" hidden>' +
+                '<div class="pb-section">' +
+                  '<h3>This website</h3>' +
+                  '<p class="pb-hint" data-pb-role="site-label"></p>' +
+                  '<label class="pb-check"><input type="checkbox" data-pb-toggle="site-enabled"><span data-pb-role="site-toggle-label">Enable on this site</span></label>' +
+                  '<p class="pb-hint" data-pb-role="site-status"></p>' +
+                '</div>' +
+                '<div class="pb-section">' +
+                  '<h3>Website exclusions</h3>' +
+                  '<p class="pb-hint">Hostnames where Pure Black stays off. Use *.example.com for subdomains.</p>' +
+                  '<div class="pb-inline-form">' +
+                    '<input type="text" data-pb-field="host-input" placeholder="example.com" spellcheck="false" autocomplete="off" aria-label="Website to exclude">' +
+                    '<button type="button" class="pb-btn" data-pb-action="add-host">Add site</button>' +
+                  '</div>' +
+                  '<div class="pb-list" data-pb-list="hosts"></div>' +
+                '</div>' +
+                '<div class="pb-section">' +
+                  '<h3>Element exclusions</h3>' +
+                  '<p class="pb-hint">CSS selectors to leave untouched. Everything outside the selector is still themed.</p>' +
+                  '<div class="pb-inline-form">' +
+                    '<input type="text" data-pb-field="selector-input" placeholder=".brand-logo, #video-player" spellcheck="false" autocomplete="off" aria-label="CSS selector to exclude">' +
+                    '<button type="button" class="pb-btn" data-pb-action="add-selector">Add selector</button>' +
+                  '</div>' +
+                  '<div class="pb-list" data-pb-list="selectors"></div>' +
+                '</div>' +
+                '<div class="pb-section">' +
+                  '<h3>Interface</h3>' +
+                  '<label class="pb-check"><input type="checkbox" data-pb-toggle="floating"><span>Show floating settings button</span></label>' +
+                  '<div class="pb-inline-form">' +
+                    '<label class="pb-inline" for="pb-shortcut-input">Shortcut</label>' +
+                    '<input type="text" id="pb-shortcut-input" data-pb-field="shortcut" placeholder="Alt+Shift+B" spellcheck="false" autocomplete="off" aria-label="Dashboard keyboard shortcut">' +
+                    '<button type="button" class="pb-btn" data-pb-action="set-shortcut">Apply shortcut</button>' +
+                  '</div>' +
+                  '<p class="pb-hint">Needs Ctrl, Alt or Meta plus a key, for example Alt+Shift+B or Ctrl+Alt+P.</p>' +
+                '</div>' +
+                '<div class="pb-section">' +
+                  '<h3>Backup &amp; restore</h3>' +
+                  '<div class="pb-btn-row">' +
+                    '<button type="button" class="pb-btn" data-pb-action="export-settings">Export settings</button>' +
+                    '<button type="button" class="pb-btn" data-pb-action="import-settings">Import settings</button>' +
+                  '</div>' +
+                  '<p class="pb-hint">Export downloads a JSON file and fills the box below. Paste JSON here and choose Import to restore settings.</p>' +
+                  '<textarea data-pb-field="settings-json" rows="5" spellcheck="false" placeholder="Exported settings JSON appears here. Paste settings JSON to import." aria-label="Settings JSON"></textarea>' +
+                '</div>' +
+              '</section>' +
+              '<section id="pb-panel-diagnostics" role="tabpanel" aria-labelledby="pb-tab-diagnostics" data-pb-panel="diagnostics" hidden>' +
+                '<div class="pb-section">' +
+                  '<div class="pb-heading-row"><h3>Diagnostics</h3><div class="pb-btn-row">' +
+                    '<button type="button" class="pb-btn" data-pb-action="refresh-diag">Refresh</button>' +
+                    '<button type="button" class="pb-btn" data-pb-action="export-report">Export report</button>' +
+                  '</div></div>' +
+                  '<label class="pb-check"><input type="checkbox" data-pb-toggle="debug"><span>Debug mode (verbose console logging)</span></label>' +
+                  '<p class="pb-hint">Local-only diagnostics. Console logging stays quiet unless debug mode is on.</p>' +
+                  '<div class="pb-diag-grid" data-pb-role="diag-summary"></div>' +
+                '</div>' +
+                '<div class="pb-section">' +
+                  '<h3>Compatibility reports</h3>' +
+                  '<p class="pb-hint">Browser security boundaries and site-level notes detected on this page.</p>' +
+                  '<div class="pb-list" data-pb-list="issues"></div>' +
+                '</div>' +
+                '<div class="pb-section">' +
+                  '<h3>Errors</h3>' +
+                  '<div class="pb-list" data-pb-list="errors"></div>' +
+                '</div>' +
+                '<div class="pb-section">' +
+                  '<h3>Modified element inspector</h3>' +
+                  '<div class="pb-inline-form">' +
+                    '<input type="text" data-pb-field="inspector-filter" placeholder="Filter by tag, id, class or text" spellcheck="false" autocomplete="off" aria-label="Filter modified elements">' +
+                    '<button type="button" class="pb-btn" data-pb-action="refresh-diag">Inspect</button>' +
+                  '</div>' +
+                  '<div class="pb-list pb-inspector" data-pb-list="inspector"></div>' +
+                '</div>' +
+                '<div class="pb-section">' +
+                  '<h3>Raw report</h3>' +
+                  '<pre class="pb-report" data-pb-field="report-json" tabindex="0"></pre>' +
+                '</div>' +
+              '</section>' +
+            '</div>' +
+            '<footer class="pb-footer">' +
+              '<span class="pb-status" data-pb-role="status" role="status" aria-live="polite"></span>' +
+              '<div class="pb-footer-actions"><button type="button" class="pb-btn pb-btn-danger" data-pb-action="reset">Reset settings</button></div>' +
+            '</footer>' +
+          '</section>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderDashboardPreview(palette) {
+    const preview = dashboardQuery('[data-pb-preview]');
+    if (!preview) return;
+    preview.style.setProperty('--pv-bg', palette.bg);
+    preview.style.setProperty('--pv-surface', palette.surface);
+    preview.style.setProperty('--pv-fg', palette.text);
+    preview.style.setProperty('--pv-fg2', palette.secondaryText);
+    preview.style.setProperty('--pv-border', palette.border);
+    preview.style.setProperty('--pv-accent', palette.accent);
+    preview.style.setProperty('--pv-on-accent', readableOn(palette.accent));
+    const title = dashboardQuery('[data-pb-preview="title"]');
+    if (title) title.textContent = palette.custom ? 'Custom palette preview' : palette.label + ' preview';
+  }
+
+  function renderDashboardColorInputs(palette) {
+    const active = dashboardRoot ? dashboardRoot.activeElement : null;
+    const colors = paletteToColorMap(palette);
+    for (const field of COLOR_FIELDS) {
+      const text = dashboardQuery('[data-pb-color-text="' + field + '"]');
+      const picker = dashboardQuery('[data-pb-color-picker="' + field + '"]');
+      const value = colors[field];
+      if (text && (!dashboardDraftCustom || active !== text)) text.value = value;
+      if (picker) picker.value = colorInputValue(value);
+    }
+  }
+
+  function renderDashboardList(kind, items) {
+    const container = dashboardQuery('[data-pb-list="' + kind + '"]');
+    if (!container) return;
+    container.textContent = '';
+    if (!items.length) {
+      const empty = document.createElement('span');
+      empty.className = 'pb-empty';
+      empty.textContent = kind === 'hosts' ? 'No website exclusions.' : 'No element exclusions.';
+      container.appendChild(empty);
+      return;
+    }
+    for (const item of items) {
+      const row = document.createElement('div');
+      row.className = 'pb-list-item';
+      const code = document.createElement('code');
+      code.textContent = item;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'pb-chip-remove';
+      button.dataset.pbAction = kind === 'hosts' ? 'remove-host' : 'remove-selector';
+      button.dataset.pbValue = item;
+      button.textContent = 'Remove';
+      button.setAttribute('aria-label', 'Remove ' + item);
+      row.append(code, button);
+      container.appendChild(row);
+    }
+  }
+
+  function renderDashboardMessages(listName, entries, emptyText, itemClass) {
+    const container = dashboardQuery('[data-pb-list="' + listName + '"]');
+    if (!container) return;
+    container.textContent = '';
+    if (!entries.length) {
+      const empty = document.createElement('span');
+      empty.className = 'pb-empty'; empty.textContent = emptyText;
+      container.appendChild(empty);
+      return;
+    }
+    for (const entry of entries) {
+      const item = document.createElement('div');
+      item.className = itemClass;
+      item.textContent = entry;
+      container.appendChild(item);
+    }
+  }
+
+  function renderDashboardInspector() {
+    const container = dashboardQuery('[data-pb-list="inspector"]');
+    if (!container) return;
+    const filter = dashboardQuery('[data-pb-field="inspector-filter"]');
+    const items = DiagnosticsManager.inspector(filter ? filter.value : '', 30);
+    container.textContent = '';
+    if (!items.length) {
+      const empty = document.createElement('span');
+      empty.className = 'pb-empty';
+      empty.textContent = 'No modified elements match this filter yet.';
+      container.appendChild(empty);
+      return;
+    }
+    for (const item of items) {
+      const card = document.createElement('div');
+      card.className = 'pb-inspector-item';
+      const head = document.createElement('div');
+      head.className = 'pb-inspector-head';
+      const label = document.createElement('code');
+      label.textContent = item.label;
+      head.appendChild(label);
+      if (item.text) {
+        const text = document.createElement('span');
+        text.className = 'pb-inspector-text';
+        text.textContent = '“' + item.text + '”';
+        head.appendChild(text);
+      }
+      card.appendChild(head);
+      const colors = document.createElement('div');
+      colors.className = 'pb-inspector-colors';
+      for (const [name, before, after] of [
+        ['Background', item.original.background, item.current.background],
+        ['Text', item.original.color, item.current.color],
+        ['Border', item.original.border, item.current.border]
+      ]) {
+        const line = document.createElement('div');
+        line.textContent = name + ': ' + (before || '—') + ' → ' + (after || '—');
+        colors.appendChild(line);
+      }
+      card.appendChild(colors);
+      const flags = item.flags.concat(item.custom);
+      if (flags.length) {
+        const meta = document.createElement('div');
+        meta.className = 'pb-inspector-flags';
+        meta.textContent = flags.join('  ');
+        card.appendChild(meta);
+      }
+      container.appendChild(card);
+    }
+  }
+
+  function renderDashboardDiagnostics() {
+    if (!dashboardRoot) return;
+    const report = DiagnosticsManager.report();
+    const grid = dashboardQuery('[data-pb-role="diag-summary"]');
+    if (grid) {
+      grid.textContent = '';
+      const stats = [
+        ['Hostname', report.hostname || '(local page)'],
+        ['Detected theme', report.theme.detected],
+        ['Policy / attr', report.theme.policy + ' / ' + report.theme.appliedTheme],
+        ['Palette', report.theme.palette],
+        ['Processed (passes)', String(report.counts.processed)],
+        ['Modified elements', String(report.counts.modified)],
+        ['Skipped', report.counts.skipped + ' total'],
+        ['Exclusions', report.settings.disabledHosts.length + ' sites / ' + report.settings.excludedSelectors.length + ' selectors'],
+        ['Site enabled', report.settings.siteEnabled ? 'yes' : 'no'],
+        ['Observer', report.observer.callbacks + ' callbacks / ' + report.observer.mutations + ' mutations'],
+        ['Pass timing', report.performance.lastProcessingMs + ' ms last / ' + report.performance.averagePassMs + ' ms avg / ' + report.performance.maxProcessingMs + ' ms max'],
+        ['Rescans / theme checks', report.performance.fullRescans + ' / ' + report.performance.themeChecks],
+        ['Roots / frames', report.performance.trackedRoots + ' / ' + report.compatibility.frames.sameOrigin + ' same-origin, ' + report.compatibility.frames.crossOrigin + ' cross-origin, ' + report.compatibility.frames.restricted + ' restricted'],
+        ['Compatibility issues / errors', report.compatibility.issues.length + ' / ' + report.errors.length]
+      ];
+      for (const [label, value] of stats) {
+        const box = document.createElement('div');
+        box.className = 'pb-stat';
+        const l = document.createElement('span');
+        l.className = 'pb-stat-label'; l.textContent = label;
+        const v = document.createElement('span');
+        v.className = 'pb-stat-value'; v.textContent = value;
+        box.append(l, v);
+        grid.appendChild(box);
+      }
+    }
+    const issues = report.compatibility.issues.map(issue =>
+      issue.message + ' (count: ' + issue.count + ', first seen: ' + issue.firstSeen + ')');
+    renderDashboardMessages('issues', issues, 'No compatibility issues detected on this page.', 'pb-issue-item');
+    const errors = report.errors.map(entry => {
+      const when = entry.lastTime || entry.time || '';
+      return '[' + entry.scope + '] ' + entry.message + (entry.count > 1 ? ' (x' + entry.count + ')' : '') + (when ? ' — ' + when : '');
+    });
+    renderDashboardMessages('errors', errors, 'No errors recorded.', 'pb-error-item');
+    renderDashboardInspector();
+    const raw = dashboardQuery('[data-pb-field="report-json"]');
+    if (raw) raw.textContent = JSON.stringify(report, null, 2);
+  }
+
+  function syncDashboardDiagnosticsTimer() {
+    if (dashboardDiagTimer) { clearInterval(dashboardDiagTimer); dashboardDiagTimer = 0; }
+    if (dashboardInitialized && dashboardOpen && dashboardTab === 'diagnostics') {
+      dashboardDiagTimer = setInterval(() => {
+        if (!dashboardOpen || dashboardTab !== 'diagnostics') return;
+        renderDashboardDiagnostics();
+      }, 2000);
+    }
+  }
+
+  function selectDashboardTab(name) {
+    if (!dashboardRoot) return;
+    dashboardTab = (name === 'site' || name === 'diagnostics') ? name : 'appearance';
+    for (const tab of dashboardQueryAll('[data-pb-tab]')) {
+      const selected = tab.dataset.pbTab === dashboardTab;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    }
+    for (const panel of dashboardQueryAll('[data-pb-panel]')) {
+      panel.hidden = panel.dataset.pbPanel !== dashboardTab;
+    }
+    if (dashboardTab === 'diagnostics') renderDashboardDiagnostics();
+    syncDashboardDiagnosticsTimer();
+  }
+
+  function syncDashboardFromSettings() {
+    if (!dashboardRoot) return;
+    const rootEl = dashboardQuery('.pb-root');
+    if (rootEl && isValidColorValue(activePalette.accent)) rootEl.style.setProperty('--pb-ui-accent', activePalette.accent);
+
+    const enabled = dashboardQuery('[data-pb-toggle="enabled"]');
+    if (enabled) enabled.checked = !!config.enabled;
+    const mode = dashboardQuery('[data-pb-field="mode"]');
+    if (mode && (!dashboardRoot || dashboardRoot.activeElement !== mode)) mode.value = config.mode;
+    const modeHint = dashboardQuery('[data-pb-role="mode-hint"]');
+    if (modeHint) {
+      let hint = config.mode === 'blackout'
+        ? 'Forces the dark palette on every page, including native dark sites.'
+        : config.mode === 'off'
+          ? 'Theming is off; presets and settings remain saved.'
+          : 'Preserves pages with native dark themes and converts light pages.';
+      if (!config.enabled) hint += ' Globally disabled in Appearance.';
+      modeHint.textContent = hint;
+    }
+
+    const palette = activePalette;
+    const badge = dashboardQuery('[data-pb-role="palette-badge"]');
+    if (badge) badge.textContent = palette.custom ? 'Custom palette' : palette.label + ' preset';
+    for (const button of dashboardQueryAll('[data-pb-preset]')) {
+      const active = !palette.custom && config.preset === button.dataset.pbPreset;
+      button.setAttribute('aria-pressed', String(active));
+      button.classList.toggle('is-active', active);
+    }
+    renderDashboardColorInputs(palette);
+    renderDashboardPreview(palette);
+
+    const siteEnabled = dashboardQuery('[data-pb-toggle="site-enabled"]');
+    const siteLabel = dashboardQuery('[data-pb-role="site-label"]');
+    const siteToggleLabel = dashboardQuery('[data-pb-role="site-toggle-label"]');
+    const siteStatus = dashboardQuery('[data-pb-role="site-status"]');
+    const canToggleSite = !!hostname;
+    const disabledByHost = config.disabledHosts.some(pattern => hostMatches(pattern));
+    if (siteEnabled) {
+      siteEnabled.disabled = !canToggleSite;
+      siteEnabled.checked = canToggleSite && !disabledByHost;
+    }
+    if (siteLabel) siteLabel.textContent = hostname ? 'Current site: ' + hostname : 'No hostname is available for this page.';
+    if (siteToggleLabel) siteToggleLabel.textContent = hostname ? 'Enable Pure Black on ' + hostname : 'Website toggle unavailable';
+    if (siteStatus) {
+      siteStatus.textContent = !config.enabled ? 'Status: disabled globally.' :
+        config.mode === 'off' ? 'Status: mode is set to Off.' :
+        disabledByHost ? 'Status: disabled on this website by an exclusion.' :
+        'Status: active on this website.';
+    }
+
+    renderDashboardList('hosts', config.disabledHosts);
+    renderDashboardList('selectors', config.excludedSelectors);
+
+    const floating = dashboardQuery('[data-pb-toggle="floating"]');
+    if (floating) floating.checked = config.floatingButton !== false;
+    const debug = dashboardQuery('[data-pb-toggle="debug"]');
+    if (debug) debug.checked = config.debug === true;
+    const shortcut = dashboardQuery('[data-pb-field="shortcut"]');
+    if (shortcut && (!dashboardRoot || dashboardRoot.activeElement !== shortcut)) shortcut.value = config.shortcut;
+
+    if (dashboardFab) {
+      dashboardFab.hidden = config.floatingButton === false;
+      dashboardFab.setAttribute('aria-expanded', String(dashboardOpen));
+      dashboardFab.title = 'Pure Black settings (' + config.shortcut + ')';
+    }
+    if (dashboardOpen && dashboardTab === 'diagnostics') renderDashboardDiagnostics();
+  }
+
+  function ensureDashboardHostAttached() {
+    if (!dashboardHost || !document.body) return;
+    if (dashboardHost.parentNode !== document.body) document.body.appendChild(dashboardHost);
+  }
+
+  function openDashboard() {
+    if (!dashboardInitialized) initDashboard();
+    if (!dashboardRoot) return;
+    ensureDashboardHostAttached();
+    if (dashboardOpen) return;
+    dashboardLastFocus = (dashboardRoot.activeElement || document.activeElement || null);
+    dashboardOpen = true;
+    if (dashboardOverlay) { dashboardOverlay.hidden = false; dashboardOverlay.setAttribute('data-open', 'true'); }
+    syncDashboardFromSettings();
+    selectDashboardTab(dashboardTab);
+    if (dashboardFab) dashboardFab.setAttribute('aria-expanded', 'true');
+    if (dashboardPanel) { try { dashboardPanel.focus({ preventScroll: true }); } catch (_) { try { dashboardPanel.focus(); } catch (__) { /* ignore */ } } }
+    syncDashboardDiagnosticsTimer();
+  }
+
+  function closeDashboard() {
+    if (!dashboardOpen) return;
+    dashboardOpen = false;
+    if (dashboardOverlay) { dashboardOverlay.hidden = true; dashboardOverlay.setAttribute('data-open', 'false'); }
+    if (dashboardFab) dashboardFab.setAttribute('aria-expanded', 'false');
+    if (dashboardDiagTimer) { clearInterval(dashboardDiagTimer); dashboardDiagTimer = 0; }
+    const previous = dashboardLastFocus;
+    dashboardLastFocus = null;
+    if (previous && previous.isConnected && typeof previous.focus === 'function') {
+      try { previous.focus({ preventScroll: true }); } catch (_) { try { previous.focus(); } catch (__) { /* ignore */ } }
+    }
+  }
+
+  function dashboardEventKey(e) {
+    if (e.code) {
+      let m = /^Key([A-Z])$/.exec(e.code);
+      if (m) return m[1].toLowerCase();
+      m = /^Digit(\d)$/.exec(e.code);
+      if (m) return m[1];
+      if (/^F(?:[1-9]|1[0-2])$/.test(e.code)) return e.code.toLowerCase();
+      if (e.code === 'Space') return 'space';
+    }
+    let key = String(e.key || '').toLowerCase();
+    if (key === ' ') return 'space';
+    if (key === 'esc') return 'escape';
+    return key;
+  }
+  function dashboardShortcutMatches(e) {
+    const mods = parseShortcut(config.shortcut);
+    if (!mods) return false;
+    return !!e.ctrlKey === mods.ctrl && !!e.altKey === mods.alt &&
+      !!e.shiftKey === mods.shift && !!e.metaKey === mods.meta &&
+      dashboardEventKey(e) === mods.key;
+  }
+  function trapDashboardFocus(e) {
+    if (!dashboardOpen || !dashboardPanel) return;
+    const focusables = Array.from(dashboardPanel.querySelectorAll(
+      'button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[href],[tabindex]:not([tabindex="-1"])'
+    )).filter(el => !el.hidden && el.tabIndex !== -1 && el.getClientRects().length > 0);
+    if (!focusables.length) { e.preventDefault(); try { dashboardPanel.focus({ preventScroll: true }); } catch (_) { /* ignore */ } return; }
+    const active = dashboardRoot.activeElement;
+    const index = focusables.indexOf(active);
+    if (e.shiftKey) {
+      if (index <= 0) { e.preventDefault(); focusables[focusables.length - 1].focus(); }
+    } else if (index === -1 || index === focusables.length - 1) {
+      e.preventDefault(); focusables[0].focus();
+    }
+  }
+  function onDashboardGlobalKeyDown(e) {
+    if (e.isComposing) return;
+    if (dashboardOpen && e.key === 'Escape') {
+      e.preventDefault(); e.stopPropagation(); closeDashboard(); return;
+    }
+    if (dashboardOpen && e.key === 'Tab') { trapDashboardFocus(e); return; }
+    if (dashboardShortcutMatches(e)) {
+      e.preventDefault(); e.stopPropagation();
+      if (dashboardOpen) closeDashboard(); else openDashboard();
+    }
+  }
+
+  function applyDashboardShortcut() {
+    const input = dashboardQuery('[data-pb-field="shortcut"]');
+    if (!input) return;
+    const raw = input.value.trim();
+    const normalized = normalizeShortcut(raw);
+    if (!normalized) {
+      input.value = config.shortcut;
+      dashboardSetStatus('Shortcut needs Ctrl, Alt or Meta plus a key (for example Alt+Shift+B).', true);
+      return;
+    }
+    input.value = normalized;
+    if (normalized === config.shortcut) { dashboardSetStatus('Shortcut is already ' + normalized + '.'); return; }
+    SettingsManager.update({ shortcut: normalized });
+    dashboardSetStatus('Dashboard shortcut set to ' + normalized + '.');
+  }
+  function addDashboardHost() {
+    const input = dashboardQuery('[data-pb-field="host-input"]');
+    if (!input) return;
+    const value = normalizeHostPattern(input.value);
+    if (!value) { dashboardSetStatus('Enter a valid hostname such as example.com.', true); return; }
+    if (config.disabledHosts.includes(value)) { dashboardSetStatus(value + ' is already excluded.'); return; }
+    SettingsManager.update({ disabledHosts: config.disabledHosts.concat(value) });
+    input.value = '';
+    dashboardSetStatus('Added website exclusion: ' + value + '.');
+  }
+  function addDashboardSelector() {
+    const input = dashboardQuery('[data-pb-field="selector-input"]');
+    if (!input) return;
+    const value = input.value.trim();
+    if (!value || !isValidSelectorText(value)) { dashboardSetStatus('Enter a valid CSS selector.', true); return; }
+    if (config.excludedSelectors.includes(value)) { dashboardSetStatus('That selector is already excluded.'); return; }
+    SettingsManager.update({ excludedSelectors: config.excludedSelectors.concat(value) });
+    input.value = '';
+    dashboardSetStatus('Added element exclusion: ' + value + '.');
+  }
+  function exportDashboardSettings() {
+    const text = SettingsManager.exportSettings();
+    const box = dashboardQuery('[data-pb-field="settings-json"]');
+    if (box) box.value = text;
+    ExportManager.download('pure-black-settings.json', text);
+    dashboardSetStatus('Settings exported to JSON.');
+  }
+  function importDashboardSettings() {
+    const box = dashboardQuery('[data-pb-field="settings-json"]');
+    if (!box || !box.value.trim()) { dashboardSetStatus('Paste exported settings JSON into the box first.', true); return; }
+    cancelDashboardColorDraft();
+    const result = SettingsManager.importSettings(box.value);
+    if (!result.ok) { dashboardSetStatus('Import failed: ' + result.error, true); return; }
+    dashboardSetStatus(result.changed ? 'Settings imported and applied.' : 'Imported settings are already active.');
+  }
+  function exportDashboardReport() {
+    const text = DiagnosticsManager.exportReport();
+    const raw = dashboardQuery('[data-pb-field="report-json"]');
+    if (raw) raw.textContent = text;
+    ExportManager.download('pure-black-report-' + (hostname || 'local') + '.json', text);
+    dashboardSetStatus('Diagnostics report exported to JSON.');
+  }
+
+  function commitDashboardColorDraft() {
+    if (dashboardColorTimer) { clearTimeout(dashboardColorTimer); dashboardColorTimer = 0; }
+    if (!dashboardDraftCustom) return;
+    const colors = Object.assign({}, dashboardDraftCustom);
+    dashboardDraftCustom = null;
+    SettingsManager.update({ preset: 'custom', customColors: colors });
+    dashboardSetStatus('Custom palette applied.');
+  }
+  function dashboardColorInput(input) {
+    const field = input.dataset.pbColorText || input.dataset.pbColorPicker;
+    if (!field || !COLOR_FIELDS.includes(field)) return;
+    const value = input.value.trim();
+    if (!isValidColorValue(value)) return;
+    if (!dashboardDraftCustom) {
+      const base = config.preset === 'custom' ? config.customColors : paletteToColorMap(activePalette);
+      dashboardDraftCustom = Object.assign({}, base);
+    }
+    dashboardDraftCustom[field] = value;
+    const text = dashboardQuery('[data-pb-color-text="' + field + '"]');
+    const picker = dashboardQuery('[data-pb-color-picker="' + field + '"]');
+    if (input === picker && text) text.value = value;
+    if (input === text && picker) picker.value = colorInputValue(value);
+    renderDashboardPreview(resolvePalette({ preset: 'custom', customColors: dashboardDraftCustom }));
+    if (dashboardColorTimer) clearTimeout(dashboardColorTimer);
+    dashboardColorTimer = setTimeout(() => { dashboardColorTimer = 0; commitDashboardColorDraft(); }, 90);
+  }
+  function dashboardColorCommitted(input) {
+    const field = input.dataset.pbColorText || input.dataset.pbColorPicker;
+    if (!field || !COLOR_FIELDS.includes(field)) return;
+    const value = input.value.trim();
+    if (!isValidColorValue(value)) {
+      cancelDashboardColorDraft();
+      syncDashboardFromSettings();
+      const activeValue = paletteToColorMap(activePalette)[field];
+      const text = dashboardQuery('[data-pb-color-text="' + field + '"]');
+      const picker = dashboardQuery('[data-pb-color-picker="' + field + '"]');
+      if (text) text.value = activeValue;
+      if (picker) picker.value = colorInputValue(activeValue);
+      dashboardSetStatus('Invalid color value. Use hex, rgb(), hsl() or a CSS color name.', true);
+      return;
+    }
+    dashboardColorInput(input);
+    commitDashboardColorDraft();
+  }
+
+  function onDashboardClick(e) {
+    const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+    let target = path && path.length ? path[0] : e.target;
+    if (!target || target.nodeType !== 1) return;
+    if (target === dashboardOverlay) { closeDashboard(); return; }
+    const tabButton = target.closest('[data-pb-tab]');
+    if (tabButton) { selectDashboardTab(tabButton.dataset.pbTab); return; }
+    const presetButton = target.closest('[data-pb-preset]');
+    if (presetButton) {
+      cancelDashboardColorDraft();
+      const preset = presetButton.dataset.pbPreset;
+      if (Object.prototype.hasOwnProperty.call(PRESET_DEFINITIONS, preset)) {
+        if (config.preset !== preset) SettingsManager.update({ preset });
+        else syncDashboardFromSettings();
+        dashboardSetStatus(PRESET_DEFINITIONS[preset].label + ' preset applied.');
+      }
+      return;
+    }
+    const actionButton = target.closest('[data-pb-action]');
+    if (!actionButton) return;
+    const action = actionButton.dataset.pbAction;
+    if (action === 'open') { openDashboard(); return; }
+    if (action === 'close') { closeDashboard(); return; }
+    if (action === 'add-host') { addDashboardHost(); return; }
+    if (action === 'remove-host') {
+      const value = actionButton.dataset.pbValue || '';
+      SettingsManager.update({ disabledHosts: config.disabledHosts.filter(pattern => pattern !== value) });
+      dashboardSetStatus('Removed website exclusion: ' + value + '.');
+      return;
+    }
+    if (action === 'add-selector') { addDashboardSelector(); return; }
+    if (action === 'remove-selector') {
+      const value = actionButton.dataset.pbValue || '';
+      SettingsManager.update({ excludedSelectors: config.excludedSelectors.filter(selector => selector !== value) });
+      dashboardSetStatus('Removed element exclusion: ' + value + '.');
+      return;
+    }
+    if (action === 'set-shortcut') { applyDashboardShortcut(); return; }
+    if (action === 'export-settings') { exportDashboardSettings(); return; }
+    if (action === 'import-settings') { importDashboardSettings(); return; }
+    if (action === 'reset') {
+      cancelDashboardColorDraft();
+      SettingsManager.reset();
+      dashboardSetStatus('Settings reset to defaults.');
+      return;
+    }
+    if (action === 'refresh-diag') { renderDashboardDiagnostics(); return; }
+    if (action === 'export-report') { exportDashboardReport(); return; }
+  }
+
+  function onDashboardInput(e) {
+    const target = e.target;
+    if (!target || target.nodeType !== 1) return;
+    if (target.matches('[data-pb-color-text],[data-pb-color-picker]')) { dashboardColorInput(target); return; }
+    if (target.matches('[data-pb-field="inspector-filter"]')) renderDashboardInspector();
+  }
+
+  function onDashboardChange(e) {
+    const target = e.target;
+    if (!target || target.nodeType !== 1) return;
+    if (target.matches('[data-pb-color-text],[data-pb-color-picker]')) { dashboardColorCommitted(target); return; }
+    if (target.matches('[data-pb-field="shortcut"]')) { applyDashboardShortcut(); return; }
+    if (target.matches('[data-pb-toggle="enabled"]')) {
+      SettingsManager.update({ enabled: target.checked });
+      dashboardSetStatus(target.checked ? 'Pure Black enabled globally.' : 'Pure Black disabled globally.');
+      return;
+    }
+    if (target.matches('[data-pb-field="mode"]')) {
+      SettingsManager.update({ mode: target.value });
+      dashboardSetStatus('Mode set to ' + target.value + '.');
+      return;
+    }
+    if (target.matches('[data-pb-toggle="site-enabled"]')) {
+      const enabledHere = target.checked;
+      SiteCompatibility.setHostEnabled(hostname, enabledHere);
+      dashboardSetStatus(enabledHere ? 'Enabled on ' + (hostname || 'this site') + '.' : 'Disabled on ' + (hostname || 'this site') + '.');
+      return;
+    }
+    if (target.matches('[data-pb-toggle="floating"]')) {
+      SettingsManager.update({ floatingButton: target.checked });
+      dashboardSetStatus(target.checked ? 'Floating button shown.' : 'Floating button hidden; use ' + config.shortcut + ' to open settings.');
+      return;
+    }
+    if (target.matches('[data-pb-toggle="debug"]')) {
+      SettingsManager.update({ debug: target.checked });
+      dashboardSetStatus(target.checked ? 'Debug logging enabled.' : 'Debug logging disabled.');
+    }
+  }
+
+  function onDashboardKeyDown(e) {
+    const target = e.target;
+    if (!target || target.nodeType !== 1) return;
+    if (e.key === 'Enter' && target.matches('[data-pb-field="host-input"]')) { e.preventDefault(); addDashboardHost(); return; }
+    if (e.key === 'Enter' && target.matches('[data-pb-field="selector-input"]')) { e.preventDefault(); addDashboardSelector(); return; }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      const tab = target.closest('[data-pb-tab]');
+      if (!tab) return;
+      e.preventDefault();
+      const tabs = dashboardQueryAll('[data-pb-tab]');
+      const index = tabs.indexOf(tab);
+      if (index === -1) return;
+      const next = tabs[(index + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      if (next) { selectDashboardTab(next.dataset.pbTab); try { next.focus(); } catch (_) { /* ignore */ } }
+    }
+  }
+
+  function initDashboard() {
+    if (dashboardInitialized) return;
+    if (!document.body || !document.documentElement) {
+      if (dashboardInitTimer || dashboardInitAttempts > 2500) return;
+      try {
+        document.addEventListener('DOMContentLoaded', () => { if (!dashboardInitialized) initDashboard(); }, { once: true });
+      } catch (_) { /* ignore */ }
+      dashboardInitTimer = setInterval(() => {
+        dashboardInitAttempts++;
+        if (dashboardInitialized || dashboardInitAttempts > 2500) {
+          clearInterval(dashboardInitTimer); dashboardInitTimer = 0; return;
+        }
+        if (document.body && document.documentElement) {
+          clearInterval(dashboardInitTimer); dashboardInitTimer = 0;
+          initDashboard();
+        }
+      }, 20);
+      return;
+    }
+    if (dashboardInitTimer) { clearInterval(dashboardInitTimer); dashboardInitTimer = 0; }
+    let existing = document.getElementById('pure-black-dashboard');
+    if (existing && existing.hasAttribute('data-pure-black-dashboard') && existing.shadowRoot) existing.remove();
+    dashboardHost = document.createElement('div');
+    dashboardHost.id = 'pure-black-dashboard';
+    // Use the public opt-out attribute (not data-pb-*) so engine reports and
+    // legacy "no injected flags" checks stay clean outside the shadow root.
+    dashboardHost.setAttribute('data-pure-black', 'off');
+    dashboardHost.setAttribute('data-pure-black-dashboard', '');
+    dashboardHost.style.cssText = 'display:block !important;position:static !important;visibility:visible !important;opacity:1 !important;filter:none !important;transform:none !important;pointer-events:none !important;';
+    try {
+      dashboardRoot = dashboardHost.attachShadow({ mode: 'open' });
+      dashboardRoot.innerHTML = dashboardSkeleton();
+    } catch (err) {
+      recordDiagError('dashboard', err);
+      dashboardHost = null; dashboardRoot = null;
+      return;
+    }
+    dashboardOverlay = dashboardQuery('.pb-overlay');
+    dashboardPanel = dashboardQuery('.pb-panel');
+    dashboardFab = dashboardQuery('.pb-fab');
+    document.body.appendChild(dashboardHost);
+    dashboardRoot.addEventListener('click', onDashboardClick);
+    dashboardRoot.addEventListener('input', onDashboardInput);
+    dashboardRoot.addEventListener('change', onDashboardChange);
+    dashboardRoot.addEventListener('keydown', onDashboardKeyDown);
+    document.addEventListener('keydown', onDashboardGlobalKeyDown, true);
+    dashboardInitialized = true;
+    if (dashboardUnsubscribe) { try { dashboardUnsubscribe(); } catch (_) { /* ignore */ } }
+    dashboardUnsubscribe = SettingsManager.subscribe(() => {
+      syncDashboardFromSettings();
+    });
+    syncDashboardFromSettings();
+    selectDashboardTab('appearance');
+  }
+
+  const DashboardManager = {
+    get initialized() { return dashboardInitialized; },
+    init() { try { initDashboard(); } catch (err) { recordDiagError('dashboard', err); } },
+    open() { try { openDashboard(); } catch (err) { recordDiagError('dashboard', err); } },
+    close() { try { closeDashboard(); } catch (err) { recordDiagError('dashboard', err); } },
+    toggle() { if (dashboardOpen) this.close(); else this.open(); },
+    isOpen() { return dashboardOpen; },
+    refresh() { if (!dashboardInitialized) initDashboard(); syncDashboardFromSettings(); if (dashboardOpen && dashboardTab === 'diagnostics') renderDashboardDiagnostics(); },
+    getShadowRoot() { return dashboardRoot; },
+    getHost() { return dashboardHost; },
+    setStatus(message, isError) { dashboardSetStatus(message, isError); }
+  };
+
+  // ---------------------------------------------------------------------------
+  // Public module namespaces
+  // ---------------------------------------------------------------------------
+  const ThemeManager = {
+    detectNativeTheme, computePolicy, runThemeCheck, applyPolicy, themeKind, lightLike,
+    getState() {
+      return {
+        detected: lastNativeTheme === 'nativeDark' ? 'native-dark' : 'light',
+        policy: Object.assign({}, policy), palette: Object.assign({}, activePalette),
+        appliedTheme: policy.themeAttr
+      };
+    }
+  };
+  const ColorAnalyzer = {
+    parseColor, cssColor, luminance, chroma, contrast, mix, composite, alphaOf, sameColor,
+    hasGradient, hasUrlBackground, isDarkGradient, gradientColors, gradientAnchor
+  };
+  const ContrastManager = {
+    contrast, luminance, ensureContrast, planForeground, planReadableColor, planBorderSide,
+    canPreserveAccentBg, neutralBandFor
+  };
+  const DOMProcessor = {
+    processElement, approxContext, getAncestorContext, contextForElement, isProtectedElement,
+    getProcessedCount() { return processed.size; }
+  };
+  const ShadowDOMHandler = {
+    ensureRoot, onShadowAttached, scanFrames,
+    getRootCount() { return rootRecords.size; }
+  };
+  const DynamicContentHandler = {
+    queueDirty, queueFullRescan, runThemeCheck, scanFrames,
+    getFrameStats() { return Object.assign({}, SiteCompatibility.frames); }
+  };
+  const MediaProtection = {
+    hasUrlBackground, hasGradient, isLargeMediaSurface,
+    isProtectedTag(tag) { return NEVER_TRAVERSE.has(String(tag || '').toUpperCase()); },
+    getProtectedTags() { return Array.from(NEVER_TRAVERSE); }
+  };
+
+  const pureBlackApi = {
+    version: VERSION,
+    get hostname() { return hostname; },
+    SettingsManager, DashboardManager, DiagnosticsManager, PerformanceMonitor, ThemeManager,
+    ColorAnalyzer, ContrastManager, SiteCompatibility, DOMProcessor, ShadowDOMHandler,
+    DynamicContentHandler, MediaProtection, ExclusionManager,
+    openDashboard() { DashboardManager.open(); },
+    closeDashboard() { DashboardManager.close(); },
+    getReport() { return DiagnosticsManager.report(); }
+  };
+  function exposePureBlackApi() {
+    for (const target of [pageWindow, typeof window !== 'undefined' ? window : null]) {
+      if (!target) continue;
+      try { target.__pureBlack = pureBlackApi; } catch (_) { /* ignore cross-realm write restrictions */ }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
   // Entry point
   // ---------------------------------------------------------------------------
+  ExclusionManager.setSelectors(config.excludedSelectors);
+  exposePureBlackApi();
   try { registerMenus(); } catch (_) { /* menu is optional */ }
-  if (!isDisabledHere()) start();
+  try { DashboardManager.init(); } catch (err) { recordDiagError('dashboard', err); }
+  if (!isDisabledHere()) { ensurePaletteVars(); start(); }
 })();
