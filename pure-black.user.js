@@ -2869,159 +2869,273 @@
     dashboardDraftCustom = null;
   }
 
+  // Build the dashboard DOM with createElement/textContent instead of
+  // innerHTML so it also works on sites enforcing Trusted Types CSP
+  // (for example YouTube's require-trusted-types-for 'script').
   function dashboardSkeleton() {
+    const node = (tag, attrs, ...children) => {
+      const el = document.createElement(tag);
+      if (attrs) {
+        for (const name in attrs) {
+          const value = attrs[name];
+          if (value == null || value === false) continue;
+          if (name === 'text') el.textContent = String(value);
+          else if (name === 'className') el.className = String(value);
+          else el.setAttribute(name, value === true ? '' : String(value));
+        }
+      }
+      for (const child of children) {
+        if (child == null || child === false) continue;
+        if (Array.isArray(child)) {
+          for (const sub of child) if (sub != null && sub !== false) el.append(sub.nodeType ? sub : String(sub));
+        } else el.append(child.nodeType ? child : String(child));
+      }
+      return el;
+    };
+
     const presetCards = Object.keys(PRESET_DEFINITIONS).map(id => {
       const def = PRESET_DEFINITIONS[id];
-      return '<button type="button" class="pb-preset" data-pb-preset="' + id + '" aria-pressed="false">' +
-        '<span class="pb-preset-name">' + def.label + '</span>' +
-        '<span class="pb-preset-tag">' + def.tagline + '</span></button>';
-    }).join('');
+      return node('button', { type: 'button', className: 'pb-preset', 'data-pb-preset': id, 'aria-pressed': 'false' },
+        node('span', { className: 'pb-preset-name', text: def.label }),
+        node('span', { className: 'pb-preset-tag', text: def.tagline })
+      );
+    });
     const colorRows = COLOR_FIELDS.map(field => {
       const label = COLOR_FIELD_LABELS[field];
-      return '<div class="pb-color-row"><label for="pb-color-text-' + field + '">' + label + '</label>' +
-        '<div class="pb-color-inputs">' +
-        '<input type="color" id="pb-color-picker-' + field + '" data-pb-color-picker="' + field + '" aria-label="' + label + ' picker">' +
-        '<input type="text" id="pb-color-text-' + field + '" data-pb-color-text="' + field + '" spellcheck="false" autocomplete="off" aria-label="' + label + ' CSS color">' +
-        '</div></div>';
-    }).join('');
-    return '<style>' + DASHBOARD_CSS + '</style>' +
-      '<div class="pb-root">' +
-        '<button type="button" class="pb-fab" data-pb-action="open" aria-label="Open Pure Black settings" title="Pure Black settings (Alt+Shift+B)" aria-expanded="false">PB</button>' +
-        '<div class="pb-overlay" data-open="false" hidden>' +
-          '<section class="pb-panel" role="dialog" aria-modal="true" aria-labelledby="pb-dialog-title" tabindex="-1">' +
-            '<header class="pb-header">' +
-              '<div><h2 id="pb-dialog-title">Pure Black</h2><p class="pb-sub">Appearance, exclusions and diagnostics</p></div>' +
-              '<button type="button" class="pb-icon-btn" data-pb-action="close" aria-label="Close settings" title="Close (Escape)">&#10005;</button>' +
-            '</header>' +
-            '<div class="pb-tabs" role="tablist" aria-label="Settings sections">' +
-              '<button type="button" class="pb-tab" role="tab" id="pb-tab-appearance" aria-controls="pb-panel-appearance" aria-selected="true" data-pb-tab="appearance">Appearance</button>' +
-              '<button type="button" class="pb-tab" role="tab" id="pb-tab-site" aria-controls="pb-panel-site" aria-selected="false" tabindex="-1" data-pb-tab="site">Site &amp; exclusions</button>' +
-              '<button type="button" class="pb-tab" role="tab" id="pb-tab-diagnostics" aria-controls="pb-panel-diagnostics" aria-selected="false" tabindex="-1" data-pb-tab="diagnostics">Diagnostics</button>' +
-            '</div>' +
-            '<div class="pb-body">' +
-              '<section id="pb-panel-appearance" role="tabpanel" aria-labelledby="pb-tab-appearance" data-pb-panel="appearance">' +
-                '<div class="pb-section">' +
-                  '<h3>Theme policy</h3>' +
-                  '<div class="pb-toggle-grid">' +
-                    '<label class="pb-check"><input type="checkbox" data-pb-toggle="enabled"><span>Enable Pure Black globally</span></label>' +
-                    '<label class="pb-inline" for="pb-mode-select">Mode' +
-                      '<select id="pb-mode-select" data-pb-field="mode">' +
-                        '<option value="auto">Auto (preserve native dark)</option>' +
-                        '<option value="blackout">Blackout (force dark palette)</option>' +
-                        '<option value="off">Off</option>' +
-                      '</select></label>' +
-                  '</div>' +
-                  '<p class="pb-hint" data-pb-role="mode-hint"></p>' +
-                '</div>' +
-                '<div class="pb-section">' +
-                  '<div class="pb-heading-row"><h3>Preset</h3><span class="pb-pill" data-pb-role="palette-badge"></span></div>' +
-                  '<div class="pb-presets" role="group" aria-label="Appearance presets">' + presetCards + '</div>' +
-                '</div>' +
-                '<div class="pb-section">' +
-                  '<h3>Custom colors</h3>' +
-                  '<p class="pb-hint">Editing any color switches to a custom palette. Values accept hex, rgb(), hsl() or CSS color names.</p>' +
-                  '<div class="pb-colors">' + colorRows + '</div>' +
-                '</div>' +
-                '<div class="pb-section">' +
-                  '<h3>Live preview</h3>' +
-                  '<div class="pb-preview" data-pb-preview>' +
-                    '<div class="pb-preview-card">' +
-                      '<div class="pb-preview-top">' +
-                        '<div><div class="pb-preview-title" data-pb-preview="title">Pure Black</div>' +
-                        '<div class="pb-preview-sub">Secondary text on the surface layer</div></div>' +
-                        '<span class="pb-preview-dot" aria-hidden="true"></span>' +
-                      '</div>' +
-                      '<p class="pb-preview-text">Readable body text on the primary background.</p>' +
-                      '<div class="pb-preview-row"><span class="pb-preview-btn">Accent action</span><span class="pb-preview-chip">Bordered chip</span></div>' +
-                    '</div>' +
-                  '</div>' +
-                '</div>' +
-              '</section>' +
-              '<section id="pb-panel-site" role="tabpanel" aria-labelledby="pb-tab-site" data-pb-panel="site" hidden>' +
-                '<div class="pb-section">' +
-                  '<h3>This website</h3>' +
-                  '<p class="pb-hint" data-pb-role="site-label"></p>' +
-                  '<label class="pb-check"><input type="checkbox" data-pb-toggle="site-enabled"><span data-pb-role="site-toggle-label">Enable on this site</span></label>' +
-                  '<p class="pb-hint" data-pb-role="site-status"></p>' +
-                '</div>' +
-                '<div class="pb-section">' +
-                  '<h3>Website exclusions</h3>' +
-                  '<p class="pb-hint">Hostnames where Pure Black stays off. Use *.example.com for subdomains.</p>' +
-                  '<div class="pb-inline-form">' +
-                    '<input type="text" data-pb-field="host-input" placeholder="example.com" spellcheck="false" autocomplete="off" aria-label="Website to exclude">' +
-                    '<button type="button" class="pb-btn" data-pb-action="add-host">Add site</button>' +
-                  '</div>' +
-                  '<div class="pb-list" data-pb-list="hosts"></div>' +
-                '</div>' +
-                '<div class="pb-section">' +
-                  '<h3>Element exclusions</h3>' +
-                  '<p class="pb-hint">CSS selectors to leave untouched. Everything outside the selector is still themed.</p>' +
-                  '<div class="pb-inline-form">' +
-                    '<input type="text" data-pb-field="selector-input" placeholder=".brand-logo, #video-player" spellcheck="false" autocomplete="off" aria-label="CSS selector to exclude">' +
-                    '<button type="button" class="pb-btn" data-pb-action="add-selector">Add selector</button>' +
-                  '</div>' +
-                  '<div class="pb-list" data-pb-list="selectors"></div>' +
-                '</div>' +
-                '<div class="pb-section">' +
-                  '<h3>Interface</h3>' +
-                  '<label class="pb-check"><input type="checkbox" data-pb-toggle="floating"><span>Show floating settings button</span></label>' +
-                  '<div class="pb-inline-form">' +
-                    '<label class="pb-inline" for="pb-shortcut-input">Shortcut</label>' +
-                    '<input type="text" id="pb-shortcut-input" data-pb-field="shortcut" placeholder="Alt+Shift+B" spellcheck="false" autocomplete="off" aria-label="Dashboard keyboard shortcut">' +
-                    '<button type="button" class="pb-btn" data-pb-action="set-shortcut">Apply shortcut</button>' +
-                  '</div>' +
-                  '<p class="pb-hint">Needs Ctrl, Alt or Meta plus a key, for example Alt+Shift+B or Ctrl+Alt+P.</p>' +
-                '</div>' +
-                '<div class="pb-section">' +
-                  '<h3>Backup &amp; restore</h3>' +
-                  '<div class="pb-btn-row">' +
-                    '<button type="button" class="pb-btn" data-pb-action="export-settings">Export settings</button>' +
-                    '<button type="button" class="pb-btn" data-pb-action="import-settings">Import settings</button>' +
-                  '</div>' +
-                  '<p class="pb-hint">Export downloads a JSON file and fills the box below. Paste JSON here and choose Import to restore settings.</p>' +
-                  '<textarea data-pb-field="settings-json" rows="5" spellcheck="false" placeholder="Exported settings JSON appears here. Paste settings JSON to import." aria-label="Settings JSON"></textarea>' +
-                '</div>' +
-              '</section>' +
-              '<section id="pb-panel-diagnostics" role="tabpanel" aria-labelledby="pb-tab-diagnostics" data-pb-panel="diagnostics" hidden>' +
-                '<div class="pb-section">' +
-                  '<div class="pb-heading-row"><h3>Diagnostics</h3><div class="pb-btn-row">' +
-                    '<button type="button" class="pb-btn" data-pb-action="refresh-diag">Refresh</button>' +
-                    '<button type="button" class="pb-btn" data-pb-action="export-report">Export report</button>' +
-                  '</div></div>' +
-                  '<label class="pb-check"><input type="checkbox" data-pb-toggle="debug"><span>Debug mode (verbose console logging)</span></label>' +
-                  '<p class="pb-hint">Local-only diagnostics. Console logging stays quiet unless debug mode is on.</p>' +
-                  '<div class="pb-diag-grid" data-pb-role="diag-summary"></div>' +
-                '</div>' +
-                '<div class="pb-section">' +
-                  '<h3>Compatibility reports</h3>' +
-                  '<p class="pb-hint">Browser security boundaries and site-level notes detected on this page.</p>' +
-                  '<div class="pb-list" data-pb-list="issues"></div>' +
-                '</div>' +
-                '<div class="pb-section">' +
-                  '<h3>Errors</h3>' +
-                  '<div class="pb-list" data-pb-list="errors"></div>' +
-                '</div>' +
-                '<div class="pb-section">' +
-                  '<h3>Modified element inspector</h3>' +
-                  '<div class="pb-inline-form">' +
-                    '<input type="text" data-pb-field="inspector-filter" placeholder="Filter by tag, id, class or text" spellcheck="false" autocomplete="off" aria-label="Filter modified elements">' +
-                    '<button type="button" class="pb-btn" data-pb-action="refresh-diag">Inspect</button>' +
-                  '</div>' +
-                  '<div class="pb-list pb-inspector" data-pb-list="inspector"></div>' +
-                '</div>' +
-                '<div class="pb-section">' +
-                  '<h3>Raw report</h3>' +
-                  '<pre class="pb-report" data-pb-field="report-json" tabindex="0"></pre>' +
-                '</div>' +
-              '</section>' +
-            '</div>' +
-            '<footer class="pb-footer">' +
-              '<span class="pb-status" data-pb-role="status" role="status" aria-live="polite"></span>' +
-              '<div class="pb-footer-actions"><button type="button" class="pb-btn pb-btn-danger" data-pb-action="reset">Reset settings</button></div>' +
-            '</footer>' +
-          '</section>' +
-        '</div>' +
-      '</div>';
+      return node('div', { className: 'pb-color-row' },
+        node('label', { for: 'pb-color-text-' + field, text: label }),
+        node('div', { className: 'pb-color-inputs' },
+          node('input', {
+            type: 'color', id: 'pb-color-picker-' + field, 'data-pb-color-picker': field,
+            'aria-label': label + ' picker'
+          }),
+          node('input', {
+            type: 'text', id: 'pb-color-text-' + field, 'data-pb-color-text': field,
+            spellcheck: 'false', autocomplete: 'off', 'aria-label': label + ' CSS color'
+          })
+        )
+      );
+    });
+
+    const appearance = node('section', {
+      id: 'pb-panel-appearance', role: 'tabpanel', 'aria-labelledby': 'pb-tab-appearance',
+      'data-pb-panel': 'appearance'
+    },
+      node('div', { className: 'pb-section' },
+        node('h3', { text: 'Theme policy' }),
+        node('div', { className: 'pb-toggle-grid' },
+          node('label', { className: 'pb-check' },
+            node('input', { type: 'checkbox', 'data-pb-toggle': 'enabled' }),
+            node('span', { text: 'Enable Pure Black globally' })
+          ),
+          node('label', { className: 'pb-inline', for: 'pb-mode-select' },
+            'Mode',
+            node('select', { id: 'pb-mode-select', 'data-pb-field': 'mode' },
+              node('option', { value: 'auto', text: 'Auto (preserve native dark)' }),
+              node('option', { value: 'blackout', text: 'Blackout (force dark palette)' }),
+              node('option', { value: 'off', text: 'Off' })
+            )
+          )
+        ),
+        node('p', { className: 'pb-hint', 'data-pb-role': 'mode-hint' })
+      ),
+      node('div', { className: 'pb-section' },
+        node('div', { className: 'pb-heading-row' },
+          node('h3', { text: 'Preset' }),
+          node('span', { className: 'pb-pill', 'data-pb-role': 'palette-badge' })
+        ),
+        node('div', { className: 'pb-presets', role: 'group', 'aria-label': 'Appearance presets' }, presetCards)
+      ),
+      node('div', { className: 'pb-section' },
+        node('h3', { text: 'Custom colors' }),
+        node('p', { className: 'pb-hint', text: 'Editing any color switches to a custom palette. Values accept hex, rgb(), hsl() or CSS color names.' }),
+        node('div', { className: 'pb-colors' }, colorRows)
+      ),
+      node('div', { className: 'pb-section' },
+        node('h3', { text: 'Live preview' }),
+        node('div', { className: 'pb-preview', 'data-pb-preview': true },
+          node('div', { className: 'pb-preview-card' },
+            node('div', { className: 'pb-preview-top' },
+              node('div', null,
+                node('div', { className: 'pb-preview-title', 'data-pb-preview': 'title', text: 'Pure Black' }),
+                node('div', { className: 'pb-preview-sub', text: 'Secondary text on the surface layer' })
+              ),
+              node('span', { className: 'pb-preview-dot', 'aria-hidden': 'true' })
+            ),
+            node('p', { className: 'pb-preview-text', text: 'Readable body text on the primary background.' }),
+            node('div', { className: 'pb-preview-row' },
+              node('span', { className: 'pb-preview-btn', text: 'Accent action' }),
+              node('span', { className: 'pb-preview-chip', text: 'Bordered chip' })
+            )
+          )
+        )
+      )
+    );
+
+    const site = node('section', {
+      id: 'pb-panel-site', role: 'tabpanel', 'aria-labelledby': 'pb-tab-site',
+      'data-pb-panel': 'site', hidden: true
+    },
+      node('div', { className: 'pb-section' },
+        node('h3', { text: 'This website' }),
+        node('p', { className: 'pb-hint', 'data-pb-role': 'site-label' }),
+        node('label', { className: 'pb-check' },
+          node('input', { type: 'checkbox', 'data-pb-toggle': 'site-enabled' }),
+          node('span', { 'data-pb-role': 'site-toggle-label', text: 'Enable on this site' })
+        ),
+        node('p', { className: 'pb-hint', 'data-pb-role': 'site-status' })
+      ),
+      node('div', { className: 'pb-section' },
+        node('h3', { text: 'Website exclusions' }),
+        node('p', { className: 'pb-hint', text: 'Hostnames where Pure Black stays off. Use *.example.com for subdomains.' }),
+        node('div', { className: 'pb-inline-form' },
+          node('input', {
+            type: 'text', 'data-pb-field': 'host-input', placeholder: 'example.com',
+            spellcheck: 'false', autocomplete: 'off', 'aria-label': 'Website to exclude'
+          }),
+          node('button', { type: 'button', className: 'pb-btn', 'data-pb-action': 'add-host', text: 'Add site' })
+        ),
+        node('div', { className: 'pb-list', 'data-pb-list': 'hosts' })
+      ),
+      node('div', { className: 'pb-section' },
+        node('h3', { text: 'Element exclusions' }),
+        node('p', { className: 'pb-hint', text: 'CSS selectors to leave untouched. Everything outside the selector is still themed.' }),
+        node('div', { className: 'pb-inline-form' },
+          node('input', {
+            type: 'text', 'data-pb-field': 'selector-input', placeholder: '.brand-logo, #video-player',
+            spellcheck: 'false', autocomplete: 'off', 'aria-label': 'CSS selector to exclude'
+          }),
+          node('button', { type: 'button', className: 'pb-btn', 'data-pb-action': 'add-selector', text: 'Add selector' })
+        ),
+        node('div', { className: 'pb-list', 'data-pb-list': 'selectors' })
+      ),
+      node('div', { className: 'pb-section' },
+        node('h3', { text: 'Interface' }),
+        node('label', { className: 'pb-check' },
+          node('input', { type: 'checkbox', 'data-pb-toggle': 'floating' }),
+          node('span', { text: 'Show floating settings button' })
+        ),
+        node('div', { className: 'pb-inline-form' },
+          node('label', { className: 'pb-inline', for: 'pb-shortcut-input', text: 'Shortcut' }),
+          node('input', {
+            type: 'text', id: 'pb-shortcut-input', 'data-pb-field': 'shortcut', placeholder: 'Alt+Shift+B',
+            spellcheck: 'false', autocomplete: 'off', 'aria-label': 'Dashboard keyboard shortcut'
+          }),
+          node('button', { type: 'button', className: 'pb-btn', 'data-pb-action': 'set-shortcut', text: 'Apply shortcut' })
+        ),
+        node('p', { className: 'pb-hint', text: 'Needs Ctrl, Alt or Meta plus a key, for example Alt+Shift+B or Ctrl+Alt+P.' })
+      ),
+      node('div', { className: 'pb-section' },
+        node('h3', { text: 'Backup & restore' }),
+        node('div', { className: 'pb-btn-row' },
+          node('button', { type: 'button', className: 'pb-btn', 'data-pb-action': 'export-settings', text: 'Export settings' }),
+          node('button', { type: 'button', className: 'pb-btn', 'data-pb-action': 'import-settings', text: 'Import settings' })
+        ),
+        node('p', { className: 'pb-hint', text: 'Export downloads a JSON file and fills the box below. Paste JSON here and choose Import to restore settings.' }),
+        node('textarea', {
+          'data-pb-field': 'settings-json', rows: '5', spellcheck: 'false',
+          placeholder: 'Exported settings JSON appears here. Paste settings JSON to import.',
+          'aria-label': 'Settings JSON'
+        })
+      )
+    );
+
+    const diagnostics = node('section', {
+      id: 'pb-panel-diagnostics', role: 'tabpanel', 'aria-labelledby': 'pb-tab-diagnostics',
+      'data-pb-panel': 'diagnostics', hidden: true
+    },
+      node('div', { className: 'pb-section' },
+        node('div', { className: 'pb-heading-row' },
+          node('h3', { text: 'Diagnostics' }),
+          node('div', { className: 'pb-btn-row' },
+            node('button', { type: 'button', className: 'pb-btn', 'data-pb-action': 'refresh-diag', text: 'Refresh' }),
+            node('button', { type: 'button', className: 'pb-btn', 'data-pb-action': 'export-report', text: 'Export report' })
+          )
+        ),
+        node('label', { className: 'pb-check' },
+          node('input', { type: 'checkbox', 'data-pb-toggle': 'debug' }),
+          node('span', { text: 'Debug mode (verbose console logging)' })
+        ),
+        node('p', { className: 'pb-hint', text: 'Local-only diagnostics. Console logging stays quiet unless debug mode is on.' }),
+        node('div', { className: 'pb-diag-grid', 'data-pb-role': 'diag-summary' })
+      ),
+      node('div', { className: 'pb-section' },
+        node('h3', { text: 'Compatibility reports' }),
+        node('p', { className: 'pb-hint', text: 'Browser security boundaries and site-level notes detected on this page.' }),
+        node('div', { className: 'pb-list', 'data-pb-list': 'issues' })
+      ),
+      node('div', { className: 'pb-section' },
+        node('h3', { text: 'Errors' }),
+        node('div', { className: 'pb-list', 'data-pb-list': 'errors' })
+      ),
+      node('div', { className: 'pb-section' },
+        node('h3', { text: 'Modified element inspector' }),
+        node('div', { className: 'pb-inline-form' },
+          node('input', {
+            type: 'text', 'data-pb-field': 'inspector-filter',
+            placeholder: 'Filter by tag, id, class or text', spellcheck: 'false', autocomplete: 'off',
+            'aria-label': 'Filter modified elements'
+          }),
+          node('button', { type: 'button', className: 'pb-btn', 'data-pb-action': 'refresh-diag', text: 'Inspect' })
+        ),
+        node('div', { className: 'pb-list pb-inspector', 'data-pb-list': 'inspector' })
+      ),
+      node('div', { className: 'pb-section' },
+        node('h3', { text: 'Raw report' }),
+        node('pre', { className: 'pb-report', 'data-pb-field': 'report-json', tabindex: '0' })
+      )
+    );
+
+    const style = node('style', { text: DASHBOARD_CSS });
+    const root = node('div', { className: 'pb-root' },
+      node('button', {
+        type: 'button', className: 'pb-fab', 'data-pb-action': 'open',
+        'aria-label': 'Open Pure Black settings', title: 'Pure Black settings (Alt+Shift+B)',
+        'aria-expanded': 'false', text: 'PB'
+      }),
+      node('div', { className: 'pb-overlay', 'data-open': 'false', hidden: true },
+        node('section', {
+          className: 'pb-panel', role: 'dialog', 'aria-modal': 'true',
+          'aria-labelledby': 'pb-dialog-title', tabindex: '-1'
+        },
+          node('header', { className: 'pb-header' },
+            node('div', null,
+              node('h2', { id: 'pb-dialog-title', text: 'Pure Black' }),
+              node('p', { className: 'pb-sub', text: 'Appearance, exclusions and diagnostics' })
+            ),
+            node('button', {
+              type: 'button', className: 'pb-icon-btn', 'data-pb-action': 'close',
+              'aria-label': 'Close settings', title: 'Close (Escape)', text: '\u2715'
+            })
+          ),
+          node('div', { className: 'pb-tabs', role: 'tablist', 'aria-label': 'Settings sections' },
+            node('button', {
+              type: 'button', className: 'pb-tab', role: 'tab', id: 'pb-tab-appearance',
+              'aria-controls': 'pb-panel-appearance', 'aria-selected': 'true',
+              'data-pb-tab': 'appearance', text: 'Appearance'
+            }),
+            node('button', {
+              type: 'button', className: 'pb-tab', role: 'tab', id: 'pb-tab-site',
+              'aria-controls': 'pb-panel-site', 'aria-selected': 'false', tabindex: '-1',
+              'data-pb-tab': 'site', text: 'Site & exclusions'
+            }),
+            node('button', {
+              type: 'button', className: 'pb-tab', role: 'tab', id: 'pb-tab-diagnostics',
+              'aria-controls': 'pb-panel-diagnostics', 'aria-selected': 'false', tabindex: '-1',
+              'data-pb-tab': 'diagnostics', text: 'Diagnostics'
+            })
+          ),
+          node('div', { className: 'pb-body' }, appearance, site, diagnostics),
+          node('footer', { className: 'pb-footer' },
+            node('span', { className: 'pb-status', 'data-pb-role': 'status', role: 'status', 'aria-live': 'polite' }),
+            node('div', { className: 'pb-footer-actions' },
+              node('button', { type: 'button', className: 'pb-btn pb-btn-danger', 'data-pb-action': 'reset', text: 'Reset settings' })
+            )
+          )
+        )
+      )
+    );
+    return [style, root];
   }
 
   function renderDashboardPreview(palette) {
@@ -3606,7 +3720,7 @@
     dashboardHost.style.cssText = 'display:block !important;position:static !important;visibility:visible !important;opacity:1 !important;filter:none !important;transform:none !important;pointer-events:none !important;';
     try {
       dashboardRoot = dashboardHost.attachShadow({ mode: 'open' });
-      dashboardRoot.innerHTML = dashboardSkeleton();
+      dashboardRoot.append(...dashboardSkeleton());
     } catch (err) {
       recordDiagError('dashboard', err);
       dashboardHost = null; dashboardRoot = null;
