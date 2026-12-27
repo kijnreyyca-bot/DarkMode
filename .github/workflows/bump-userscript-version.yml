@@ -1,13 +1,18 @@
-name: Auto-bump userscript version
+name: Auto-bump userscript versions
 
 on:
   push:
     branches: [main]
     paths:
+      - 'pure-black.user.js'
       - 'Anylanguage to English/anylanguage-to-english.user.js'
 
 permissions:
   contents: write
+
+concurrency:
+  group: userscript-version-bump-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   bump-version:
@@ -17,42 +22,74 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Bump patch version when the userscript changed without one
+      - name: Bump patch versions for changed userscripts
         shell: bash
         run: |
           set -euo pipefail
-          file='Anylanguage to English/anylanguage-to-english.user.js'
-          current=$(sed -n 's|^// @version[[:space:]]\{1,\}\([0-9][0-9.]*\).*$|\1|p' "$file" | head -n 1 | tr -d '\r')
-          previous=$(git show "HEAD~1:$file" 2>/dev/null | sed -n 's|^// @version[[:space:]]\{1,\}\([0-9][0-9.]*\).*$|\1|p' | head -n 1 | tr -d '\r' || true)
+          tool='tools/bump-userscript-version.mjs'
+          base='${{ github.event.before }}'
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            base='HEAD~1'
+          fi
+          echo "Comparing $base..HEAD."
+          files=(
+            'pure-black.user.js'
+            'Anylanguage to English/anylanguage-to-english.user.js'
+          )
+          bumped=()
+          changes=()
 
-          if [ -z "$previous" ]; then
-            echo "Userscript file is new in this push; validating version $current."
-            node 'Anylanguage to English/tools/bump-version.mjs' --check
+          for file in "${files[@]}"; do
+            if git diff --quiet "$base" HEAD -- "$file"; then
+              echo "$file: unchanged in this push."
+              continue
+            fi
+
+            current=$(node "$tool" --file "$file" --check)
+            previous=$(git show "$base:$file" 2>/dev/null | sed -n 's|^// @version[[:space:]]\{1,\}\([0-9][0-9.]*\).*$|\1|p' | head -n 1 | tr -d '\r' || true)
+
+            if [ -z "$previous" ]; then
+              echo "$file: new in this push; validating version $current."
+              continue
+            fi
+
+            if [ "$current" != "$previous" ]; then
+              echo "$file: version already bumped in this push ($previous -> $current)."
+              continue
+            fi
+
+            next=$(node "$tool" --file "$file" --bump)
+            echo "$file: auto-bumped version $current -> $next."
+            bumped+=("$file")
+            changes+=("$(basename "$file") to $next")
+          done
+
+          if [ ${#bumped[@]} -eq 0 ]; then
+            echo "No versions needed bumping."
             exit 0
           fi
 
-          if [ "$current" != "$previous" ]; then
-            echo "Version already bumped in this push: $previous -> $current."
-            node 'Anylanguage to English/tools/bump-version.mjs' --check
-            exit 0
-          fi
-
-          next=$(node 'Anylanguage to English/tools/bump-version.mjs' --bump)
-          echo "Auto-bumping userscript version: $current -> $next."
+          summary=''
+          for change in "${changes[@]}"; do
+            if [ -n "$summary" ]; then
+              summary="$summary; "
+            fi
+            summary="$summary$change"
+          done
 
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- "$file"
+          git add -- "${bumped[@]}"
           if git diff --cached --quiet; then
-            echo "No version change was staged."
+            echo "No version changes were staged."
             exit 0
           fi
-          git commit -m "Auto-bump userscript version to $next [skip version]"
+          git commit -m "Auto-bump userscript: $summary [skip version]"
           git push origin "HEAD:${GITHUB_REF_NAME}"

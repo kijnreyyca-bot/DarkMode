@@ -1,12 +1,40 @@
 # Pure Black — Adaptive Dark Theme
 
-`pure-black.user.js` is a single Tampermonkey userscript (v2.0.0) that converts unwanted page colors to a dark palette — absolute black (`#000000`) by default — while preserving readable contrast, accents, controls, native dark themes, and all media. It needs no extension conversion, external server, build step, or dependencies.
+`pure-black.user.js` is a single Tampermonkey userscript (v2.0.1) that converts unwanted page colors to a dark palette - absolute black (`#000000`) by default - while preserving readable contrast, accents, controls, native dark themes, and all media. It needs no extension conversion, external server, build step, or dependencies.
 
 ## Install
 
 1. Install Tampermonkey in Chromium or Firefox.
-2. Create a new userscript and paste the contents of `pure-black.user.js` (or open the file with Tampermonkey's install flow).
+2. Install the script from the raw GitHub URL:
+   <https://raw.githubusercontent.com/kijnreyyca-bot/DarkMode/main/pure-black.user.js>
+   (or create a new userscript and paste the contents of `pure-black.user.js`).
 3. Visit any `http://` or `https://` page. The script runs at `document-start` and adapts as the page loads.
+
+### Automatic updates
+
+The script header includes `@updateURL` and `@downloadURL` pointing at the raw GitHub
+file, so Tampermonkey can check that URL on its own schedule and install a newer
+version when one is published. A push that changes `pure-black.user.js` without
+increasing `@version` would be ignored, so the repository automates the bump:
+
+- `.github/workflows/bump-userscript-version.yml` runs on every push to `main` that
+  touches `pure-black.user.js` or `Anylanguage to English/anylanguage-to-english.user.js`.
+  If a changed script still has the same `@version` as before the push, the workflow
+  bumps its patch version (both the header and runtime `VERSION`), commits with
+  `[skip version]`, and pushes back to `main`.
+- `tools/bump-userscript-version.mjs` can perform the same bump locally:
+  `node tools/bump-userscript-version.mjs --file pure-black.user.js --bump`. Use
+  `--set X.Y.Z` to set an explicit version or `--check` to validate that the header and
+  runtime `VERSION` match.
+- The workflow needs GitHub Actions enabled and write permission for `GITHUB_TOKEN`
+  (it declares `contents: write`). Without Actions, run the bump command before
+  pushing.
+
+Updates are not instant: GitHub's raw content may be cached briefly, and Tampermonkey
+checks for updates on its own schedule. Use Tampermonkey's check-for-updates action or
+reopen the raw install URL to update immediately. If the script was installed by
+pasting code instead of from the raw URL, reinstall from that URL once so future
+updates are fetched automatically.
 
 ## Dashboard
 
