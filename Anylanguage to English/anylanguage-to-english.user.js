@@ -21,6 +21,8 @@
 (function () {
   'use strict';
 
+  // Keep this in sync with the @version header using tools/bump-version.mjs.
+  // The repository workflow auto-bumps the patch version when needed.
   const VERSION = '1.0.1';
   const SETTINGS_KEY = 'anylang-settings-v1';
   const DB_BASE_KEY = 'anylang-db-base-v1';
