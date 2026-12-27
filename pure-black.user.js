@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Pure Black — Adaptive Dark Theme
 // @namespace    https://pure-black.local/
-// @version      2.0.1
+// @version      2.0.2
 // @description  Dynamically converts unwanted page colors to a dark palette (pure #000000 by default) while preserving media, brand accents, native dark themes, and controls.
 // @author       Pure Black
 // @license      MIT
@@ -42,7 +42,7 @@
     catch (_) { return window; }
   })();
 
-  const VERSION = '2.0.1'; // Kept in sync with the @version header by the update workflow.
+  const VERSION = '2.0.2'; // Kept in sync with the @version header by the update workflow.
   const PREFIX = 'data-pb-';
   const STYLE_ID = 'pure-black-theme-style';
   const LEGACY_CONFIG_KEY = 'pure-black-config-v1';
