@@ -1,0 +1,64 @@
+# AnyLanguage to English - Sinhala dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code si
+@name Sinhala
+@native සිංහල
+@direction ltr
+@markers 
+@signals 
+
+හලෝ => hello
+ආයුබෝවන් => goodbye
+ඉස්තුති => thank you
+ඔවු => yes
+ආයුබෝවන් => welcome
+කොහොමද සැප සනිප => how are you
+ඔයාගේ නම මොකක්ද? => what is your name
+මගේ නම => my name is
+කෝ => where
+උදව් කරනවා => help
+කෑම => food
+ගෙදර => home
+පෙරළනවා => translate
+අරිනවා => open
+වහනවා => close
+කියවනවා => read
+අද => today
+හෙට => tomorrow
+ඊයේ => yesterday
+ලෝකය => world
+පුවත් => news
+හොඳ => good
+නරක => bad
+පැරණි => old
+යවනවා => send
+සංගීතය => music
+ඊළඟ => next
+කාලගුණය => weather
+රෑ => night
+බීර => beer
+මුදල් => money
+මිල => price
+කෝච්චිය => train
+ඉස්ටේසම => station
+ගුවන්තොට => airport
+හෝටලය => hotel
+ආරෝග්‍යශාලා => hospital
+පොලීසිය => police
+වීදිය => street
+නගරය => city
+රට => country
+පරිගණකය => computer
+විද්‍යුත් තැපෑල => email
+නම => name
+ලිපිනය => address
+ප්‍රශ්‍නය => question
+පවුල => family
+ළමයා => child
+කවුද => who
+මොකක්ද => what
+කවදා => when
+ඇයි => why
+කොහොමද => how

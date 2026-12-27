@@ -1,0 +1,103 @@
+# AnyLanguage to English - French dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code fr
+@name French
+@native Français
+@direction ltr
+@markers le,la,les,un,une,des,du,de,et,est,sont,que,qui,quoi,dans,pour,pas,plus,avec,sans,sur,sous,ce,cette,ces,il,elle,ils,elles,nous,vous,je,tu,mon,ma,mes,ton,ta,tes,son,sa,ses,au,aux,en,se,ne,comment,pourquoi,où,quand,bonjour,bonsoir,merci,oui,non,très,aussi,mais,tout,tous,toute,toutes,être,avoir,faire,aller,voir,savoir,peut,peuvent,doit,doivent,chez,vers,depuis,pendant,encore,déjà,toujours,jamais,rien,personne,chaque,quelque,quelques,autre,autres,même,alors,donc,car,plaire,désolé,bienvenu,combien,aide,arroser,nourriture,foyer,recherche,traduire,ouvert,fermer,lire,chargement,erreur,demain,hier,zéro,monde,nouvelles
+@signals àâçéèêëîïôùûüÿ
+
+bonjour => hello
+bon vent => goodbye
+bonjour => good morning
+bonjour => good afternoon
+bonsoir => good evening
+bonne nuit => good night
+merci => thank you
+plaire => please
+désolé => sorry
+oui => yes
+bienvenu => welcome
+comment allez-vous => how are you
+comment vous appelez-vous ? => what is your name
+je m'appelle => my name is
+où => where
+combien => how much
+aide => help
+arroser => water
+nourriture => food
+foyer => home
+recherche => search
+traduire => translate
+ouvert => open
+fermer => close
+lire => read
+chargement => loading
+erreur => error
+aujourd'hui => today
+demain => tomorrow
+hier => yesterday
+se lier d'amitié => friend
+zéro => love
+monde => world
+nouvelles => news
+chronométrer => time
+bon => good
+mauvais => bad
+vieux => old
+plus => more
+carte => menu
+envoyer => send
+annuler => cancel
+sauver => save
+supprimer => delete
+téléchargement => download
+vidéo => video
+musique => music
+photographier => photo
+commentaire => comment
+part => share
+suivre => follow
+identifiant => login
+déconnexion => logout
+prochain => next
+précédent => previous
+temps => weather
+compte => account
+contour => profile
+abonner => subscribe
+nuit => night
+pardon => excuse me
+à plus tard => see you later
+petit déjeuner => breakfast
+déjeuner => lunch
+dîner => dinner
+bière => beer
+argent => money
+prix => price
+traîne => train
+gare => station
+aéroport => airport
+hôtel => hotel
+hôpital => hospital
+docteur => doctor
+rue => street
+ville => city
+pays => country
+ordinateur => computer
+téléphoner => phone
+courrier électronique => email
+mot de passe => password
+nom => name
+langage => address
+réponse => answer
+problème => problem
+famille => family
+enfant => child
+qui => who
+quoi => what
+quand => when
+pourquoi => why
+comment => how

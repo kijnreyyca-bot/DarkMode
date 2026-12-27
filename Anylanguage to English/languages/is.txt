@@ -1,0 +1,98 @@
+# AnyLanguage to English - Icelandic dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code is
+@name Icelandic
+@native Íslenska
+@direction ltr
+@markers og,að,er,var,voru,vera,hefur,hafa,ekki,með,án,fyrir,á,af,til,frá,um,undir,yfir,milli,það,þessi,þessir,þessar,hann,hún,þeir,þær,þau,ég,þú,við,þið,minn,mitt,mín,þinn,þín,hans,hennar,okkar,ykkar,þeirra,hvernig,hvað,hver,hvar,hvenær,hvers,vegna,hverju,því,líka,þegar,allir,allt,annar,önnur,annað,mikið,meira,margir,fáir,hæ,halló,takk,já,nei,herra,frú,fröken,tími,ár,dagur,nótt,bless,gleða,fyrirgefðu,velkominn,hjálp,vökva,matur,heimili,leit,þýða,opinn,loka,lesa,villa,gærdagur,veröld,frétt,góður,vondur,gamall,matseðill
+@signals áéíóúýþæöð
+
+halló => hello
+bless => goodbye
+góðan daginn => good morning
+góðan dag => good afternoon
+gott kvöld => good evening
+góða nótt => good night
+takk => thank you
+gleða => please
+fyrirgefðu => sorry
+já => yes
+velkominn => welcome
+hvað segirðu gott => how are you
+hvað heitir þú? => what is your name
+ég heiti => my name is
+hvar => where
+hversu mikið => how much
+hjálp => help
+vökva => water
+matur => food
+heimili => home
+leit => search
+þýða => translate
+opinn => open
+loka => close
+lesa => read
+villa => error
+í dag => today
+á morgun => tomorrow
+gærdagur => yesterday
+veröld => world
+frétt => news
+mæla tímann á => time
+góður => good
+vondur => bad
+gamall => old
+matseðill => menu
+senda => send
+bjarga => save
+fjarlægja => delete
+niðurhal => download
+myndband => video
+tónlist => music
+athugasemd => comment
+deila með => share
+fylgja => follow
+innskráning => login
+næstur => next
+veður => weather
+reikningur => account
+prófíll => profile
+undirrita => subscribe
+grein => article
+nótt => night
+afsakið => excuse me
+sjáumst seinna => see you later
+morgunmatur => breakfast
+hádegismatur => lunch
+kvöldmatur => dinner
+bjór => beer
+peningur => money
+verð => price
+slóði => train
+stöð => station
+flugvöllur => airport
+hótel => hotel
+sjúkrahús => hospital
+læknir => doctor
+lögregla => police
+gata => street
+borg => city
+land => country
+tölva => computer
+hringja => phone
+tölvupóstur => email
+lykilorð => password
+nafn => name
+adressa => address
+spurning => question
+svar => answer
+vandamál => problem
+fjölskylda => family
+barn => child
+hver => who
+hvaða => what
+hvenær => when
+hví => why
+hve => how

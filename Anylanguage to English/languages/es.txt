@@ -1,0 +1,100 @@
+# AnyLanguage to English - Spanish dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code es
+@name Spanish
+@native Español
+@direction ltr
+@markers el,la,los,las,un,una,unos,unas,de,del,que,qué,y,en,por,para,con,sin,es,son,está,están,como,cómo,más,pero,muy,hay,este,esta,estos,estas,hola,gracias,buenos,buenas,días,noches,también,solo,todo,todos,tiene,tienen,hacer,desde,hasta,entre,sobre,otro,otra,ahora,aquí,allí,cuando,cuándo,dónde,donde,señor,señora,porque,quien,quién,mi,mis,tu,tus,su,sus,nuestro,nuestra,yo,usted,ustedes,nosotros,ellos,ellas,adiós,gustarle,lamentar,bienvenido,cuánto,ayuda,alimento,hogar,búsqueda,abierto,cerrar,leer,fletamento,hoy,mañana,ayer,cero,noticia,bueno,antiguo,tachar
+@signals áéíóúüñ
+
+hola => hello
+adiós => goodbye
+buenos días => good morning
+buenas tardes => good afternoon
+buenas noches => good evening
+buenas noches => good night
+gracias => thank you
+gustarle => please
+lamentar => sorry
+sí => yes
+bienvenido => welcome
+¿cómo está (usted)? => how are you
+cómo se llama usted => what is your name
+me llamo => my name is
+dónde => where
+cuánto => how much
+ayuda => help
+regar => water
+alimento => food
+hogar => home
+búsqueda => search
+traducir => translate
+abierto => open
+cerrar => close
+leer => read
+fletamento => loading
+hoy => today
+mañana => tomorrow
+ayer => yesterday
+favorecer => friend
+cero => love
+mundo => world
+noticia => news
+cronometrar => time
+bueno => good
+malo => bad
+antiguo => old
+más => more
+menú => menu
+enviar => send
+tachar => cancel
+salvar => save
+deletear => delete
+descarga => download
+vídeo => video
+música => music
+instantánea => photo
+comentario => comment
+participación => share
+seguir => follow
+próximo => next
+previo => previous
+tiempo atmosférico => weather
+cuenta => account
+perfil => profile
+suscribirse => subscribe
+artículo => article
+noche => night
+perdón => excuse me
+hasta luego => see you later
+desayuno => breakfast
+almuerzo => lunch
+cena => dinner
+cerveza => beer
+dinero => money
+precio => price
+cola => train
+estación => station
+aeropuerto => airport
+policía => police
+calle => street
+ciudad => city
+país => country
+computador => computer
+telefonear => phone
+correo electrónico => email
+contraseña => password
+nombre => name
+dirección => address
+pregunta => question
+respuesta => answer
+problema => problem
+familia => family
+hijo => child
+quién => who
+qué => what
+cuándo => when
+por qué (razón​/​motivo) => why
+“cómo de”​/​“qué tan”​/​cuán => how

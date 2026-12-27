@@ -1,0 +1,94 @@
+# AnyLanguage to English - Irish dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code ga
+@name Irish
+@native Gaeilge
+@direction ltr
+@markers an,na,ar,is,agus,nó,ach,go,le,do,ó,ag,faigh,chun,mar,leis,chomh,maith,olc,nua,sean,inniu,amárach,inné,dia,duit,thoil,raibh,agat,sea,ní,hea,conas,cad,cé,cá,cathain,fáth,anois,anseo,ansin,mo,ár,bhur,seo,sin,siúd,tá,sé,sí,siad,táimid,tú,táim,sásaigh,brónach,fáilte,cabhair,uiscigh,baile,cuardach,aistrigh,oscailte,dún,léigh,botún,saol,scéal,dona,tuilleadh,biachlár,cuir
+@signals áéíóú
+
+Dia dhuit => hello
+slán agat => goodbye
+maidin mhaith => good morning
+tráthnóna maith agat => good evening
+oíche mhaith => good night
+go raibh maith agat => thank you
+sásaigh => please
+brónach => sorry
+sea => yes
+fáilte => welcome
+conas tá tú => how are you
+cén t-ainm atá ort? => what is your name
+is mise => my name is
+cá => where
+cé mhéad => how much
+cabhair => help
+uiscigh => water
+bia => food
+baile => home
+cuardach => search
+aistrigh => translate
+oscailte => open
+dún => close
+léigh => read
+botún => error
+inniu => today
+amárach => tomorrow
+inné => yesterday
+saol => world
+scéal => news
+maith => good
+dona => bad
+sean => old
+tuilleadh => more
+biachlár => menu
+cuir => send
+síog => cancel
+sábháil => save
+scrios => delete
+íoslódáil => download
+físeán => video
+ceol => music
+trácht => comment
+roinn => share
+seo chugainn => next
+aimsir => weather
+próifíl => profile
+foscríobh => subscribe
+alt => article
+oíche => night
+gabh mo leithscéal => excuse me
+bricfeasta => breakfast
+lón => lunch
+dinnéar => dinner
+beoir => beer
+airgead => money
+praghas => price
+traein => train
+stáisiún => station
+aerfort => airport
+óstán => hotel
+ospidéal => hospital
+dochtúir => doctor
+gardaí => police
+sráid => street
+cathair => city
+ceantar => country
+ríomhaire => computer
+foghar => phone
+ríomhphost => email
+focal faire => password
+ainm => name
+seoladh => address
+ceist => question
+freagra => answer
+fadhb => problem
+teaghlach => family
+páiste => child
+cé => who
+cad => what
+cathain => when
+cad chuige => why
+cé => how

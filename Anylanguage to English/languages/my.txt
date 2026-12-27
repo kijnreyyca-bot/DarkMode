@@ -1,0 +1,85 @@
+# AnyLanguage to English - Burmese dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code my
+@name Burmese
+@native မြန်မာ
+@direction ltr
+@markers 
+@signals 
+
+မင်္ဂလာပါ => hello
+ဒါပါပဲ => goodbye
+ကောင်းသောနံနက်ခင်း => good morning
+ကျေးဇူးတင်ပါတယ် => thank you
+ပါ => please
+ဝမ်းနည်းပါတယ်။ => sorry
+ဟုတ်ကဲ့ => yes
+ကြိုဆိုပါ၏ => welcome
+နေကောင်းရဲ့လား။ => how are you
+ခင်ဗျား နာမည် ဘယ်လို ခေါ်သလဲ။ => what is your name
+ကျွန်တော့် နာမည် … ပါ။ => my name is
+ဘယ် => where
+မည်ရွေ့မည်မျှ => how much
+အကူ => help
+စားစရာ => food
+နေအိမ် => home
+ရှာ => search
+ယောဇနာ => translate
+ဖွင့် => open
+ပိတ် => close
+ဖတ် => read
+အမှား => error
+ယနေ့ => today
+နက်ဖြန် => tomorrow
+မနေ့က => yesterday
+လောက => world
+သတင်းစကား => news
+ကောင်း => good
+ဆိုး => bad
+ဟောင်း => old
+မီနူး => menu
+ပို့ => send
+ကယ်ဆယ် => save
+ဗီဒီယို => video
+ဂီတ => music
+မှတ်ချက် => comment
+အဖို့ => share
+လိုက် => follow
+နောက် => next
+အလျင် => previous
+ဥတု => weather
+အကောင့် => account
+ဆောင်းပါး => article
+ည => night
+နံနက်စာ => breakfast
+နေ့လယ်စာ => lunch
+ဗျစ် => beer
+ပိုက်ဆံ => money
+ဈေး => price
+မီးရထား => train
+ဘူတာရုံ => station
+လေဆိပ် => airport
+ဟိုတယ် => hotel
+ဆေးရုံ => hospital
+ရဲ => police
+လမ်းကြား => street
+မြို့ => city
+ပြည်နိုင်ငံ => country
+ကွန်ပျူတာ => computer
+ဖုန်းဆက် => phone
+အီးမေးလ် => email
+စကားဝှက် => password
+အမည် => name
+လိပ်စာ => address
+ပုစ္ဆာ => question
+အဖြေ => answer
+ပြဿနာ => problem
+မိသားစု => family
+ကလေး => child
+ဘယ်သူ => who
+ဘာ => what
+ဘယ်တော့ => when
+ဘာဖြစ်လို့ => why
+ဘယ် => how

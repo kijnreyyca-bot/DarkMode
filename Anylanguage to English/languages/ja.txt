@@ -1,0 +1,102 @@
+# AnyLanguage to English - Japanese dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code ja
+@name Japanese
+@native 日本語
+@direction ltr
+@markers 
+@signals 
+
+おはよう => hello
+さようなら => goodbye
+おはようございます => good morning
+こんにちは => good afternoon
+今晩は => good evening
+おやすみなさい => good night
+ありがとうございます => thank you
+喜ぶ => please
+すみません => sorry
+はい => yes
+歓迎すべき => welcome
+お元気ですか => how are you
+お名前は何ですか => what is your name
+私は……です => my name is
+何処 => where
+幾ら => how much
+助け => help
+水をやる => water
+食べ物 => food
+家 => home
+検索 => search
+訳す => translate
+開いた => open
+閉める => close
+読む => read
+誤り => error
+今日 => today
+明日 => tomorrow
+昨日 => yesterday
+ラブ => love
+世界 => world
+知らせ => news
+良い => good
+悪い => bad
+古い => old
+...よりたくさん => more
+メニュー => menu
+送る => send
+取り消す => cancel
+救う => save
+消す => delete
+ダウンロード => download
+ビデオ => video
+音楽 => music
+コメント => comment
+分担 => share
+追う => follow
+ログイン => login
+ログアウト => logout
+次 => next
+前 => previous
+天気 => weather
+口座 => account
+輪郭 => profile
+購読 => subscribe
+記事 => article
+夜 => night
+もういちどいってください => excuse me
+また後で => see you later
+朝食 => breakfast
+昼食 => lunch
+夕食 => dinner
+ビール => beer
+お金 => money
+価格 => price
+トレーン => train
+駅 => station
+空港 => airport
+ホテル => hotel
+病院 => hospital
+博士 => doctor
+警察 => police
+道 => street
+都市 => city
+国 => country
+コンピュータ => computer
+電話をかける => phone
+電子メール => email
+パスワード => password
+名前 => name
+演説 => address
+質問 => question
+答え => answer
+問題 => problem
+家族 => family
+子供 => child
+誰 => who
+何と => what
+何時 => when
+何故 => why
+どのように => how

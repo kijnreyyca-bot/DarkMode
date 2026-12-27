@@ -1,0 +1,96 @@
+# AnyLanguage to English - Thai dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code th
+@name Thai
+@native ไทย
+@direction ltr
+@markers 
+@signals 
+
+สวัสดี => hello
+สวัสดี => goodbye
+อรุณสวัสดิ์ => good morning
+สวัสดี => good afternoon
+สวัสดี => good evening
+ราตรีสวัสดิ์ => good night
+ขอบคุณ => thank you
+เอาใจ => please
+ขอโทษ => sorry
+ใช่ => yes
+ยินดีต้อนรับ => welcome
+สบายดีไหม => how are you
+คุณชื่ออะไรครับ => what is your name
+ผมชื่อ…ครับ => my name is
+ที่ไหน => where
+เท่าไร => how much
+ความช่วยเหลือ => help
+รด => water
+อาหาร => food
+บ้าน => home
+การค้นหา => search
+แปล => translate
+เปิด => open
+งับ => close
+อ่าน => read
+ข้อผิดพลาด => error
+วันนี้ => today
+พรุ่งนี้ => tomorrow
+เมื่อวานนี้ => yesterday
+โลก => world
+ข่าว => news
+ดี => good
+แย่ => bad
+เก่า => old
+อีก => more
+เมนู => menu
+ส่ง => send
+ขีดฆ่า => cancel
+กู้ภัย => save
+ลบ => delete
+ดาวน์โหลด => download
+วิดีโอ => video
+ดนตรี => music
+คำติชม => comment
+ส่วน => share
+ตาม => follow
+หน้า => next
+ก่อนหน้านี้ => previous
+อากาศ => weather
+บัญชี => account
+บทความ => article
+กลางคืน => night
+ขอโทษ => excuse me
+สวัสดี => see you later
+ข้าวเช้า => breakfast
+อาหารกลางวัน => lunch
+เบียร์ => beer
+เงิน => money
+ราคา => price
+รถไฟ => train
+สถานี => station
+ท่าอากาศยาน => airport
+โรงแรม => hotel
+โรงพยาบาล => hospital
+ดอกเตอร์ => doctor
+ตำรวจ => police
+ถนน => street
+เมือง => city
+ประเทศ => country
+คอมพิวเตอร์ => computer
+โทร => phone
+ไปรษณีย์อิเล็กทรอนิกส์ => email
+รหัสผ่าน => password
+ชื่อ => name
+ที่อยู่ => address
+คำถาม => question
+คำตอบ => answer
+ปัญหา => problem
+ครอบครัว => family
+ลูก => child
+ใคร => who
+อะไร => what
+เมื่อไหร่ => when
+ทำไม => why
+อย่างไร => how

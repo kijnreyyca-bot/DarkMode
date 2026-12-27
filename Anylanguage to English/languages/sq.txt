@@ -1,0 +1,88 @@
+# AnyLanguage to English - Albanian dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code sq
+@name Albanian
+@native Shqip
+@direction ltr
+@markers dhe,e,në,me,pa,nga,tek,për,jo,por,ose,sepse,kur,ku,si,pse,çfarë,kush,cili,ky,ai,ajo,ne,ju,ata,unë,ti,im,yt,ynë,juaj,tyre,kjo,këtu,atje,tani,shumë,më,pak,të,gjithë,çdo,tjetër,mirë,keq,ri,re,vjetër,kohë,ditë,natë,përshëndetje,faleminderit,lutem,po,zoti,zonja,mirëmëngjes,mirëdita,mirëmbrëma,ndihmë,bukë,banesë,kërkim,përkthej,hapur,mbyll,lexoj,gabim,sot,nesër,dje,botë,lajm,dërgoj,shpëtoj
+@signals çë
+
+përshëndetje => hello
+mirë u pafshim => goodbye
+mirëmëngjes => good morning
+mirëdita => good afternoon
+mirëmbrëma => good evening
+natën e mirë => good night
+faleminderit => thank you
+të lutem => please
+më falni => sorry
+po => yes
+mirë se vjen => welcome
+si quheni? => what is your name
+unë quhem => my name is
+ku => where
+sa => how much
+ndihmë => help
+bukë => food
+banesë => home
+kërkim => search
+përkthej => translate
+hapur => open
+mbyll => close
+lexoj => read
+gabim => error
+sot => today
+nesër => tomorrow
+dje => yesterday
+zero => love
+botë => world
+lajm => news
+mirë => good
+keq => bad
+vjetër => old
+më => more
+meny => menu
+dërgoj => send
+shpëtoj => save
+muzikë => music
+koment => comment
+pjesë => share
+ndjek => follow
+pasus => next
+mot => weather
+llogari => account
+artikull => article
+natë => night
+më falni => excuse me
+sillë => breakfast
+drekë => lunch
+darkë => dinner
+birrë => beer
+haromë => money
+çmim => price
+tren => train
+stacion => station
+aeroport => airport
+spital => hospital
+policia => police
+rrugë => street
+qytet => city
+vend => country
+kompjuter => computer
+telefonoj => phone
+postë elektronike => email
+fjalëkalim => password
+emër => name
+adresë => address
+pyetje => question
+përgjigje => answer
+çështje => problem
+familje => family
+fëmijë => child
+kush => who
+sa => what
+kur => when
+pse => why
+sa => how

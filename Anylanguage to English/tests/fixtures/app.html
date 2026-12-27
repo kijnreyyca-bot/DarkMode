@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AnyLanguage fixture: client-rendered app</title>
+</head>
+<body>
+  <div id="app"><p id="loading">Loading application…</p></div>
+  <script>
+    // PWA-like page whose main content is rendered asynchronously after load.
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const app = document.getElementById('app');
+        app.textContent = '';
+        const heading = document.createElement('h1');
+        heading.id = 'app-title';
+        heading.textContent = 'Danke';
+        const body = document.createElement('p');
+        body.id = 'app-body';
+        body.textContent = 'Hola mundo';
+        app.appendChild(heading);
+        app.appendChild(body);
+        document.title = 'Client-rendered';
+      }, 180);
+    });
+  </script>
+</body>
+</html>

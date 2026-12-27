@@ -1,0 +1,98 @@
+# AnyLanguage to English - Hebrew dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code he
+@name Hebrew
+@native עברית
+@direction rtl
+@markers 
+@signals 
+
+שָׁלוֹם => hello
+לְהִתְרָאוֹת => goodbye
+בוקר טוב => good morning
+צָהֳרַיִם טוֹבִים => good afternoon
+עֶרֶב טוֹב => good evening
+לַיְלָה טוֹב => good night
+בְּבַקָּשָׁה => please
+הצטער => sorry
+כֵּן => yes
+ברוך הבא => welcome
+מה שלומך => how are you
+מה שמך? => what is your name
+קוראים לי => my name is
+אֵיפֹה => where
+כַּמָּה => how much
+עֶזְרָה => help
+הִשְׁקָה => water
+אוכל => food
+בַּיִת => home
+חיפוש => search
+תִּרְגֵּם => translate
+פָּתוּחַ => open
+סָגַר => close
+קָרָא => read
+טָעוּת => error
+הַיּוֹם => today
+מָחָר => tomorrow
+אֶתְמוֹל => yesterday
+אפס => love
+עוֹלָם => world
+חֲדָשׁוֹת => news
+טוֹב => good
+רַע => bad
+יָשָׁן => old
+יוֹתֵר => more
+תַּפְרִיט => menu
+שלח => send
+ביטל => cancel
+הִצִּיל => save
+הוֹרָדָה => download
+וִידֵאוֹ => video
+מוּזִיקָה => music
+צילם => photo
+טוֹקְבֶּק => comment
+חֵלֶק => share
+עקב => follow
+בָּא => next
+קוֹדֵם => previous
+מזג אוויר => weather
+חֶשְׁבּוֹן => account
+נִמְנָה => subscribe
+כַּתָּבָה => article
+לַיְלָה => night
+סְלִיחָה => excuse me
+לְהִתְרָאוֹת => see you later
+ארוחת בוקר => breakfast
+ארוחת צהריים => lunch
+אֲרוּחַת עֶרֶב => dinner
+בִּירָה => beer
+כֶּסֶף => money
+מְחִיר => price
+שֹׁבֶל => train
+תַּחֲנָה => station
+נְמַל תְּעוּפָה => airport
+מָלוֹן => hotel
+בֵּית חוֹלִים => hospital
+דוֹקטוֹר => doctor
+משטרה => police
+רְחוֹב => street
+עִיר => city
+אֶרֶץ => country
+מַחְשֵׁב => computer
+צלצל => phone
+דואר אלקטרוני => email
+סִיסְמָה => password
+שֵׁם => name
+פנייה => address
+שְׁאֵלָה => question
+תְּשׁוּבָה => answer
+בְּעָיָה => problem
+מִשְׁפָּחָה => family
+יֶלֶד => child
+מִי => who
+איזה => what
+מָתַי => when
+למה => why
+כַּמָּה => how

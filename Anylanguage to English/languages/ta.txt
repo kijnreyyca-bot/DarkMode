@@ -1,0 +1,80 @@
+# AnyLanguage to English - Tamil dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code ta
+@name Tamil
+@native தமிழ்
+@direction ltr
+@markers 
+@signals 
+
+வணக்கம் => hello
+போய்வருகிறேன் => goodbye
+காலை வணக்கம் => good morning
+இனிய இரவு => good night
+நன்றி => thank you
+தயவு செய்து => please
+ஆம் => yes
+வரவேற்கிறேன் => welcome
+எப்படி இருக்கீங்க => how are you
+உன் பெயர் என்ன? => what is your name
+என் பெயர் => my name is
+எங்கே => where
+எவ்வளவு => how much
+உதவி => help
+பாய்ச்சு => water
+சாப்பாடு => food
+வீடு => home
+மொழிபெயர் => translate
+திறந்த => open
+மூடு => close
+வாசி => read
+தப்பு => error
+இன்று => today
+நாளை => tomorrow
+நேற்று => yesterday
+செகம் => world
+செய்தி => news
+நன்மை => good
+மோசம் => bad
+பழைய => old
+அனுப்பு => send
+காப்பாற்று => save
+பதிவிறக்கம் => download
+சங்கீதம் => music
+பங்கு => share
+பின்தொடர் => follow
+புகுபதிகை => login
+வானிலை => weather
+கணக்கு => account
+இரவு => night
+மன்னி => excuse me
+காலையுண்டி => breakfast
+பியர் => beer
+பணம் => money
+விலை => price
+ரயில் => train
+நிலையம் => station
+வானூர்தி நிலையம் => airport
+ஓட்டல் => hotel
+மருத்துவமனை => hospital
+டாக்டர் => doctor
+காவல் => police
+வீதி => street
+நகரம் => city
+நாடு => country
+கணினி => computer
+ஃபோன் பண்ணு => phone
+மின்னஞ்சல் => email
+கடவுச்சொல் => password
+பெயர் => name
+கேள்வி => question
+பதில் => answer
+குடும்பம் => family
+குழந்தை => child
+யார் => who
+என்ன => what
+எப்பொழுது => when
+ஏன் => why
+எவ்வளவு => how

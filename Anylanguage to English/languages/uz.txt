@@ -1,0 +1,87 @@
+# AnyLanguage to English - Uzbek dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code uz
+@name Uzbek
+@native Oʻzbekcha
+@direction ltr
+@markers salom,xayr,rahmat,marhamat,kechirasiz,qayerda,qancha,yordam,ozuqa,qidiruv,ochiq,yopmoq,oʻqimoq,xato,bugun,ertaga,kecha,dunyo,xabar,yaxshi,yomon,joʻnatmoq,qutqarmoq,musiqa
+@signals ʻʼ
+
+salom => hello
+xayr => goodbye
+xayrli tong => good morning
+xayrli kun => good afternoon
+hayrli kech => good evening
+xayrli tun => good night
+rahmat => thank you
+marhamat => please
+kechirasiz => sorry
+ha => yes
+xush kelibsiz => welcome
+qalaysan? => how are you
+Ismingiz nima? => what is your name
+mening ismim => my name is
+qayerda => where
+qancha => how much
+yordam => help
+ozuqa => food
+uy => home
+qidiruv => search
+tarjima qilmoq => translate
+ochiq => open
+yopmoq => close
+oʻqimoq => read
+xato => error
+bugun => today
+ertaga => tomorrow
+kecha => yesterday
+dunyo => world
+xabar => news
+yaxshi => good
+yomon => bad
+eski => old
+ko’proq => more
+menyu => menu
+joʻnatmoq => send
+qutqarmoq => save
+musiqa => music
+izoh => comment
+qism => share
+avvalgi => previous
+ob-havo => weather
+hisob => account
+maqola => article
+tun => night
+nonushta => breakfast
+tushlik => lunch
+pivo => beer
+pul => money
+narx => price
+poezd => train
+stantsiya => station
+aeroport => airport
+mehmonxona => hotel
+kasalxona => hospital
+doktor => doctor
+politsiya => police
+koʻcha => street
+shahar => city
+mamlakat => country
+kompyuter => computer
+telefon qilmoq => phone
+elektron pochta => email
+parol => password
+ism => name
+murojaat => address
+soʻroq => question
+javob => answer
+masala => problem
+oila => family
+bola => child
+kim => who
+nima => what
+qachon => when
+nega => why
+qalay => how

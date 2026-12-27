@@ -1,0 +1,104 @@
+# AnyLanguage to English - Chinese (Simplified/Mandarin) dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code zh
+@name Chinese (Simplified/Mandarin)
+@native 中文
+@direction ltr
+@markers 
+@signals 
+
+你好 => hello
+再見 => goodbye
+早 => good morning
+下午好 => good afternoon
+晚上好 => good evening
+晚安 => good night
+謝謝 => thank you
+討好 => please
+遺憾 => sorry
+是 => yes
+歡迎光臨 => welcome
+你好嗎 => how are you
+你叫什麼名字？ => what is your name
+我叫…… => my name is
+哪裡//哪裏//哪里 => where
+多少 => how much
+幫 => help
+澆水 => water
+食物 => food
+家 => home
+搜索 => search
+翻譯 => translate
+開 => open
+關 => close
+讀 => read
+臨時工補薪 => loading
+錯誤 => error
+今天 => today
+明天 => tomorrow
+昨天 => yesterday
+加 => friend
+世界 => world
+消息 => news
+計時 => time
+好 => good
+壞 => bad
+舊 => old
+更多 => more
+菜單 => menu
+送 => send
+划 => cancel
+拯救 => save
+刪除 => delete
+下載 => download
+視頻 => video
+音樂 => music
+評論 => comment
+部分 => share
+隨 => follow
+用戶名 => login
+登出 => logout
+下一個 => next
+以前的 => previous
+天氣 => weather
+賬戶 => account
+輪廓 => profile
+訂閱 => subscribe
+文章 => article
+夜晚 => night
+請再説一遍 => excuse me
+再會 => see you later
+早飯 => breakfast
+午飯 => lunch
+晚飯 => dinner
+啤酒 => beer
+錢 => money
+價格 => price
+拖裾 => train
+站 => station
+機場 => airport
+賓館 => hotel
+醫院 => hospital
+博士 => doctor
+警察 => police
+街 => street
+城市 => city
+地區 => country
+電腦 => computer
+打電話 => phone
+電子郵件 => email
+密碼 => password
+名 => name
+演說 => address
+問題 => question
+回答 => answer
+問題 => problem
+家 => family
+小孩 => child
+誰 => who
+什麼 => what
+甚麼時候//什麼時候//什么时候 => when
+為甚麼//為什麼//为什么 => why
+多 => how

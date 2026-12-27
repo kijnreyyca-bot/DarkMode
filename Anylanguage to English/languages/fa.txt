@@ -1,0 +1,52 @@
+# AnyLanguage to English - Persian dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code fa
+@name Persian
+@native فارسی
+@direction rtl
+@markers و,در,به,از,که,این,آن,را,با,برای,بدون,تا,زیر,روی,بین,اما,یا,چون,وقتی,کجا,چرا,چگونه,چه,من,تو,او,ما,شما,آنها,اینجا,آنجا,الان,خیلی,بیشتر,کم,همه,هر,دیگر,خوب,بد,جدید,قدیمی,زمان,روز,شب,سلام,خداحافظ,ممنون,مرسی,لطفا,بله,نه,آقا,خانم,آب,غذا,خانه,تنظیمات,جستجو,زبان,ترجمه,باز,بستن,کمک,امروز,فردا,دیروز,دوست,عشق,جهان,اخبار,منو,ارسال,لغو,ذخیره,حذف,مَمْنونَم,متاسف,چِقَدر,خیر,فرستادن,حذفیدن,دانلود,کامنت,سپس,پیشین,نیمرخ,دکتر,روستایی,نامیدن
+@signals پچژگکی
+
+بامداد خوش => good morning
+مَمْنونَم => thank you
+متاسف => sorry
+چرا => yes
+چِقَدر => how much
+کمک کردن => help
+خانه => home
+جستجو کردن => search
+ترجمه کردن => translate
+باز => open
+بستن => close
+امروز => today
+فردا => tomorrow
+دیروز => yesterday
+دوستی کردن => friend
+زمان گرفتن => time
+خیر => good
+بد => bad
+قدیمی => old
+بیشتر => more
+فرستادن => send
+نجات دادن => save
+حذفیدن => delete
+دانلود => download
+کامنت => comment
+دنبال کردن => follow
+سپس => next
+پیشین => previous
+نیمرخ => profile
+بعداً می‌بینمت => see you later
+دکتر => doctor
+روستایی => country
+تیلفون کردن => phone
+نامیدن => name
+مورد ملاحظه قرار دادن => address
+مَسْئَلِه => question
+پاسُخ دادَن => answer
+چه => what
+کی => when
+چرا => why
+چقدر => how

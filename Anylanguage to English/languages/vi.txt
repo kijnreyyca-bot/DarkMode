@@ -1,0 +1,99 @@
+# AnyLanguage to English - Vietnamese dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code vi
+@name Vietnamese
+@native Tiếng Việt
+@direction ltr
+@markers và,là,của,có,không,được,cho,với,này,khi,người,những,đã,đang,sẽ,một,các,tôi,bạn,chúng,họ,trong,trên,dưới,ra,vào,thì,mà,nên,rất,lắm,ạ,nhé,ơi,xin,chào,cảm,ơn,gì,đâu,thế,nào,làm,sao,tại,vì,nhưng,hoặc,để,đến,từ,ở,đi,rồi,vâng,dạ,ông,bà,anh,chị,em,mấy,giúp,tưới,nhà,tìm,dịch,đóng,đọc,lỗi,tốt,xấu,gửi,hủy,cứu,xóa,phần,theo,qua,đêm,tiền,giá
+@signals ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ
+
+xin chào => hello
+tạm biệt => goodbye
+chào buổi sáng => good morning
+chào buổi tối => good evening
+ngủ ngon => good night
+cám ơn => thank you
+xin => please
+xin lỗi => sorry
+vâng => yes
+xin chào => welcome
+khoẻ không? => how are you
+tên bạn là gì? => what is your name
+tên tôi là => my name is
+ở đâu => where
+mấy => how much
+giúp => help
+tưới => water
+thức ăn => food
+nhà => home
+tìm => search
+dịch => translate
+mở => open
+đóng => close
+đọc => read
+lỗi => error
+hôm nay => today
+ngày mai => tomorrow
+hôm qua => yesterday
+không => love
+thế giới => world
+tin tức => news
+tính giờ => time
+tốt => good
+xấu => bad
+cũ => old
+nhiều hơn => more
+thực đơn => menu
+gửi => send
+hủy => cancel
+cứu => save
+xóa => delete
+tải xuống => download
+đoạn ghi hình => video
+âm nhạc => music
+bình luận => comment
+phần => share
+theo => follow
+sắp tới => next
+qua => previous
+thời tiết => weather
+tài khoản => account
+đăng kí => subscribe
+bài viết => article
+đêm => night
+xin lỗi => excuse me
+gặp lại sau nhé => see you later
+bữa sáng => breakfast
+bữa trưa => lunch
+bữa tối => dinner
+bia => beer
+tiền => money
+giá => price
+xe lửa => train
+nhà ga => station
+sân bay => airport
+khách sạn => hotel
+bệnh viện => hospital
+tiến sĩ => doctor
+cảnh sát => police
+đường => street
+thành phố => city
+đất nước => country
+máy vi tính => computer
+gọi điện thoại => phone
+thư điện tử => email
+mật khẩu => password
+tên => name
+địa chỉ => address
+câu hỏi => question
+trả lời => answer
+vấn đề => problem
+gia đình => family
+đứa bé => child
+ai => who
+gì => what
+khi nào => when
+sao => why
+thế nào => how

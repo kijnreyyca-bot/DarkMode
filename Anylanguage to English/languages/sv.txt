@@ -1,0 +1,101 @@
+# AnyLanguage to English - Swedish dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code sv
+@name Swedish
+@native Svenska
+@direction ltr
+@markers och,att,i,en,ett,är,var,varit,som,eller,men,inte,ingen,med,utan,för,på,av,till,från,om,under,över,mellan,det,den,de,denna,detta,dessa,jag,du,han,hon,vi,ni,mig,dig,honom,henne,oss,er,min,mitt,mina,din,ditt,dina,hans,hennes,vår,ert,era,hur,vad,vem,när,varför,eftersom,också,redan,bara,väldigt,mycket,mer,många,få,alla,allt,varje,annan,annat,andra,hej,tack,ja,nej,herr,fru,tid,år,dag,natt,hallå,adjö,behaga,sorglig,välkommen,hjälp,vattna,mat,hem,sökning,översätta,öppen,stänga,läsa,lastning,fel,idag,imorgon,gårdag,hjälpa,noll,värld
+@signals åäö
+
+hallå => hello
+adjö => goodbye
+god morgon => good morning
+god eftermiddag => good afternoon
+god kväll => good evening
+god natt => good night
+tack => thank you
+behaga => please
+sorglig => sorry
+ja => yes
+välkommen => welcome
+hur är det => how are you
+vad heter du? => what is your name
+jag heter => my name is
+var => where
+hur mycket => how much
+hjälp => help
+vattna => water
+mat => food
+hem => home
+sökning => search
+översätta => translate
+öppen => open
+stänga => close
+läsa => read
+lastning => loading
+fel => error
+idag => today
+imorgon => tomorrow
+gårdag => yesterday
+hjälpa => friend
+noll => love
+värld => world
+nyhet => news
+ta tid på => time
+god => good
+dålig => bad
+gammal => old
+fler => more
+meny => menu
+skicka => send
+stryka => cancel
+rädda => save
+ta bort => delete
+nedladdning => download
+musik => music
+kommentar => comment
+andel => share
+följa => follow
+användarnamn => login
+utloggning => logout
+nästa => next
+förra => previous
+väder => weather
+konto => account
+profil => profile
+prenumerera => subscribe
+artikel => article
+natt => night
+ursäkta => excuse me
+vi ses => see you later
+frukost => breakfast
+middag => dinner
+öl => beer
+pengar => money
+pris => price
+släp => train
+flygplats => airport
+hotell => hotel
+sjukhus => hospital
+doktor => doctor
+polis => police
+gata => street
+stad => city
+land => country
+dator => computer
+ringa => phone
+e-post => email
+lösen => password
+namn => name
+tal => address
+fråga => question
+svar => answer
+familj => family
+barn => child
+vem => who
+vilken => what
+när => when
+varför => why
+hur => how

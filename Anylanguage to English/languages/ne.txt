@@ -1,0 +1,57 @@
+# AnyLanguage to English - Nepali dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code ne
+@name Nepali
+@native नेपाली
+@direction ltr
+@markers र,मा,बाट,को,की,का,कि,यो,त्यो,हो,हुन्,थियो,थिई,थिए,छैन,गर्न,के,गर्नुहोस्,तपाईं,म,मलाई,यस,त्यस,यहाँ,त्यहाँ,अब,धेरै,बढी,कम,सबै,हरेक,अर्को,राम्रो,नराम्रो,नयाँ,पुरानो,समय,दिन,राति,नमस्ते,धन्यवाद,कृपया,होइन,पानी,खाना,घर,सेटिङ,खोज,भाषा,अनुवाद,खोल्नुहोस्,बन्द,मद्दत,आज,भोलि,साथी,माया,संसार,समाचार,मेनु,पठाउनुहोस्,रद्द,सुरक्षित,मेटाउनुहोस्,रिझाउनु,सही,स्वागतम्,सहयोग,खुल्ला,पढ्नु,पठाउनु,मुद्रा,मुल्य,विमानस्थल,चिकित्सालय,प्रहरी,सहर,कम्प्युटर,इमेल,परिबार,कहिले,किन
+@signals ँ
+
+नमस्ते => hello
+नमस्ते => goodbye
+भीं सुथ => good morning
+धन्यवाद => thank you
+रिझाउनु => please
+सही => yes
+स्वागतम् => welcome
+तिम्रो नाम के हो? => what is your name
+मेरो नाम … हो => my name is
+सहयोग => help
+खाना => food
+घर => home
+खोजी गर्नु => search
+खुल्ला => open
+बन्द गर्नु => close
+पढ्नु => read
+आज => today
+भोलि => tomorrow
+संसार => world
+समाचार => news
+पुरानो => old
+धेरै => more
+पठाउनु => send
+संगीत => music
+मौसम => weather
+रात => night
+फेरी भेटौँला => see you later
+बियर => beer
+मुद्रा => money
+मुल्य => price
+विमानस्थल => airport
+होटल => hotel
+चिकित्सालय => hospital
+प्रहरी => police
+सहर => city
+देश => country
+कम्प्युटर => computer
+इमेल => email
+नाम => name
+प्रश्न => question
+परिबार => family
+बच्चा => child
+के => what
+कहिले => when
+किन => why
+कसरी => how

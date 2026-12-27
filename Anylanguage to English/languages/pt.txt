@@ -1,0 +1,100 @@
+# AnyLanguage to English - Portuguese dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code pt
+@name Portuguese
+@native Português
+@direction ltr
+@markers o,a,os,as,de,do,da,dos,das,que,quem,qual,quais,em,no,na,nos,nas,um,uma,uns,umas,por,pelo,pela,para,com,sem,sob,sobre,entre,é,são,está,estão,foi,foram,ser,estar,ter,tem,têm,como,onde,quando,porque,mas,mais,muito,muita,pouco,olá,oi,obrigado,obrigada,bom,boa,dia,tarde,noite,sim,não,senhor,senhora,eu,tu,ele,ela,nós,vocês,eles,elas,meu,minha,seu,sua,nosso,nossa,isto,isso,aqui,ali,agora,também,tudo,todos,todas,outro,outra,cada,algum,alguma,nada,ninguém,sempre,nunca,então,portanto,você,voce,sentir,lar,traduzir,fechar,carregamento,hoje,amanhã,ontem,notícias,ruim,velho,cardápio,riscar,ajudar,apagar,comentário,prévio,conta,assinar,almoço
+@signals áâãàçéêíóôõúü
+
+oi => hello
+adeus => goodbye
+bom dia => good morning
+boa tarde => good afternoon
+boa noite => good evening
+boa noite => good night
+obrigado => thank you
+agradar => please
+sentir => sorry
+sim => yes
+bem-vindo => welcome
+como vai => how are you
+qual é o teu nome? => what is your name
+chamo-me => my name is
+onde => where
+quanto => how much
+ajuda => help
+regar => water
+comida => food
+lar => home
+busca => search
+traduzir => translate
+aberto => open
+fechar => close
+ler => read
+carregamento => loading
+erro => error
+hoje => today
+amanhã => tomorrow
+ontem => yesterday
+favorecer => friend
+zero => love
+mundo => world
+notícias => news
+cronometrar => time
+bom => good
+ruim => bad
+velho => old
+mais => more
+cardápio => menu
+enviar => send
+riscar => cancel
+ajudar => save
+apagar => delete
+vídeo => video
+música => music
+comentário => comment
+parte => share
+seguir => follow
+próximo => next
+prévio => previous
+tempo => weather
+conta => account
+perfil => profile
+assinar => subscribe
+artigo => article
+noite => night
+como => excuse me
+até logo => see you later
+café da manhã => breakfast
+almoço => lunch
+jantar => dinner
+cerveja => beer
+dinheiro => money
+preço => price
+cauda => train
+estação => station
+aeroporto => airport
+doutor => doctor
+polícia => police
+rua => street
+cidade => city
+país => country
+computador => computer
+telefonar para => phone
+e-mail => email
+senha => password
+nome => name
+discurso => address
+questão => question
+resposta => answer
+problema => problem
+família => family
+filho => child
+quem => who
+que => what
+quando => when
+por que => why
+quanto => how

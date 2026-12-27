@@ -1,0 +1,89 @@
+# AnyLanguage to English - Bengali dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code bn
+@name Bengali
+@native বাংলা
+@direction ltr
+@markers 
+@signals 
+
+আসসালামু আলাইকুম => hello
+বিদায় => goodbye
+শুভ সকাল => good morning
+শুভ অপরাহ্ন => good afternoon
+শুভ সন্ধ্যা => good evening
+শুভ রাত্রি => good night
+ধন্যবাদ => thank you
+খুশি করা => please
+দুঃখিত => sorry
+হ্যাঁ => yes
+এস্তেকবাল => welcome
+আপনি কেমন আছেন? => how are you
+আপনার নাম কী? => what is your name
+আমার নাম => my name is
+কোথায় => where
+কত => how much
+সাহায্য => help
+খাদ্য => food
+বাড়ি => home
+খোঁজা => search
+অনুবাদ করা => translate
+খোলা => open
+বন্ধ করা => close
+পড়া => read
+ভুল => error
+আজ => today
+কাল => tomorrow
+গতকাল => yesterday
+দুনিয়া => world
+খবর => news
+ভাল => good
+খারাপ => bad
+পুরোনো => old
+মেনু => menu
+পাঠা => send
+হজফ করা => delete
+ডাউনলোড => download
+ভিডিও => video
+সঙ্গীত => music
+মন্তব্য => comment
+স্বত্বপত্র => share
+সাবেক => previous
+আবহ => weather
+হিসাব => account
+আর্টিকেল => article
+রাত => night
+দুঃখিত => excuse me
+নাস্তা => breakfast
+লাঞ্চ => lunch
+হাজরি => dinner
+বিয়ার => beer
+অর্থ => money
+দাম => price
+ট্রেন => train
+স্টেশন => station
+বিমানবন্দর => airport
+হোটেল => hotel
+হাসপাতাল => hospital
+পুলিশ => police
+রাস্তা => street
+শহর => city
+দেশ => country
+কম্পিউটার => computer
+ফোন করা => phone
+ইমেইল => email
+পাসওয়ার্ড => password
+নাম => name
+ঠিকানা => address
+প্রশ্ন => question
+উত্তর => answer
+সমস্যা => problem
+পরিবার => family
+বাচ্চা => child
+কে => who
+কী => what
+কখন => when
+কেন => why
+কত => how

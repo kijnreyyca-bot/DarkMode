@@ -1,0 +1,93 @@
+# AnyLanguage to English - Urdu dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code ur
+@name Urdu
+@native اردو
+@direction rtl
+@markers اور,میں,سے,کے,کی,کا,کہ,یہ,وہ,ہے,ہیں,تھا,تھی,تھے,نہیں,ہو,کر,کیا,کریں,آپ,تم,ہم,مجھے,اس,ان,اسکا,اسکی,انکا,انکی,یہاں,وہاں,اب,بہت,زیادہ,کم,سب,ہر,دوسرے,اچھا,برا,نیا,پرانا,وقت,دن,رات,سلام,خدا,حافظ,شکریہ,مہربانی,براہ,کرم,ہاں,جناب,صاحبہ,پانی,کھانا,گھر,ترتیبات,تلاش,زبان,ترجمہ,کھولیں,بند,مدد,آج,کل,دوست,محبت,دنیا,خبریں,مینو,بھیجیں,منسوخ,محفوظ,حذف,شُکْرِیَہ,لُطْفاً,کَہاں,کِتْنا,مَدَد,جُستَجُو,کھلا,پَڑْھنا,غَلَطی,کَل,دُنْیا,خَبَر,اَچّھا,مینُو,بهیجنا,بچانا
+@signals ٹڈڑںھے
+
+سَلام عَلَیکُم => hello
+خُدا حافِظ => goodbye
+صُبْح بَخَیر => good morning
+دوپَہَر بَخَیر => good afternoon
+شام بَخَیر => good evening
+شَب بَخَیر => good night
+شُکْرِیَہ => thank you
+لُطْفاً => please
+مُعاف کِیجِئے => sorry
+ہاں => yes
+خُوش آمَدِید => welcome
+کْیا حال ہَے؟ => how are you
+آپ کا نام کْیا ہَے؟ => what is your name
+میرا نام … ہَے => my name is
+کَہاں => where
+کِتْنا => how much
+مَدَد => help
+کھانا => food
+گھر => home
+جُستَجُو => search
+ترجمہ کرنا => translate
+کھلا => open
+بند کرنا => close
+پَڑْھنا => read
+غَلَطی => error
+آج => today
+کَل => tomorrow
+کل => yesterday
+دُنْیا => world
+خَبَر => news
+اَچّھا => good
+برا => bad
+پرانا => old
+زیادہ => more
+مینُو => menu
+بهیجنا => send
+بچانا => save
+ڈاؤنلوڈ => download
+وِیڈِیو => video
+سَن٘گِیت => music
+تَبْصِرَہ => comment
+حِصَّہ => share
+پیچھا کرنا => follow
+اگلا => next
+پچھلا => previous
+مَوسَم => weather
+حِساب => account
+مَقالَہ => article
+رات => night
+مُعاف کِیجِیے => excuse me
+پھر ملینگے => see you later
+ناشْتا => breakfast
+ظُہْرانَہ => lunch
+عِشائِیَہ => dinner
+بِیئَر => beer
+مال => money
+دام => price
+ریل گاڑی => train
+مُسْتَقَر => station
+ہَوائی اَڈّا => airport
+ہوٹَل => hotel
+ہَسْپَتال => hospital
+پُولِس => police
+گَلی => street
+شَہَر => city
+مُلْک => country
+کَمْپْیُوٹَر => computer
+فون کرنا => phone
+ای میل => email
+پاسْوَرْڈ => password
+نام => name
+پَتَہ => address
+سَوال => question
+جَواب => answer
+مَسْئَلَہ => problem
+خانْدان => family
+بَچَّہ => child
+کَون => who
+کْیا => what
+کب => when
+کیوں => why
+کیسے => how

@@ -1,0 +1,95 @@
+# AnyLanguage to English - Catalan dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code ca
+@name Catalan
+@native Català
+@direction ltr
+@markers el,la,els,les,un,una,uns,unes,de,del,que,què,i,en,per,amb,sense,és,són,està,estan,com,més,però,molt,hi,ha,aquest,aquesta,aquests,aquestes,hola,gràcies,bon,dia,vespre,nit,senyor,senyora,també,només,tot,tots,tens,tenir,fer,anar,veure,saber,pot,poden,des,fins,entre,sobre,altre,altra,ara,aquí,allà,quan,on,perquè,qui,mi,meva,teu,teva,seu,seva,nosaltres,vostè,ells,elles,adeu,plaure,penedint,benvingut,quant,menjar,llar,cerca,traduir,obert,tancar,llegir,avui,demà,ahir,res,món,notícies,dolent,vell,esborrar,baixada
+@signals àçèéíïòóúü·
+
+hola => hello
+adeu => goodbye
+bon dia => good morning
+bona tarda => good afternoon
+bon vespre => good evening
+bona nit => good night
+gràcies => thank you
+plaure => please
+penedint => sorry
+sí => yes
+benvingut => welcome
+com estàs => how are you
+com et dius? => what is your name
+em dic => my name is
+on => where
+quant => how much
+ajuda => help
+regar => water
+menjar => food
+llar => home
+cerca => search
+traduir => translate
+obert => open
+tancar => close
+llegir => read
+avui => today
+demà => tomorrow
+ahir => yesterday
+res => love
+món => world
+notícies => news
+cronometrar => time
+bo => good
+dolent => bad
+vell => old
+més => more
+menú => menu
+enviar => send
+cancel·lar => cancel
+salvar => save
+esborrar => delete
+baixada => download
+vídeo => video
+música => music
+comentari => comment
+escot => share
+seguir => follow
+proper => next
+previ => previous
+temps => weather
+compte => account
+perfil => profile
+subscriure's => subscribe
+nit => night
+fins ara => see you later
+esmorzar => breakfast
+dinar => lunch
+sopar => dinner
+cervesa => beer
+diners => money
+preu => price
+ròssec => train
+estació => station
+aeroport => airport
+policia => police
+carrer => street
+ciutat => city
+país => country
+ordinador => computer
+telefonar => phone
+correu electrònic => email
+contrasenya => password
+nom => name
+adreça => address
+pregunta => question
+resposta => answer
+problema => problem
+família => family
+nen => child
+qui => who
+quin => what
+quan => when
+per què => why
+com => how

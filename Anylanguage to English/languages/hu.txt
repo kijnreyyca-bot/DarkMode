@@ -1,0 +1,102 @@
+# AnyLanguage to English - Hungarian dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code hu
+@name Hungarian
+@native Magyar
+@direction ltr
+@markers a,az,és,de,hogy,nem,is,van,vannak,volt,voltak,lesz,lesznek,egy,ez,ezek,azok,én,te,ő,mi,ti,ők,engem,téged,őt,minket,titeket,őket,enyém,tiéd,övé,mienk,tietek,övék,itt,ott,hol,hova,honnan,mikor,miért,hogyan,ki,melyik,mert,ha,amikor,után,előtt,alatt,fölött,mellett,között,által,mint,csak,már,még,nagyon,kevés,sok,minden,mindenki,más,szia,helló,köszönöm,kérem,igen,jó,rossz,új,régi,idő,nap,éjszaka,viszlát,sajnál,mennyi,segítség,öntöz,étel,otthon,keresés,fordít,nyílt,becsuk,olvas,hiba,holnap,tegnap,világ,újság,több
+@signals áéíóöőúüű
+
+szia => hello
+viszlát => goodbye
+jó reggelt => good morning
+jó napot => good afternoon
+jó estét => good evening
+jó éjszakát => good night
+köszönöm => thank you
+örömet szerez => please
+sajnál => sorry
+igen => yes
+szívesen látott => welcome
+hogy vagy => how are you
+hogy hívják? => what is your name
+…(-nak/-nek) hívnak => my name is
+hol => where
+mennyi => how much
+segítség => help
+öntöz => water
+étel => food
+otthon => home
+keresés => search
+fordít => translate
+nyílt => open
+becsuk => close
+olvas => read
+hiba => error
+ma => today
+holnap => tomorrow
+tegnap => yesterday
+ismerősnek jelöl => friend
+null => love
+világ => world
+újság => news
+jó => good
+rossz => bad
+régi => old
+több => more
+menü => menu
+küld => send
+kihúz => cancel
+megment => save
+töröl => delete
+letöltés => download
+videó => video
+zene => music
+megjegyzés => comment
+részesedés => share
+követ => follow
+azonosító => login
+következő => next
+előző => previous
+időjárás => weather
+számla => account
+körvonal => profile
+feliratkozik => subscribe
+újságcikk => article
+éjszaka => night
+tessék? => excuse me
+viszlát => see you later
+reggeli => breakfast
+ebéd => lunch
+vacsora => dinner
+sör => beer
+pénz => money
+ár => price
+vonat => train
+állomás => station
+repülőtér => airport
+szálloda => hotel
+kórház => hospital
+doktor => doctor
+rendőrség => police
+utca => street
+város => city
+ország => country
+számítógép => computer
+telefonál => phone
+e-mail => email
+jelszó => password
+név => name
+beszéd => address
+kérdés => question
+válasz => answer
+probléma => problem
+család => family
+gyerek => child
+ki => who
+melyik => what
+mikor => when
+miért => why
+milyen => how

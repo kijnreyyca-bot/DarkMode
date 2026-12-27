@@ -1,0 +1,89 @@
+# AnyLanguage to English - Latvian dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code lv
+@name Latvian
+@native Latviešu
+@direction ltr
+@markers un,ir,bija,būt,ne,ka,ar,bez,no,līdz,caur,pie,pēc,starp,bet,vai,jo,kad,kur,kāpēc,kas,es,tu,viņš,viņa,mēs,jūs,viņi,viņas,mans,tavs,mūsu,jūsu,viņu,šis,šī,šie,tas,tā,tie,šeit,tur,tagad,ļoti,daudz,maz,visi,viss,katrs,cits,labs,slikts,jauns,vecs,laiks,diena,nakts,sveiki,paldies,lūdzu,jā,nē,kungs,kundze,atā,labrīt,labvakar,arlabunakti,piedodiet,cik,palīdzība,laistīt,pārtika,nams,meklēšana,tulkot,atvērts,aizvērt,lasīt,kļūda,šodien,rīt,pasaule,ziņas
+@signals āčēģīķļņšūž
+
+sveiki => hello
+atā => goodbye
+labrīt => good morning
+labvakar => good afternoon
+labvakar => good evening
+arlabunakti => good night
+paldies => thank you
+lūdzu => please
+piedodiet => sorry
+jā => yes
+laipni lūdzam! => welcome
+mani sauc => my name is
+kur => where
+cik => how much
+palīdzība => help
+laistīt => water
+pārtika => food
+nams => home
+meklēšana => search
+tulkot => translate
+atvērts => open
+aizvērt => close
+lasīt => read
+kļūda => error
+šodien => today
+rīt => tomorrow
+vakar => yesterday
+pasaule => world
+ziņas => news
+labs => good
+slikts => bad
+sens => old
+vairāk => more
+ēdienkarte => menu
+sūtīt => send
+glābt => save
+mūzika => music
+komentārs => comment
+daļa => share
+sekot => follow
+laiks => weather
+konts => account
+abonēt => subscribe
+raksts => article
+nakts => night
+atvainojiet => excuse me
+brokastis => breakfast
+pusdienas => lunch
+vakariņas => dinner
+alus => beer
+nauda => money
+cena => price
+vilciens => train
+stacija => station
+lidosta => airport
+viesnīca => hotel
+slimnīca => hospital
+doktors => doctor
+policija => police
+iela => street
+pilsēta => city
+zeme => country
+dators => computer
+telefonēt => phone
+e-pasts => email
+parole => password
+vārds => name
+adrese => address
+jautājums => question
+atbilde => answer
+problēma => problem
+ģimene => family
+bērns => child
+kas => who
+kas => what
+kad => when
+kāpēc => why
+kā => how

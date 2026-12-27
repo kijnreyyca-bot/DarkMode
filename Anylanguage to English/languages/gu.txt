@@ -1,0 +1,62 @@
+# AnyLanguage to English - Gujarati dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code gu
+@name Gujarati
+@native ગુજરાતી
+@direction ltr
+@markers 
+@signals 
+
+નમસ્તે => hello
+આવજો => goodbye
+શુભ રાત્રી => good night
+આભાર => thank you
+મને માફ કરજો => sorry
+હા => yes
+પધારો => welcome
+તમે કેમ છો => how are you
+તમારું નામ શું છે ? => what is your name
+મારુ નામ … છે => my name is
+ખાવાનું => food
+ઘર => home
+વાંચવું => read
+આજે => today
+કાલે => tomorrow
+ગઈ કાલ => yesterday
+વિશ્વ => world
+સમાચાર => news
+સારું => good
+ખરાબ => bad
+જૂનું => old
+વધારે => more
+મોકલવું => send
+ઉતારવું => download
+દૂરદર્શન => video
+સંગીત => music
+મોસમ => weather
+હિસાબ => account
+રાત => night
+નાસ્તો => breakfast
+બીયર => beer
+પૈસા => money
+કિંમત => price
+આગગાડી => train
+સ્ટેશન => station
+હોટેલ => hotel
+રુગ્ણાલય => hospital
+પોલીસ => police
+સડક => street
+શહેર => city
+દેશ => country
+સંગણક => computer
+ઇ-મેઇલ => email
+નામ => name
+સરનામું => address
+પ્રશ્ન => question
+જવાબ => answer
+કુટુંબ => family
+બાળક => child
+કોણ => who
+શું => what

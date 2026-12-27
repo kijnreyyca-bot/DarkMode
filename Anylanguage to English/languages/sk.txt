@@ -1,0 +1,91 @@
+# AnyLanguage to English - Slovak dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code sk
+@name Slovak
+@native Slovenčina
+@direction ltr
+@markers a,sa,na,je,sú,nie,že,ja,ty,on,ona,my,vy,oni,byť,mať,mám,máš,má,máme,máte,majú,do,od,z,zo,po,pri,pre,pod,nad,medzi,cez,bez,s,alebo,než,pretože,keď,kde,kedy,prečo,ako,čo,kto,ktorý,ktorá,ktoré,ten,tá,to,tieto,ahoj,dobrý,deň,večer,noc,ďakujem,prosím,áno,veľmi,už,len,tiež,všetko,všetci,každý,iný,veľa,málo,pani,pán,zbohom,prepáčte,vitajte,koľko,jedlo,hľadanie,prekladať,otvorený,zatvárať,čítať,zajtra,včera,nula,novinky,zlý,viac,posielať,škrtnúť,zachraňovať,komentár,podiel
+@signals áäčďéíĺľňóôŕšťúýž
+
+ahoj => hello
+zbohom => goodbye
+dobré ráno => good morning
+dobrý deň => good afternoon
+dobrý večer => good evening
+dobrú noc => good night
+ďakujem => thank you
+prosím => please
+prepáčte => sorry
+áno => yes
+vitajte => welcome
+ako sa voláš? => what is your name
+volám sa => my name is
+kde => where
+koľko => how much
+pomoc => help
+jedlo => food
+domov => home
+hľadanie => search
+prekladať => translate
+otvorený => open
+zatvárať => close
+čítať => read
+chyba => error
+dnes => today
+zajtra => tomorrow
+včera => yesterday
+spriateliť sa => friend
+nula => love
+svet => world
+novinky => news
+dobrý => good
+zlý => bad
+starý => old
+viac => more
+jedálny lístok => menu
+posielať => send
+škrtnúť => cancel
+zachraňovať => save
+hudba => music
+komentár => comment
+podiel => share
+nasledujúci => next
+počasie => weather
+účet => account
+článok => article
+noc => night
+ospravedlnte => excuse me
+dovidenia => see you later
+raňajky => breakfast
+obed => lunch
+večera => dinner
+pivo => beer
+peniaze => money
+cena => price
+vlak => train
+stanica => station
+letisko => airport
+nemocnica => hospital
+doktor => doctor
+polícia => police
+ulica => street
+mesto => city
+krajina => country
+počítač => computer
+telefonovať => phone
+e-mail => email
+heslo => password
+meno => name
+oslovenie => address
+otázka => question
+odpoveď => answer
+problém => problem
+rodina => family
+dieťa => child
+kto => who
+aký => what
+kedy => when
+prečo => why
+ako => how

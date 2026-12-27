@@ -1,0 +1,90 @@
+# AnyLanguage to English - Tagalog dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code tl
+@name Tagalog
+@native Tagalog
+@direction ltr
+@markers ang,ng,sa,mga,ay,at,o,pero,hindi,wala,may,mayroon,ito,iyan,iyon,ako,ikaw,siya,kami,tayo,kayo,sila,ko,mo,niya,namin,natin,ninyo,nila,ano,sino,saan,kailangan,bakit,paano,kailan,po,opo,salamat,magandang,umaga,hapon,gabi,mabuti,mali,bago,luma,oras,araw,ginoo,binibini,kamusta,paalam,pakiusap,paumanhin,mabuhay,kumusta,gaano,tulong,magdilig,pagkain,bahay,magsalin,bukas,sara,bumasa,ngayon,kahapon,kaibiganin,balita,magsaoras
+@signals 
+
+kamusta => hello
+paalam => goodbye
+magandang umaga => good morning
+magandang hapon => good afternoon
+magandang gabi => good evening
+salamat => thank you
+pakiusap => please
+paumanhin => sorry
+oo => yes
+mabuhay => welcome
+kumusta => how are you
+ano po ang pangalan nila? => what is your name
+ako si => my name is
+saan => where
+gaano => how much
+tulong => help
+magdilig => water
+pagkain => food
+bahay => home
+magsalin => translate
+bukas => open
+sara => close
+bumasa => read
+mali => error
+ngayon => today
+bukas => tomorrow
+kahapon => yesterday
+kaibiganin => friend
+wala => love
+mundo => world
+balita => news
+magsaoras => time
+mabuti => good
+mali => bad
+luma => old
+mas => more
+talaulaman => menu
+ipadala => send
+payiin => cancel
+isalba => save
+burahin => delete
+musika => music
+sumunod => follow
+sunod => next
+panahon => weather
+ulat => account
+pantukoy => article
+gabi => night
+paulit po => excuse me
+almusál => breakfast
+tanghalian => lunch
+hapunan => dinner
+serbesa => beer
+salapi => money
+halaga => price
+sagayad => train
+estasyon => station
+paliparan => airport
+ospital => hospital
+paham => doctor
+pulis => police
+daan => street
+lungsod => city
+bansa => country
+kompiyuter => computer
+tumawag => phone
+dagisiking sulat => email
+ngalan => name
+tirahan => address
+tanong => question
+sagot => answer
+problema => problem
+pamilya => family
+anak => child
+sino => who
+ano => what
+kailan => when
+bakit => why
+gaano => how

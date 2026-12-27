@@ -1,0 +1,90 @@
+# AnyLanguage to English - Malay dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code ms
+@name Malay
+@native Bahasa Melayu
+@direction ltr
+@markers yang,dan,di,ke,dari,ini,itu,atau,tetapi,tapi,tidak,bukan,ialah,ada,akan,sudah,telah,belum,sedang,untuk,bagi,dengan,tanpa,dalam,pada,oleh,kerana,jika,kalau,apabila,ketika,selepas,sebelum,sehingga,seperti,sebagai,juga,lagi,pula,hanya,sahaja,sangat,lebih,paling,banyak,semua,setiap,beberapa,lain,lainnya,saya,aku,kamu,anda,dia,kami,kita,kalian,mereka,apa,siapa,mana,bagaimana,mengapa,kenapa,bila,halo,selamat,pagi,petang,malam,terima,kasih,maaf,ya,permisi,tolong,bantu,datang,khabar,sila,pertolongan,cari,menterjemahkan,dibuka,menutup,ralat,semalam,alam,hantar,batal,muzik,depan,akaun,rencana,wang,stesen,soalan,budak,اڤ
+@signals 
+
+helo => hello
+selamat tinggal => goodbye
+selamat pagi => good morning
+selamat petang => good afternoon
+سلامت ڤتڠ => good evening
+selamat malam => good night
+terima kasih => thank you
+sila => please
+maaf => sorry
+ya => yes
+selamat datang => welcome
+apa khabar => how are you
+siapa nama anda? => what is your name
+nama saya ialah… => my name is
+di mana => where
+berapa => how much
+pertolongan => help
+siram => water
+makanan => food
+rumah => home
+cari => search
+menterjemahkan => translate
+dibuka => open
+menutup => close
+baca => read
+ralat => error
+hari ini => today
+esok => tomorrow
+semalam => yesterday
+alam => world
+khabar => news
+baik => good
+buruk => bad
+lama => old
+lebih => more
+hantar => send
+batal => cancel
+selamat => save
+muat turun => download
+muzik => music
+saham => share
+log masuk => login
+depan => next
+cuaca => weather
+akaun => account
+langgan => subscribe
+rencana => article
+malam => night
+tumpang tanya => excuse me
+jumpa lagi => see you later
+sarapan => breakfast
+makan tengahari => lunch
+makan malam => dinner
+bir => beer
+wang => money
+harga => price
+kereta api => train
+stesen => station
+lapangan terbang => airport
+doktor => doctor
+polis => police
+jalan => street
+bandar raya => city
+bangsa => country
+komputer => computer
+e-mel => email
+kata laluan => password
+nama => name
+alamat => address
+soalan => question
+jawaban => answer
+masalah => problem
+keluarga => family
+budak => child
+siapa => who
+اڤ => what
+bila => when
+mengapa => why
+bagaimana => how

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AnyLanguage fixture: dynamic DOM and shadow DOM</title>
+</head>
+<body>
+  <main>
+    <div id="static">Hola mundo</div>
+    <div id="mutate">Hello world</div>
+    <div id="later"></div>
+    <div id="shadow-host"></div>
+    <div id="nested-host"></div>
+    <div id="ignored-host" translate="no"></div>
+  </main>
+  <script>
+    // Open shadow root with translatable content.
+    const shadowHost = document.getElementById('shadow-host');
+    const shadow = shadowHost.attachShadow({ mode: 'open' });
+    const shadowP = document.createElement('p');
+    shadowP.id = 'shadow-text';
+    shadowP.textContent = 'Hola mundo';
+    shadow.appendChild(shadowP);
+
+    // Nested open shadow root discovered through a later-added element.
+    const nestedHost = document.getElementById('nested-host');
+    const nestedOuter = nestedHost.attachShadow({ mode: 'open' });
+    const innerHost = document.createElement('div');
+    innerHost.id = 'inner-host';
+    const nestedInner = innerHost.attachShadow({ mode: 'open' });
+    const nestedP = document.createElement('p');
+    nestedP.id = 'nested-shadow-text';
+    nestedP.textContent = 'Danke';
+    nestedInner.appendChild(nestedP);
+    nestedOuter.appendChild(innerHost);
+
+    // A shadow root inside an ignored subtree must not be translated.
+    const ignoredHost = document.getElementById('ignored-host');
+    const ignoredShadow = ignoredHost.attachShadow({ mode: 'open' });
+    const ignoredP = document.createElement('p');
+    ignoredP.id = 'ignored-shadow-text';
+    ignoredP.textContent = 'Hola mundo';
+    ignoredShadow.appendChild(ignoredP);
+
+    // Simulate client-side rendering after the initial scan.
+    setTimeout(() => {
+      const el = document.createElement('p');
+      el.id = 'dynamic-text';
+      el.textContent = 'Hola mundo';
+      document.getElementById('later').appendChild(el);
+      document.getElementById('mutate').textContent = 'Danke';
+    }, 220);
+  </script>
+</body>
+</html>

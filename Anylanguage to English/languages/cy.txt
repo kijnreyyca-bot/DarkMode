@@ -1,0 +1,89 @@
+# AnyLanguage to English - Welsh dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code cy
+@name Welsh
+@native Cymraeg
+@direction ltr
+@markers y,yr,a,ac,mae,oes,oedd,roedd,yn,ar,am,at,gan,heb,dros,drwy,rhwng,ond,neu,oherwydd,os,bod,ef,hi,ni,chi,nhw,fi,ti,fe,my,dy,ein,eich,eu,hwn,hwnnw,yma,yna,ble,pryd,pam,sut,beth,helo,bore,da,diolch,gwelwch,dda,ie,na,gwr,gwraig,amser,dydd,nos,plesio,blin,faint,dyfrio,bwyd,cartref,cyfieithu,agored,cau,darllen,gwall,heddiw,yfory,ddoe,byd,newyddion,drwg,hen,mwy,bwydlen,anfon,achub,dileu
+@signals âêîôûŵŷ
+
+helo => hello
+hwyl fawr => goodbye
+bore da => good morning
+prynhawn da => good afternoon
+noswaith dda => good evening
+nos da => good night
+diolch => thank you
+plesio => please
+blin => sorry
+ie => yes
+croeso! => welcome
+sut wyt ti => how are you
+beth yw'ch enw chi? => what is your name
+ydw i => my name is
+man => where
+faint => how much
+dyfrio => water
+bwyd => food
+cartref => home
+cyfieithu => translate
+agored => open
+cau => close
+darllen => read
+gwall => error
+heddiw => today
+yfory => tomorrow
+ddoe => yesterday
+byd => world
+newyddion => news
+da => good
+drwg => bad
+hen => old
+mwy => more
+bwydlen => menu
+anfon => send
+croesi allan => cancel
+achub => save
+dileu => delete
+lawrlwythiad => download
+fideo => video
+cerddoriaeth => music
+sylwad => comment
+canlyn => follow
+blaenorol => previous
+tywydd => weather
+tanysgrifio => subscribe
+erthygl => article
+nos => night
+brecwast => breakfast
+cinio bach => lunch
+cinio => dinner
+cwrw => beer
+arian => money
+pris => price
+trên => train
+gorsaf => station
+maes awyr => airport
+gwesty => hotel
+ysbyty => hospital
+heddlu => police
+heol => street
+caer => city
+gwlad => country
+cyfrifiadur => computer
+ffonio => phone
+e-bost => email
+cyfrinair => password
+enw => name
+cyfeiriad => address
+cwestiwn => question
+ateb => answer
+teulu => family
+plentyn => child
+pwy => who
+beth => what
+pryd => when
+pam => why
+pa mor => how

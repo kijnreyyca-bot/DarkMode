@@ -1,0 +1,97 @@
+# AnyLanguage to English - Dutch dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code nl
+@name Dutch
+@native Nederlands
+@direction ltr
+@markers de,het,een,en,of,maar,is,zijn,was,waren,worden,wordt,werd,niet,geen,met,zonder,voor,op,uit,bij,naar,van,over,onder,door,tussen,ik,jij,je,hij,zij,wij,jullie,ze,mijn,jouw,haar,ons,onze,hoe,wat,wie,waar,wanneer,waarom,omdat,dat,die,deze,dit,als,ook,nog,al,alleen,heel,meer,veel,weinig,alsjeblieft,alstublieft,dank,bedankt,hallo,goedemorgen,goedenavond,goedenacht,hoi,doei,dag,ja,nee,meneer,mevrouw,tijd,jaar,nacht,goedenamiddag,bevallen,bedroefd,welkom,voedsel,speurtocht,vertalen,dichtdoen,lezen,vandaag,gisteren,wereld,nieuws,klokken,slecht,oud,zenden,doorhalen,redden,verwijderen,televisie
+@signals éèëï
+
+hallo => hello
+tot ziens => goodbye
+goedemorgen => good morning
+goedenamiddag => good afternoon
+goedenavond => good evening
+goedenacht => good night
+dank je => thank you
+bevallen => please
+bedroefd => sorry
+ja => yes
+welkom => welcome
+hoe gaat het => how are you
+hoe heet u? => what is your name
+ik heet … => my name is
+waar => where
+hoeveel => how much
+hulp => help
+water geven => water
+voedsel => food
+huis => home
+speurtocht => search
+vertalen => translate
+dichtdoen => close
+lezen => read
+fout => error
+vandaag => today
+morgen => tomorrow
+gisteren => yesterday
+bevriend zijn met => friend
+nul => love
+wereld => world
+nieuws => news
+klokken => time
+goed => good
+slecht => bad
+oud => old
+meer => more
+zenden => send
+doorhalen => cancel
+redden => save
+verwijderen => delete
+televisie => video
+muziek => music
+fotograferen => photo
+commentaar => comment
+deel => share
+volgen => follow
+inloggen => login
+volgend => next
+vorig => previous
+weer => weather
+rekening => account
+profiel => profile
+abonneren => subscribe
+artikel => article
+nacht => night
+pardon => excuse me
+tot straks => see you later
+ontbijt => breakfast
+avondeten => dinner
+bier => beer
+geld => money
+prijs => price
+sleep => train
+luchthaven => airport
+ziekenhuis => hospital
+politie => police
+straat => street
+stad => city
+land => country
+telefoneren => phone
+internetten => internet
+mail => email
+wachtwoord => password
+naam => name
+adres => address
+vraag => question
+antwoord => answer
+probleem => problem
+gezin => family
+kind => child
+wie => who
+wat => what
+wanneer => when
+waarom => why
+hoe => how

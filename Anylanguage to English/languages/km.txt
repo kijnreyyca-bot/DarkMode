@@ -1,0 +1,95 @@
+# AnyLanguage to English - Khmer dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code km
+@name Khmer
+@native ខ្មែរ
+@direction ltr
+@markers 
+@signals 
+
+ជម្រាបសួរ => hello
+លាហើយ => goodbye
+សុប្រាត => good morning
+សាយណ្ហសួស្តី => good afternoon
+សាយណ្ហសួស្តី => good evening
+រាត្រីសួស្ដី => good night
+អរគុណ => thank you
+សូម => please
+សូមទោស => sorry
+ច៎ា => yes
+ការស្វាគមន៍ => welcome
+សុខសប្បាយជាទេ? => how are you
+ឈ្មោះអី? => what is your name
+ខ្ញុំឈ្មោះ => my name is
+ឯណា => where
+ប៉ុន្មាន => how much
+ជំនួយ => help
+ម្ហូបអាហារ => food
+ផ្ទះ => home
+រកមើល => search
+បកប្រែ => translate
+ដែលបើក => open
+បិទ => close
+មើល => read
+កំហុស => error
+ថ្ងៃនេះ => today
+ស្អែក => tomorrow
+ម្សិលមិញ => yesterday
+លោក => world
+ព័ត៌មាន => news
+ល្អ => good
+អាក្រក់ => bad
+ចាស់ => old
+ជាង => more
+ម៉ឺនុយ => menu
+ផ្ញើ => send
+ជួយ => save
+លុប => delete
+ទាញយក => download
+វីដេអូ => video
+ភ្លេង => music
+មតិយោបល់ => comment
+ហ៊ុន => share
+តាម => follow
+បន្ទាប់ => next
+មុន => previous
+ធាតុអាកាស => weather
+កុង => account
+អត្ថបទ => article
+យប់ => night
+ឧកាស => excuse me
+លាសិនហើយ => see you later
+អាហារពេលព្រឹក => breakfast
+អាហារថ្ងៃត្រង់ => lunch
+អាហារថ្ងៃត្រង់ => dinner
+ប៊ីយេរ => beer
+ប្រាក់ => money
+តម្លៃ => price
+រទេះភ្លើង => train
+ស្ថានីយ => station
+អាកាសយានដ្ឋាន => airport
+សណ្ឋាគារ => hotel
+មន្ទីរពេទ្យ => hospital
+បណ្ឌិត => doctor
+ប៉ូលិស => police
+វីថិ => street
+ទីក្រុង => city
+ប្រទេស => country
+កុំព្យូទ័រ => computer
+ទូរសព្ទ => phone
+អ៊ីមែល => email
+ការពាក្យសម្ងាត់ => password
+ឈ្មោះ => name
+អាសយដ្ឋាន => address
+សំនួរ => question
+ពាក្យឆ្លើយ => answer
+ចំណោទ => problem
+គ្រួសារ => family
+កូន => child
+អ្នកណា => who
+អី => what
+អង្កាល់ណា => when
+ហេតុអ្វី => why
+តើប៉ុន្មាន => how

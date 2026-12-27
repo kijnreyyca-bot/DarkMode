@@ -1,0 +1,96 @@
+# AnyLanguage to English - Azerbaijani dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code az
+@name Azerbaijani
+@native Azərbaycanca
+@direction ltr
+@markers və,bu,o,biz,siz,onlar,ben,sən,onun,bizim,sizin,onların,bir,iki,üç,çox,az,daha,ən,hər,heç,bütün,bəzi,digər,deyil,var,yox,olur,oldu,olan,olmaq,üçün,ilə,ya,amma,lakin,çünki,ancaq,sonra,əvvəl,indi,burada,orada,necə,niyə,nə,zaman,harada,kim,salam,günaydın,axşam,gecə,təşəkkür,sağol,lütfən,bəli,xeyr,bağışlayın,sağ,salamat,xudahafiz,necəsən,neçə,kömək,sulamaq,qida,axtarış,çevirmək,açıq,bağlamaq,oxumaq,xəta,sabah,dünən,xəbər,yaxşı,pis,əski
+@signals əğıöşü
+
+salam => hello
+xudahafiz => goodbye
+sabahın xeyir => good morning
+günortan xeyir => good afternoon
+axşamın xeyir => good evening
+gecən xeyrə qalsın => good night
+təşəkkür => thank you
+lütfən => please
+bağışlayın => sorry
+bəli => yes
+xoş gəldin => welcome
+necəsən => how are you
+adınız nədir? => what is your name
+mənim adım => my name is
+harada => where
+neçə => how much
+kömək => help
+sulamaq => water
+qida => food
+ev => home
+axtarış => search
+çevirmək => translate
+açıq => open
+bağlamaq => close
+oxumaq => read
+xəta => error
+bugün => today
+sabah => tomorrow
+dünən => yesterday
+dünya => world
+xəbər => news
+yaxşı => good
+pis => bad
+əski => old
+daha => more
+menyu => menu
+göndərmək => send
+üstündən xətt çəkmək => cancel
+xilas etmək => save
+endirmə => download
+musiqi => music
+yozum => comment
+pay => share
+izləmək => follow
+növbəti => next
+ötən => previous
+hava => weather
+hesab => account
+profil => profile
+yazılmaq => subscribe
+məqalə => article
+gecə => night
+üzr istəyirəm => excuse me
+xudahafiz => see you later
+səhər yeməyi => breakfast
+günorta yeməyi => lunch
+axşam yeməyi => dinner
+pivə => beer
+pul => money
+qiymət => price
+uzun ətək => train
+stansiya => station
+aeroport => airport
+mehmanxana => hotel
+xəstəxana => hospital
+doktor => doctor
+polis => police
+küçə => street
+şəhər => city
+ölkə => country
+kompüter => computer
+zəng etmək => phone
+elektron poçt => email
+parol => password
+ad => name
+müraciət => address
+sual => question
+cavab => answer
+ailə => family
+uşaq => child
+kim => who
+nə => what
+haçan => when
+niyə => why
+necə => how

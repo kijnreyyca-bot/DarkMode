@@ -1,0 +1,100 @@
+# AnyLanguage to English - Greek dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code el
+@name Greek
+@native Ελληνικά
+@direction ltr
+@markers 
+@signals 
+
+γεια => hello
+αντίο => goodbye
+καλημέρα => good morning
+καλό απόγευμα => good afternoon
+καλησπέρα => good evening
+καληνύχτα => good night
+ευχαριστώ => thank you
+ευχαριστώ => please
+συγνώμη => sorry
+ναι => yes
+ευπρόσδεκτος => welcome
+τι κάνεις => how are you
+πώς σε λένε => what is your name
+το όνομά μου είναι => my name is
+πού => where
+πόσος => how much
+βοήθεια => help
+ποτίζω => water
+τροφή => food
+σπίτι => home
+αναζήτηση => search
+μεταφράζω => translate
+ανοιχτός => open
+κλείνω => close
+διαβάζω => read
+φόρτωση => loading
+λάθος => error
+σήμερα => today
+αύριο => tomorrow
+χθες => yesterday
+κόσμος => world
+ειδήσεις => news
+χρονομετρώ => time
+καλός => good
+κακός => bad
+παλιός => old
+περισσότερος => more
+εδεσματολόγιο => menu
+στέλνω => send
+διαγράφω => cancel
+σώζω => save
+διαγράφω => delete
+καταφόρτωση => download
+βίντεο => video
+μουσική => music
+σχόλιο => comment
+μερίδιο => share
+ακολουθώ => follow
+επόμενος => next
+προηγούμενος => previous
+καιρός => weather
+λογαριασμός => account
+προφίλ => profile
+άρθρο => article
+νύχτα => night
+συγγνώμη => excuse me
+τα λέμε => see you later
+πρωινό => breakfast
+γεύμα => lunch
+δείπνο => dinner
+μπίρα => beer
+χρήματα => money
+τιμή => price
+τρένο => train
+σταθμός => station
+αεροδρόμιο => airport
+ξενοδοχείο => hotel
+νοσοκομείο => hospital
+διδάκτορας => doctor
+αστυνομία => police
+οδός => street
+πόλη => city
+χώρα => country
+υπολογιστής => computer
+τηλεφωνώ => phone
+ηλεκτρονικό ταχυδρομείο => email
+συνθηματικό => password
+όνομα => name
+διεύθυνση => address
+ερώτηση => question
+απάντηση => answer
+πρόβλημα => problem
+οικογένεια => family
+παιδί => child
+ποιος => who
+τι => what
+πότε => when
+γιατί => why
+πόσο => how

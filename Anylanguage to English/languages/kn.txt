@@ -1,0 +1,57 @@
+# AnyLanguage to English - Kannada dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code kn
+@name Kannada
+@native ಕನ್ನಡ
+@direction ltr
+@markers 
+@signals 
+
+ತುಳಿಲು => hello
+ನಮಸ್ಕಾರ => goodbye
+ಧನ್ಯವಾದ => thank you
+ಹೌದು => yes
+ನೀವು ಹೇಗಿದ್ದೀರ? => how are you
+ನಿಮ್ಮ ಹೆಸರೇನು? => what is your name
+ನನ್ನ ಹೆಸರು => my name is
+ಎಷ್ಟು => how much
+ಕೂತ => food
+ಮನೆ => home
+ಹುಡುಕು => search
+ಓದು => read
+ಇಂದು => today
+ನಾಳೆ => tomorrow
+ನಿನ್ನೆ => yesterday
+ವಿಶ್ವ => world
+ಸುದ್ದಿ => news
+ಉತ್ತಮ => good
+ಪುರಾತನ => old
+ಸಂಗೀತ => music
+ವಾತಾವರಣ => weather
+ಖಾತೆ => account
+ಇರುಳು => night
+ತಿಂಡಿ => breakfast
+ಬಿಯರ್ => beer
+ಹಣ => money
+ಬೆಲೆ => price
+ಹೊಗೆಬಂಡಿ => train
+ನಿಲ್ದಾಣ => station
+ವಿಮಾನ ನಿಲ್ದಾಣ => airport
+ಹೋಟೆಲು => hotel
+ಆಸ್ಪತ್ರೆ => hospital
+ಪೊಲೀಸ್ => police
+ರಸ್ತೆ => street
+ನಗರ => city
+ದೇಶದ => country
+ಗಣಕಯಂತ್ರ => computer
+ಮಿಂಚೆ => email
+ಹೆಸರು => name
+ವಿಳಾಸ => address
+ಪ್ರಶ್ನೆ => question
+ಉತ್ತರ => answer
+ಆವಳಿ => family
+ಹಸುಳೆ => child
+ಏನು => what
+ಏಕೆ => why

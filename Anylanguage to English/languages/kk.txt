@@ -1,0 +1,87 @@
+# AnyLanguage to English - Kazakh dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code kk
+@name Kazakh
+@native Қазақша
+@direction ltr
+@markers және,мен,бұл,ол,біз,сен,сіз,олар,бар,жоқ,үшін,бен,немесе,бірақ,өйткені,қашан,қайда,неге,қалай,не,кім,қандай,менің,сенің,оның,біздің,сіздің,олардың,мұнда,онда,қазір,көп,аз,бәрі,әр,басқа,жақсы,жаман,жаңа,ескі,уақыт,күн,түн,сәлем,рақмет,рахмет,өтінемін,иә,мырза,ханым,су,тамақ,үй,баптаулар,іздеу,тіл,аудару,ашу,жабу,көмек,бүгін,ертең,кеше,дос,махаббат,әлем,жаңалықтар,мәзір,жіберу,болдырмау,сақтау,жою,кешіріңіз,қанша,ас,ізденіс,оқу,қателік,жаңалық
+@signals әғқңөұүһі
+
+сәлем => hello
+қош болыңыз => goodbye
+қайырлы таң => good morning
+қайырлы күн => good afternoon
+қайырлы кеш => good evening
+қайырлы түн => good night
+сізге рахмет => thank you
+тәңір жарылқасын => please
+кешіріңіз => sorry
+иә => yes
+қош келдіңіз => welcome
+қалайсың? => how are you
+сіздің атыңыз кім? => what is your name
+менің атым => my name is
+қайда => where
+қанша => how much
+көмек => help
+ас => food
+үй => home
+ізденіс => search
+аудару => translate
+ашу => open
+жабу => close
+оқу => read
+қателік => error
+бүгін => today
+ертең => tomorrow
+кеше => yesterday
+әлем => world
+жаңалық => news
+жақсы => good
+жаман => bad
+ескі => old
+мәзір => menu
+жіберу => send
+құтқару => save
+жүктеу => download
+бейне => video
+музыка => music
+түсіндірме => comment
+үлес => share
+ауа райы => weather
+есеп [[шот => account
+мақала => article
+түн => night
+кешіріңіз => excuse me
+таңертеңгі ас => breakfast
+қонақасы => lunch
+сыра => beer
+ақша => money
+баға => price
+пойыз => train
+станция => station
+әуежай => airport
+қонақ үй => hotel
+аурухана => hospital
+доктор => doctor
+полиция => police
+көше => street
+қала => city
+ел => country
+компьютер => computer
+электронды пошта => email
+құпиясөз => password
+есім => name
+мекенжай => address
+сұрақ => question
+жауап => answer
+мәселе => problem
+отбасы => family
+бала => child
+кім => who
+не => what
+қашан => when
+неге => why
+қалай => how

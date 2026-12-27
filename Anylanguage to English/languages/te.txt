@@ -1,0 +1,73 @@
+# AnyLanguage to English - Telugu dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code te
+@name Telugu
+@native తెలుగు
+@direction ltr
+@markers 
+@signals 
+
+నమసకారం => hello
+శుభోదయం => good morning
+శుభరాత్రి => good night
+ధన్యవాదాలు => thank you
+అవును => yes
+స్వాగతం => welcome
+ఎలా ఉన్నారు => how are you
+మీ పేరు ఏమిటి => what is your name
+నా పేరు => my name is
+ఎక్కడ => where
+ఎంత => how much
+సహాయము => help
+నీరుపోయుట => water
+ఆహారం => food
+ఇల్లు => home
+వెతుకు => search
+తెరిచిన => open
+మూయు => close
+చదువు => read
+నేడు => today
+రేపు => tomorrow
+నిన్న => yesterday
+ప్రపంచము => world
+వార్తలు => news
+మంచి => good
+చెడ్డ => bad
+పాత => old
+పంపు => send
+రక్షించు => save
+సంగీతము => music
+వ్యాఖ్య => comment
+వెంబడించు => follow
+కాలము => weather
+ఖాతా => account
+రాత్రి => night
+ప్రాతఃకాల => breakfast
+బీరు => beer
+డబ్బు => money
+ధర => price
+రైలు => train
+స్టేషన్ => station
+విమానాశ్రయం => airport
+హోటల్ => hotel
+ఆసుపత్రి => hospital
+డాక్టర్ => doctor
+రక్షక దళము => police
+వీధి => street
+నగరం => city
+దేశం => country
+కంప్యూటర్ => computer
+ఈ-మెయిల్ => email
+పేరు => name
+సంభోధన => address
+ప్రశ్న => question
+జవాబు => answer
+కుటుంబము => family
+పాప => child
+ఎవరు => who
+ఏమిటి => what
+ఎప్పుడు => when
+ఎందుకు => why
+ఏవిధముగా => how

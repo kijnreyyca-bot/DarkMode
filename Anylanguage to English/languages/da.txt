@@ -1,0 +1,95 @@
+# AnyLanguage to English - Danish dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code da
+@name Danish
+@native Dansk
+@direction ltr
+@markers og,at,det,er,var,varit,som,eller,men,ikke,ingen,med,uden,for,på,af,til,fra,om,under,over,mellem,den,de,dette,disse,jeg,du,han,hun,vi,i,mig,dig,ham,hende,os,jer,min,mit,mine,din,dit,dine,hans,hendes,vores,jeres,deres,hvordan,hvad,hvem,hvornår,hvorfor,fordi,også,allerede,kun,meget,flere,mange,få,alle,alt,hver,anden,andet,andre,hej,tak,ja,nej,hr,fru,tid,år,dag,nat,farvel,godmorgen,godaften,godnat,sørgelig,velkommen,hvor,hjælp,vande,føde,hjem,eftersøgning,oversætte,åben,lukke,læse,pålæsning,fejl,menneskehed,nyt,dårlig,gammel,mere
+@signals æøå
+
+hej => hello
+farvel => goodbye
+godmorgen => good morning
+god dag => good afternoon
+godaften => good evening
+godnat => good night
+tak => thank you
+vær så venlig => please
+sørgelig => sorry
+ja => yes
+velkommen => welcome
+hvordan har du det? => how are you
+hvad hedder du? => what is your name
+jeg hedder => my name is
+hvor => where
+hvor meget => how much
+hjælp => help
+vande => water
+føde => food
+hjem => home
+eftersøgning => search
+oversætte => translate
+åben => open
+lukke => close
+læse => read
+pålæsning => loading
+fejl => error
+i dag => today
+i morgen => tomorrow
+i går => yesterday
+nul => love
+menneskehed => world
+nyt => news
+tage tid => time
+god => good
+dårlig => bad
+gammel => old
+mere => more
+spisekort => menu
+sende => send
+strege ud => cancel
+redde => save
+nedlagre => download
+musik => music
+kommentar => comment
+del => share
+følge => follow
+log-in => login
+næste => next
+foregående => previous
+vejr => weather
+konto => account
+abonnere => subscribe
+artikel => article
+nat => night
+hvad sagde du => excuse me
+vi ses => see you later
+morgenmad => breakfast
+middagsmad => lunch
+middag => dinner
+øl => beer
+betalingsmiddel => money
+pris => price
+slæb => train
+lufthavn => airport
+doktor => doctor
+politi => police
+gade => street
+by => city
+land => country
+ringe => phone
+e-mail => email
+kodeord => password
+navn => name
+adresse => address
+spørgsmål => question
+svar => answer
+familie => family
+barn => child
+hvem => who
+hvilken => what
+hvornår => when
+hvorfor => why
+hvor => how

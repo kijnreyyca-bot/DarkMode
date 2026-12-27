@@ -1,0 +1,98 @@
+# AnyLanguage to English - Esperanto dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code eo
+@name Esperanto
+@native Esperanto
+@direction ltr
+@markers la,de,kaj,en,estas,estis,estos,ke,kio,kiu,kie,kiam,kiel,kiom,mi,vi,li,ŝi,ĝi,ni,ili,min,vin,lin,ŝin,ĝin,nin,ilia,jes,ne,sed,aŭ,ankaŭ,tre,pli,plej,multaj,kelkaj,ĉiuj,ĉiu,alia,ĉi,tio,tie,saluton,dankon,bonvenon,bonan,matenon,vesperon,nokton,sinjoro,sinjorino,tempo,tago,nokto,adiaŭ,plaĉi,bonvena,helpo,akvumi,manĝaĵo,hejmo,serĉo,traduki,malfermita,fermi,legi,eraro,hodiaŭ,morgaŭ,hieraŭ,nulo,novaĵoj,bona
+@signals ĉĝĥĵŝŭ
+
+saluton => hello
+adiaŭ => goodbye
+bonan matenon => good morning
+bonan posttagmezon => good afternoon
+bonan vesperon => good evening
+bonan nokton => good night
+dankon => thank you
+plaĉi => please
+mi bedaŭras => sorry
+jes => yes
+bonvena => welcome
+kio estas via nomo? => what is your name
+mia nomo estas => my name is
+kie => where
+kiom => how much
+helpo => help
+akvumi => water
+manĝaĵo => food
+hejmo => home
+serĉo => search
+traduki => translate
+malfermita => open
+fermi => close
+legi => read
+eraro => error
+hodiaŭ => today
+morgaŭ => tomorrow
+hieraŭ => yesterday
+nulo => love
+mondo => world
+novaĵoj => news
+bona => good
+malbona => bad
+malnova => old
+pli da => more
+sendi => send
+nuligi => cancel
+savi => save
+forpreni => delete
+elŝuti => download
+muziko => music
+foti => photo
+komento => comment
+parto => share
+sekvi => follow
+sekva => next
+antaŭa => previous
+vetero => weather
+konto => account
+profilo => profile
+aboni => subscribe
+artikolo => article
+nokto => night
+senkulpigu min => excuse me
+ĝis baldaŭ => see you later
+matenmanĝo => breakfast
+meztagmanĝaĵo => lunch
+vespermanĝo => dinner
+biero => beer
+mono => money
+prezo => price
+trajno => train
+stacio => station
+flughaveno => airport
+hotelo => hotel
+malsanulejo => hospital
+doktoro => doctor
+polico => police
+strato => street
+urbo => city
+lando => country
+komputilo => computer
+telefoni => phone
+retpoŝto => email
+pasvorto => password
+nomo => name
+adreso => address
+demando => question
+respondo => answer
+problemo => problem
+familio => family
+infano => child
+kiu => who
+kio => what
+kiam => when
+kial => why
+kiom => how

@@ -1,0 +1,89 @@
+# AnyLanguage to English - Lao dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code lo
+@name Lao
+@native ລາວ
+@direction ltr
+@markers 
+@signals 
+
+ສະບາຍດີ => hello
+ລາກ່ອນເດ => goodbye
+ສະບາຍດີ => good morning
+ສະບາຍດີ => good afternoon
+ລາຕີສຸກສັນ => good night
+ຂອບໃຈ => thank you
+ກະລຸນາ => please
+ຂໍໂທດ => sorry
+ແມ່ນ => yes
+ຍິນດີຕ້ອນຮັບ => welcome
+ສະບາຍດີບໍ່ => how are you
+ເຈົ້າຊື່ຫຍັງ => what is your name
+ຂ້ອຍຊື່ => my name is
+ທີ່ໃດ => where
+ເທົ່າໃດ => how much
+ຊ່ອຍ => help
+ອາຫານ => food
+ບ້ານ => home
+ຫາ => search
+ແປ => translate
+ເປີດ => open
+ອັດ => close
+ອ່ານ => read
+ຂໍ້ຜິດພາດ => error
+ມື້ນີ້ => today
+ມື້ອື່ນ => tomorrow
+ມື້ວານ => yesterday
+ໂລກ => world
+ຂ່າວ => news
+ດີ => good
+ບໍ່ດີ => bad
+ເກົ່າ => old
+ເມນູ => menu
+ສົ່ງ => send
+ກູ້ໄພ => save
+ດາວໂຫຼດ => download
+ວິດີໂອ => video
+ດົນຕີ => music
+ສ່ວນ => share
+ຕາມ => follow
+ຕໍ່ໄປ => next
+ກ່ອນ => previous
+ອາກາດ => weather
+ບັນຊີ => account
+ບົດຄວາມ => article
+ຄືນ => night
+ຂໍໂທດ => excuse me
+ໄປກ່ອນ => see you later
+ເຂົ້າເຊົ້າ => breakfast
+ອາຫານທ່ຽງ => lunch
+ເບຍ => beer
+ເງິນ => money
+ລາຄາ => price
+ລົດໄຟ => train
+ສະຖານີ => station
+ເດີ່ນຍົນ => airport
+ໂຮງແຮມ => hotel
+ໂຮງໝໍ => hospital
+ຕຳຫຼວດ => police
+ຖະໜົນ => street
+ຊຽງ => city
+ປະເທດ => country
+ຄອມພິວເຕີ => computer
+ໂທລະສັບ => phone
+ອີແມລ => email
+ລະຫັດຜ່ານ => password
+ຊື່ => name
+ທີ່ຢູ່ => address
+ຄຳຖາມ => question
+ຄຳຕອບ => answer
+ບັນຫາ => problem
+ຄອບຄົວ => family
+ເດັກນ້ອຍ => child
+ໃຜ => who
+ຫຍັງ => what
+ເມື່ອໃດ => when
+ເປັນຫຍັງ => why
+ເຊັ່ນໃດ => how

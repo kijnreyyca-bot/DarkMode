@@ -1,0 +1,95 @@
+# AnyLanguage to English - Georgian dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code ka
+@name Georgian
+@native ქართული
+@direction ltr
+@markers 
+@signals 
+
+გამარჯობა => hello
+ნახვამდის => goodbye
+დილა მშვიდობისა => good morning
+გამარჯობა => good afternoon
+საღამო მშვიდობისა => good evening
+ღამე ნებისა => good night
+მადლობა => thank you
+თუ შეიძლება => please
+უკაცრავად => sorry
+დიახ => yes
+კეთილი იყოს თქვენი მობრძანება => welcome
+როგორა ხარ? => how are you
+რა გქვიათ? => what is your name
+ჩემი სახელია … => my name is
+სად => where
+რამდენი => how much
+დახმარება => help
+საზრდო => food
+სახლი => home
+ძებნა => search
+გადათარგმნის => translate
+ღია => open
+დახურვა => close
+კითხვა => read
+შეცდომა => error
+დღეს => today
+ხვალ => tomorrow
+გუშინ => yesterday
+სამყარო => world
+ცნობა => news
+დროის ათვლა => time
+კარგი => good
+ცუდი => bad
+ძველი => old
+მენიუ => menu
+გაგზავნის => send
+გადახაზვა => cancel
+გადარჩენა => save
+წაშლა => delete
+ჩამოტვირთვა => download
+ვიდეო => video
+მუსიკა => music
+კომენტარი => comment
+წილი => share
+მიყოლა => follow
+შემდეგი => next
+ამინდი => weather
+ანგარიში => account
+გამოწერა => subscribe
+სტატია => article
+ღამე => night
+უკაცრავად => excuse me
+ნახვამდის => see you later
+საუზმე => breakfast
+ლანჩი => lunch
+სადილი => dinner
+ლუდი => beer
+ფული => money
+ფასი => price
+მატარებელი => train
+სადგური => station
+აეროპორტი => airport
+სასტუმრო => hotel
+საავადმყოფო => hospital
+დოქტორი => doctor
+პოლიცია => police
+ქუჩა => street
+ქალაქი => city
+ქვეყანა => country
+კომპიუტერი => computer
+ელექტრონული ფოსტა => email
+პაროლი => password
+სახელი => name
+მიმართვა => address
+კითხვა => question
+პასუხი => answer
+პრობლემა => problem
+ოჯახი => family
+ბავშვი => child
+ვინ => who
+რა => what
+როდის => when
+რატომ => why
+როგორ => how

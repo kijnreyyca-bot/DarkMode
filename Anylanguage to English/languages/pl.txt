@@ -1,0 +1,99 @@
+# AnyLanguage to English - Polish dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code pl
+@name Polish
+@native Polski
+@direction ltr
+@markers i,w,we,na,z,do,od,po,przez,dla,o,ale,lub,czy,że,się,nie,tak,jest,są,był,była,było,być,mieć,mam,masz,ma,mamy,mają,to,ten,ta,te,tego,tej,tym,jak,co,kto,gdzie,kiedy,dlaczego,bo,ponieważ,gdy,jeśli,tylko,już,jeszcze,bardzo,więcej,wiele,mało,wszystko,wszyscy,każdy,inny,inna,ja,ty,on,ona,my,wy,oni,one,mój,moja,twój,twoja,jego,jej,nasz,wasz,dziękuję,proszę,przepraszam,dzień,dobry,rano,wieczór,noc,cześć,widzenia,pan,pani,żegnaj,dobranoc,przykry,ile,podlewać,jedzenie,dom,poszukiwanie,tłumaczyć,otwarty,zamykać,czytać,błąd,dzisiaj,jutro,wczoraj,świat,nowości,chronometrować,zły
+@signals ąćęłńóśźż
+
+cześć => hello
+żegnaj => goodbye
+dzień dobry => good morning
+dzień dobry => good afternoon
+dobry wieczór => good evening
+dobranoc => good night
+dziękuję => thank you
+sprawiać przyjemność => please
+przykry => sorry
+tak => yes
+mile widziany => welcome
+co u ciebie? => how are you
+jak się nazywasz? => what is your name
+mam na imię => my name is
+gdzie => where
+ile => how much
+pomoc => help
+podlewać => water
+jedzenie => food
+dom => home
+poszukiwanie => search
+tłumaczyć => translate
+otwarty => open
+zamykać => close
+czytać => read
+błąd => error
+dzisiaj => today
+jutro => tomorrow
+wczoraj => yesterday
+przyjaźnić się => friend
+zero => love
+świat => world
+nowości => news
+chronometrować => time
+dobry => good
+zły => bad
+stary => old
+więcej => more
+wysyłać => send
+skreślić => cancel
+ratować => save
+usuwać => delete
+pobieranie => download
+wideo => video
+muzyka => music
+komentarz => comment
+część => share
+śledzić => follow
+wylogowanie => logout
+następny => next
+poprzedni => previous
+pogoda => weather
+konto => account
+abonować => subscribe
+artykuł => article
+noc => night
+proszę => excuse me
+do zobaczenia => see you later
+śniadanie => breakfast
+obiad => lunch
+obiad => dinner
+piwo => beer
+pieniądze => money
+cena => price
+tren => train
+dworzec => station
+lotnisko => airport
+szpital => hospital
+doktor => doctor
+policja => police
+ulica => street
+miasto => city
+kraj => country
+komputer => computer
+dzwonić => phone
+e-mail => email
+hasło => password
+imię => name
+adres => address
+pytanie => question
+odpowiedź => answer
+rodzina => family
+dziecko => child
+kto => who
+co za => what
+kiedy => when
+dlaczego => why
+jak => how

@@ -1,0 +1,95 @@
+# AnyLanguage to English - Estonian dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code et
+@name Estonian
+@native Eesti
+@direction ltr
+@markers ja,on,oli,olema,ei,et,kui,nagu,koos,ilma,jaoks,pärast,enne,ajal,üle,all,kaudu,mina,sina,tema,meie,teie,nemad,minu,sinu,nende,see,too,need,siin,seal,nüüd,väga,palju,vähe,kõik,iga,teine,hea,halb,uus,vana,aeg,päev,öö,tere,aitäh,palun,jah,härra,proua,kahju,teretulnud,kus,abi,kastma,toit,kodu,otsimine,tõlkima,lahtine,sulgema,lugema,viga,täna,homme,eile,sõbrunema,maailm,uudis
+@signals äöõü
+
+tere => hello
+head aega => goodbye
+tere hommikust => good morning
+tere päevast => good afternoon
+tere õhtust => good evening
+head ööd => good night
+aitäh => thank you
+palun => please
+kahju => sorry
+jah => yes
+teretulnud => welcome
+kuidas läheb => how are you
+mis su nimi on? => what is your name
+minu nimi on … => my name is
+kus => where
+kui palju => how much
+abi => help
+kastma => water
+toit => food
+kodu => home
+otsimine => search
+tõlkima => translate
+lahtine => open
+sulgema => close
+lugema => read
+viga => error
+täna => today
+homme => tomorrow
+eile => yesterday
+sõbrunema => friend
+maailm => world
+uudis => news
+aega võtma => time
+hea => good
+halb => bad
+vana => old
+rohkem => more
+menüü => menu
+saatma => send
+kustutama => cancel
+päästma => save
+alla laadima => download
+muusika => music
+kommentaar => comment
+osalus => share
+jälitama => follow
+kasutajatunnus => login
+järgmine => next
+ilm => weather
+konto => account
+artikkel => article
+öö => night
+vabandage => excuse me
+nägudeni => see you later
+hommikueine => breakfast
+lõuna => lunch
+õlu => beer
+raha => money
+hind => price
+rong => train
+jaam => station
+lennujaam => airport
+hotell => hotel
+haigla => hospital
+politsei => police
+tänav => street
+linn => city
+maa => country
+arvuti => computer
+helistama => phone
+e-mail => email
+salasõna => password
+nimi => name
+aadress => address
+küsimus => question
+vastus => answer
+küsimus => problem
+pere => family
+laps => child
+kes => who
+mis => what
+millal => when
+miks => why
+kui => how

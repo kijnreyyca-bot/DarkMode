@@ -1,0 +1,71 @@
+# AnyLanguage to English - Malayalam dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code ml
+@name Malayalam
+@native മലയാളം
+@direction ltr
+@markers 
+@signals 
+
+ഹലോ => hello
+വിട് => goodbye
+സുപ്രഭാതം => good morning
+ശുഭ രാത്രി => good night
+നന്ദി => thank you
+ശരി => yes
+സ്വാഗതം => welcome
+എങ്ങനെയിരിക്കുന്നു? => how are you
+എന്താണ് നിന്റെ പേര്? => what is your name
+എത്ര => how much
+സഹായം => help
+ആഹാരം => food
+വീട് => home
+തര്‍ജ്ജമ => translate
+തുറന്ന => open
+വായിക്കുക => read
+പിശക് => error
+ഇന്ന് => today
+നാളെ => tomorrow
+ഇന്നലെ => yesterday
+ലോകം => world
+വാർത്ത => news
+നല്ലത് => good
+പഴയ => old
+കൂടുതൽ => more
+അയക്കുക => send
+റദ്ദാക്കുക => cancel
+കളയുക => delete
+സംഗീതം => music
+പിന്തുടരുക => follow
+അന്തരീക്ഷസ്ഥിതി => weather
+രാത്രി => night
+പിന്നെ കാണാം => see you later
+പ്രഭാത ഭക്ഷണം => breakfast
+ബിയർ => beer
+പണം => money
+വില => price
+തീവണ്ടി => train
+സ്റ്റേഷൻ => station
+വിമാനത്താവളം => airport
+ഹോട്ടൽ => hotel
+ആശുപത്രി => hospital
+പോലീസ് => police
+തെരുവ് => street
+നഗരം => city
+നാട് => country
+സംഗണകം => computer
+ഇ-മെയിൽ => email
+പേര് => name
+അഭിസംബോധനം => address
+ചോദ്യം => question
+ഉത്തരം => answer
+പ്രശ്നം => problem
+കുടുംബം => family
+കുട്ടി => child
+ആര് => who
+എന്ത് => what
+എപ്പോൾ => when
+എന്തുകൊണ്ട് => why
+എങ്ങനെ => how

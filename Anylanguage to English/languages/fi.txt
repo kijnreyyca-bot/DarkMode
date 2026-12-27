@@ -1,0 +1,104 @@
+# AnyLanguage to English - Finnish dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code fi
+@name Finnish
+@native Suomi
+@direction ltr
+@markers ja,on,ei,se,että,hän,ovat,mutta,kun,niin,kuin,myös,vain,jo,vielä,kanssa,ilman,varten,jälkeen,ennen,aikana,yli,alla,kautta,minä,sinä,me,te,he,minun,sinun,hänen,meidän,teidän,heidän,tämä,tuo,nämä,nuo,ne,missä,mistä,mihin,milloin,miksi,miten,kuka,mikä,mitä,hei,kiitos,kyllä,herra,rouva,aika,vuosi,päivä,yö,terve,näkemiin,miellyttää,surkea,tervetullut,paljonko,apu,kastella,ruoka,koti,etsintä,kääntää,avoin,sulkea,lukea,lastaus,erehdys,tänään,huomenna,eilinen,auttaa
+@signals äö
+
+terve => hello
+näkemiin => goodbye
+hyvää huomenta => good morning
+hyvää päivää => good afternoon
+hyvää iltaa => good evening
+hyvää yötä => good night
+kiitos => thank you
+miellyttää => please
+surkea => sorry
+kyllä => yes
+tervetullut => welcome
+kuinka voitte => how are you
+mikä teidän nimenne on? => what is your name
+nimeni on … => my name is
+missä => where
+paljonko => how much
+apu => help
+kastella => water
+ruoka => food
+koti => home
+etsintä => search
+kääntää => translate
+avoin => open
+sulkea => close
+lukea => read
+lastaus => loading
+erehdys => error
+tänään => today
+huomenna => tomorrow
+eilinen => yesterday
+auttaa => friend
+nolla => love
+maailma => world
+uutinen => news
+ottaa aika => time
+hyvä => good
+huono => bad
+vanha => old
+enemmän => more
+menukortti => menu
+lähettää => send
+yliviivata => cancel
+pelastaa => save
+poistaa => delete
+lataus => download
+musiikki => music
+valokuvata => photo
+kommentti => comment
+osuus => share
+seurata => follow
+käyttäjätunnus => login
+seuraava => next
+edellinen => previous
+sää => weather
+tili => account
+profiili => profile
+tilata => subscribe
+artikkeli => article
+yö => night
+anteeksi => excuse me
+näkemiin => see you later
+aamupala => breakfast
+lounas => lunch
+päivällinen => dinner
+olut => beer
+raha => money
+hinta => price
+laahus => train
+asema => station
+lentoasema => airport
+hotelli => hotel
+sairaala => hospital
+tohtori => doctor
+poliisi => police
+katu => street
+kaupunki => city
+maa => country
+tietokone => computer
+soittaa (puhelimella) => phone
+sähköposti => email
+tunnussana => password
+nimi => name
+lähestyminen => address
+kysymys => question
+vastaus => answer
+ongelma => problem
+perhe => family
+lapsi => child
+kuka => who
+mikä => what
+milloin => when
+miksi => why
+kuinka => how

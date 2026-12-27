@@ -1,0 +1,88 @@
+# AnyLanguage to English - Slovenian dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code sl
+@name Slovenian
+@native Slovenščina
+@direction ltr
+@markers in,je,so,ni,se,za,na,od,do,po,pri,pred,med,čez,brez,ampak,ali,ker,ko,kje,kam,kako,zakaj,kaj,kdo,ki,ka,ta,to,oni,one,mi,vi,jaz,ti,on,ona,moj,moja,tvoj,tvoja,njegov,njen,naš,vaš,živjo,zdravo,hvala,prosim,da,ne,dober,dobra,dan,noč,zelo,že,samo,tudi,vse,vsi,vsak,drug,druga,veliko,malo,gospod,gospa,žívjo,adíjo,hvála,zadovoljiti,oprostite,dobrodošel,kjé,kóliko,pomoč,zalivati,hrana,dóm,iskanje,prevajati,odprt,zapréti,brati,napaka,dánes,jútri,včéraj,novica,dóber,slàb
+@signals čšž
+
+žívjo => hello
+adíjo => goodbye
+dobro jutro => good morning
+dober dan => good afternoon
+dober večer => good evening
+lahko noč => good night
+hvála => thank you
+zadovoljiti => please
+oprostite => sorry
+dà => yes
+dobrodošel => welcome
+kako ti je ime? => what is your name
+ime mi je => my name is
+kjé => where
+kóliko => how much
+pomoč => help
+zalivati => water
+hrana => food
+dóm => home
+iskanje => search
+prevajati => translate
+odprt => open
+zapréti => close
+brati => read
+napaka => error
+dánes => today
+jútri => tomorrow
+včéraj => yesterday
+svet => world
+novica => news
+dóber => good
+slàb => bad
+stàr => old
+več => more
+meni => menu
+poslati => send
+reševati => save
+glasba => music
+komentar => comment
+del => share
+slediti => follow
+naslednji => next
+vreme => weather
+račun => account
+članek => article
+noč => night
+prosim => excuse me
+zajtrk => breakfast
+kosilo => lunch
+večerja => dinner
+pivo => beer
+denar => money
+cena => price
+vlak => train
+postaja => station
+letališče => airport
+bolnišnica => hospital
+doktor => doctor
+policija => police
+ulica => street
+mésto => city
+dežela => country
+računalnik => computer
+telefonirati => phone
+elektronska pošta => email
+geslo => password
+ime => name
+naslov => address
+vprašanje => question
+odgovor => answer
+družina => family
+otrok => child
+kdó => who
+kakó => what
+kdáj => when
+zakáj => why
+kakó => how

@@ -1,0 +1,97 @@
+# AnyLanguage to English - Hindi dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code hi
+@name Hindi
+@native हिन्दी
+@direction ltr
+@markers और,में,से,के,की,का,कि,यह,वह,है,हैं,था,थी,थे,नहीं,हो,कर,क्या,करें,आप,तुम,हम,मैं,मुझे,इस,उन,उसका,उसकी,उनका,उनकी,यहाँ,वहाँ,अब,बहुत,अधिक,कम,सब,हर,दूसरे,अच्छा,बुरा,नया,पुराना,समय,दिन,रात,नमस्ते,धन्यवाद,कृपया,हाँ,श्रीमान,श्रीमती,पानी,खाना,घर,सेटिंग्स,खोज,भाषा,अनुवाद,खोलें,बंद,मदद,आज,कल,दोस्त,प्यार,दुनिया,समाचार,मेनू,भेजें,रद्द,सहेजें,हटाएं,सुप्रभात,स्वागतम,कहाँ,कितना,खुला,पढ़ना,त्रुटि,ख़बर,अधिकतर,भेजना,निरस्त,बचाना,वीडियो,टिप्पणी,हिस्सा
+@signals 
+
+नमस्ते => hello
+नमस्ते => goodbye
+सुप्रभात => good morning
+नमस्ते => good afternoon
+नमस्ते => good evening
+शुभ रात्रि => good night
+धन्यवाद => thank you
+पसंद करना => please
+माफ़ कीजिए => sorry
+हाँ => yes
+स्वागतम => welcome
+क्या हाल है => how are you
+आपका नाम क्या है? => what is your name
+मेरा नाम … है => my name is
+कहाँ => where
+कितना => how much
+मदद => help
+खाना => food
+घर => home
+खोज => search
+अनुवाद करना => translate
+खुला => open
+बंद करना => close
+पढ़ना => read
+त्रुटि => error
+आज => today
+कल => tomorrow
+कल => yesterday
+लॉव​ => love
+दुनिया => world
+ख़बर => news
+अच्छा => good
+बुरा => bad
+पुराना => old
+अधिकतर => more
+मेनू => menu
+भेजना => send
+निरस्त => cancel
+बचाना => save
+डाउनलोड => download
+वीडियो => video
+संगीत => music
+तसवीर लेना => photo
+टिप्पणी => comment
+हिस्सा => share
+पीछा करना => follow
+अगला => next
+पिछला => previous
+मौसम => weather
+हिसाब => account
+लेख => article
+रात => night
+ज़रा सुनिये => excuse me
+बाद में मिलेंगे => see you later
+नाश्ता => breakfast
+लंच => lunch
+रात का भोजन => dinner
+बियर => beer
+पैसा => money
+मूल्य => price
+ट्रेन => train
+स्टेशन => station
+विमानक्षेत्र => airport
+होटल => hotel
+अस्पताल => hospital
+डॉक्टर => doctor
+आरक्षी => police
+गली => street
+शहर => city
+देश => country
+संगणक => computer
+फ़ोन करना => phone
+वि-पत्र => email
+पासवर्ड => password
+नाम => name
+पता => address
+प्रश्न => question
+जवाब => answer
+समस्या => problem
+परिवार => family
+बच्चा => child
+कौन => who
+क्या => what
+कब => when
+क्यों => why
+कैसे => how

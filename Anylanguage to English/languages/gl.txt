@@ -1,0 +1,92 @@
+# AnyLanguage to English - Galician dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code gl
+@name Galician
+@native Galego
+@direction ltr
+@markers o,a,os,as,un,unha,uns,unhas,de,do,da,dos,das,que,quen,e,en,por,para,con,sen,é,son,está,están,como,máis,pero,moi,hai,este,esta,estes,estas,ola,grazas,bo,boa,día,noite,señor,señora,tamén,só,todo,todos,ten,teñen,facer,desde,ata,entre,sobre,outro,outra,agora,aquí,alí,cando,onde,porque,meu,miña,teu,túa,seu,súa,nós,vostede,eles,elas,perdoe,benvido,canto,axuda,augar,fogar,pechar,hoxe,mañá,onte,novas,vello,aforrar,borrar,seguinte,perdoa,almorzo,xantar,cea,cervexa,diñeiro
+@signals áéíóúñ
+
+ola => hello
+adeus => goodbye
+bo día => good morning
+boa tarde => good afternoon
+boa noite => good evening
+boa noite => good night
+grazas => thank you
+agradar => please
+perdoe => sorry
+si => yes
+benvido => welcome
+como vai? => how are you
+como se chama? => what is your name
+chámome … => my name is
+onde => where
+canto => how much
+axuda => help
+augar => water
+comida => food
+fogar => home
+busca => search
+traducir => translate
+aberto => open
+pechar => close
+ler => read
+erro => error
+hoxe => today
+mañá => tomorrow
+onte => yesterday
+mundo => world
+novas => news
+bo => good
+malo => bad
+vello => old
+máis => more
+menú => menu
+enviar => send
+aforrar => save
+borrar => delete
+descarga => download
+vídeo => video
+música => music
+comentario => comment
+parte => share
+seguir => follow
+seguinte => next
+previo => previous
+tempo => weather
+artigo => article
+noite => night
+perdoa => excuse me
+deica outra => see you later
+almorzo => breakfast
+xantar => lunch
+cea => dinner
+cervexa => beer
+diñeiro => money
+prezo => price
+cola => train
+estación => station
+aeroporto => airport
+doutor => doctor
+policía => police
+rúa => street
+cidade => city
+país => country
+ordenador => computer
+correo electrónico => email
+contrasinal => password
+nome => name
+enderezo => address
+pregunta => question
+resposta => answer
+problema => problem
+familia => family
+nena => child
+quen => who
+cal => what
+cando => when
+por qué => why
+como => how

@@ -1,0 +1,63 @@
+# AnyLanguage to English - Marathi dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code mr
+@name Marathi
+@native मराठी
+@direction ltr
+@markers आणि,मध्ये,पासून,च्या,ची,चा,की,हे,तो,ती,आहे,आहेत,होता,होती,होते,नाही,हो,कर,काय,करा,तुम्ही,मी,मला,या,त्या,त्याचा,त्यांचा,येथे,तिथे,आता,खूप,जास्त,कमी,सर्व,प्रत्येक,दुसरे,चांगले,वाईट,नवीन,जुने,वेळ,दिवस,रात्र,नमस्कार,धन्यवाद,कृपया,होय,पाणी,अन्न,घर,सेटिंग्ज,शोध,भाषा,भाषांतर,उघडा,बंद,मदत,आज,उद्या,मित्र,प्रेम,जग,बातम्या,मेनू,पाठवा,रद्द,जतन,हटवा,कुठे,खाणे,उघडे,वाचणे,चूक,काल,बातमी,चांगला,जुना,पाठवने,व्हिडियो,हवामान,नाष्टा,किंमत,आगगाडी,स्थानक,विमानतळ,हॉटेल
+@signals ळ
+
+नमस्कार => hello
+धन्यवाद => thank you
+स्वागत आहे => welcome
+आपले नाव काय? => what is your name
+माझं नाव … आहे => my name is
+कुठे => where
+मदत करणे => help
+खाणे => food
+घर => home
+भाषांतर करणे => translate
+उघडे => open
+वाचणे => read
+चूक => error
+आज => today
+उद्या => tomorrow
+काल => yesterday
+जग => world
+बातमी => news
+चांगला => good
+वाईट => bad
+जुना => old
+जास्त => more
+पाठवने => send
+डाउनलोड => download
+व्हिडियो => video
+संगीत => music
+हवामान => weather
+रात्र => night
+मग भेटू => see you later
+नाष्टा => breakfast
+पैसा => money
+किंमत => price
+आगगाडी => train
+स्थानक => station
+विमानतळ => airport
+हॉटेल => hotel
+रुग्णालय => hospital
+डॉक्टर => doctor
+पोलीस => police
+मार्ग => street
+शहर => city
+देश => country
+संगणक => computer
+ईमेल => email
+पासवर्ड => password
+नाव => name
+पत्ता => address
+प्रश्न => question
+कुटुंब => family
+मूल => child
+काय => what
+का => why

@@ -1,0 +1,85 @@
+# AnyLanguage to English - Swahili dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code sw
+@name Swahili
+@native Kiswahili
+@direction ltr
+@markers na,ya,wa,kwa,katika,ni,si,kuwa,kama,lakini,au,pia,tu,bado,sana,za,hiyo,hii,huyo,yule,mimi,wewe,yeye,sisi,ninyi,wao,wangu,wako,wake,wetu,wenu,nini,nani,wapi,lini,vipi,habari,asante,tafadhali,samahani,ndiyo,hapana,jambo,karibu,mzuri,mbaya,mpya,zamani,siku,usiku,mwaka,wakati,kwaheri,masalkheri,hujambo,msaada,chakula,tafsiri,fungua,funga,kusoma,upakiaji,kasoro,leo,kesho,jana,ulimwengu,nzuri,bozu,kuukuu
+@signals 
+
+jambo => hello
+kwaheri => goodbye
+habari ya asubuhi => good morning
+masalkheri => good afternoon
+habari ya jioni => good evening
+usiku mwema => good night
+asante => thank you
+tafadhali => please
+ndiyo => yes
+karibu! => welcome
+hujambo => how are you
+jina lako nani? => what is your name
+jina langu ni => my name is
+wapi => where
+kiasi gani => how much
+msaada => help
+chakula => food
+tafsiri => translate
+fungua => open
+funga => close
+kusoma => read
+upakiaji => loading
+kasoro => error
+leo => today
+kesho => tomorrow
+jana => yesterday
+ulimwengu => world
+habari => news
+nzuri => good
+bozu => bad
+kuukuu => old
+ghairi => cancel
+kuokoa => save
+pakua => download
+filamu => video
+muziki => music
+hisa => share
+fuata => follow
+kando => next
+hali ya hewa => weather
+akaunti => account
+makala => article
+usiku => night
+samahani rudia => excuse me
+tuonane baadaye => see you later
+chakula cha asubuhi => breakfast
+chakula cha mchana => lunch
+chakula cha jioni => dinner
+bia => beer
+pesa => money
+bei => price
+garimoshi => train
+kituo => station
+uwanja wa ndege => airport
+hoteli => hotel
+hospitali => hospital
+daktari => doctor
+polisi => police
+barabara => street
+mji => city
+U- => country
+kompyuta => computer
+nywila => password
+jina => name
+anwani => address
+swali => question
+jibu => answer
+tatizo => problem
+familia => family
+mtoto => child
+nini => what
+lini => when
+kwaje => why
+namna => how

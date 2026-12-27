@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AnyLanguage fixture: excluded nodes</title>
+</head>
+<body>
+  <main>
+    <p id="control">Hola mundo</p>
+    <pre id="pre">Hola mundo</pre>
+    <code id="code">Hola mundo</code>
+    <textarea id="textarea">Hola mundo</textarea>
+    <input id="input" type="text" value="Hola mundo">
+    <div id="editable" contenteditable="true">Hola mundo</div>
+    <span id="notranslate" class="notranslate">Hola mundo</span>
+    <div id="no-translate-attr" translate="no"><span id="no-translate-child">Hola mundo</span></div>
+    <div id="ignored" data-anylang-ignore="true">Hola mundo</div>
+    <p id="url">https://example.com/hola/mundo</p>
+    <p id="email">person@example.com</p>
+    <p id="numbers">12345 !!! 67890</p>
+    <svg id="svg" width="120" height="30"><text id="svg-text" x="4" y="20">Hola mundo</text></svg>
+    <p id="kbd"><kbd>Hola mundo</kbd></p>
+    <p id="template-host"><template id="tpl"><span>Hola mundo</span></template></p>
+  </main>
+</body>
+</html>

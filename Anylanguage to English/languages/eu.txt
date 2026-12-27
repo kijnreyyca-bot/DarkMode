@@ -1,0 +1,81 @@
+# AnyLanguage to English - Basque dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code eu
+@name Basque
+@native Euskara
+@direction ltr
+@markers eta,edo,ez,da,du,zen,izan,bat,bi,hiru,zenbat,bai,kaixo,eskerrik,asko,mesedez,barkatu,egun,on,arratsalde,gau,jauna,andrea,ondo,gaizki,berri,zahar,denbora,etxea,jana,ura,laguna,maite,mundua,albisteak,non,noiz,zergatik,nola,zer,nor,ni,zu,hura,gu,zuek,haiek,nire,zure,bere,gure,zuen,haien,agur,gabon,barka,laguntza,janari,etxe,bilatu,itzuli,ireki,itxi,irakurri,akats,gaur,bihar,atzo,mundu,berriak
+@signals 
+
+kaixo => hello
+agur => goodbye
+egun on => good morning
+arratsalde on => good afternoon
+gabon => good night
+eskerrik asko => thank you
+mesedez => please
+barka => sorry
+bai => yes
+ongi etorri => welcome
+zer moduz => how are you
+nola izena duzu? => what is your name
+izena izan => my name is
+non => where
+zenbat => how much
+laguntza => help
+janari => food
+etxe => home
+bilatu => search
+itzuli => translate
+ireki => open
+itxi => close
+irakurri => read
+akats => error
+gaur => today
+bihar => tomorrow
+atzo => yesterday
+mundu => world
+berriak => news
+on => good
+gaizki => bad
+zahar => old
+bidali => send
+musika => music
+irazkin => comment
+akzio => share
+jarraitu => follow
+datorren => next
+eguraldi => weather
+harpidetu => subscribe
+gau => night
+gero arte => see you later
+gosari => breakfast
+bazkari => lunch
+afari => dinner
+garagardo => beer
+diru => money
+prezio => price
+tren => train
+geltoki => station
+aireportu => airport
+ospitale => hospital
+polizia => police
+kale => street
+hiri => city
+herrialde => country
+ordenagailu => computer
+telefonatu => phone
+pasahitza => password
+izen => name
+helbide => address
+galdera => question
+erantzun => answer
+arazo => problem
+familia => family
+sein => child
+nor => who
+zer => what
+noiz => when
+zergatik => why

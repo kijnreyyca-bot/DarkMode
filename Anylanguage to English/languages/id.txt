@@ -1,0 +1,90 @@
+# AnyLanguage to English - Indonesian dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code id
+@name Indonesian
+@native Bahasa Indonesia
+@direction ltr
+@markers yang,dan,di,ke,dari,ini,itu,atau,tetapi,tapi,tidak,bukan,adalah,ialah,ada,akan,sudah,telah,belum,sedang,untuk,bagi,dengan,tanpa,dalam,pada,oleh,karena,sebab,jika,kalau,ketika,saat,setelah,sebelum,sampai,hingga,seperti,sebagai,juga,lagi,pula,hanya,saja,sangat,lebih,paling,banyak,semua,setiap,beberapa,lain,lainnya,saya,aku,kamu,anda,dia,kami,kita,kalian,mereka,apa,siapa,mana,bagaimana,mengapa,kenapa,kapan,halo,selamat,pagi,siang,sore,malam,terima,kasih,maaf,ya,permisi,tolong,bantu,datang,kabar,hai,bantuan,mencari,terjemah,buka,tutup,kesalahan,kemarin,dunia,berita,kirim,bungkus,selamatkan,menghapus,unduhan,uang,stasiun,kota,telepon,surel,pertanyaan
+@signals 
+
+hai => hello
+selamat tinggal => goodbye
+selamat pagi => good morning
+selamat siang => good afternoon
+selamat malam => good evening
+selamat malam => good night
+terima kasih => thank you
+minta tolong => please
+maaf => sorry
+ya => yes
+selamat datang => welcome
+apa kabar => how are you
+Siapa namamu? => what is your name
+nama saya => my name is
+ke mana => where
+berapa => how much
+bantuan => help
+siram => water
+makanan => food
+rumah => home
+mencari => search
+terjemah => translate
+buka => open
+tutup => close
+baca => read
+kesalahan => error
+hari ini => today
+esok => tomorrow
+kemarin => yesterday
+dunia => world
+berita => news
+baik => good
+buruk => bad
+lama => old
+kirim => send
+bungkus => cancel
+selamatkan => save
+menghapus => delete
+unduhan => download
+musik => music
+komentar => comment
+saham => share
+cuaca => weather
+rekening => account
+langgan => subscribe
+artikel => article
+malam => night
+permisi => excuse me
+sampai jumpa => see you later
+sarapan => breakfast
+makan siang => lunch
+bir => beer
+uang => money
+harga => price
+kereta api => train
+stasiun => station
+bandar udara => airport
+rumah sakit => hospital
+doktor => doctor
+polisi => police
+jalan => street
+kota => city
+bangsa => country
+komputer => computer
+telepon => phone
+surel => email
+kata sandi => password
+nama => name
+alamat => address
+pertanyaan => question
+jawaban => answer
+masalah => problem
+keluarga => family
+anak => child
+siapa => who
+apa => what
+kapan => when
+mengapa => why
+seberapa => how

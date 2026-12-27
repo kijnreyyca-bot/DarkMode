@@ -1,0 +1,100 @@
+# AnyLanguage to English - Arabic dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code ar
+@name Arabic
+@native العربية
+@direction rtl
+@markers في,من,على,أن,هذا,هذه,هؤلاء,ذلك,تلك,التي,الذي,الذين,ما,لا,لم,لن,إن,كان,كانت,يكون,هو,هي,هم,هن,أنا,نحن,أنت,أنتم,أو,لكن,بل,حتى,إذا,عندما,حيث,كيف,ماذا,لماذا,متى,أين,هل,نعم,كلا,مرحبا,أهلا,شكرا,شكراً,عفوا,صباح,مساء,ليلة,سيد,سيدة,ماء,طعام,بيت,إعدادات,بحث,لغة,ترجمة,فتح,إغلاق,مساعدة,اليوم,غدا,غداً,أمس,صديق,حب,عالم,أخبار,وقت,جيد,جديد,قديم,قائمة,إرسال,إلغاء,حفظ,حذف,شُكْرًا,أَرْضَى,آسِف,نَعَم,اسمي,أَيْن,كَمْ,مُسَاعَدَة,سَقَى,طَعَام,بَيْت,طَلَب,تَرْجَمَ,مَفْتُوح,أَغْلَقَ,قَرَأَ,خَطَأ,الْيَوْمَ,غَدًا,أَمْس,عَالَم,أَخْبَار,حَسَن,سَيِّئ
+@signals ةى
+
+السَّلَامُ عَلَيْكُمْ => hello
+مَعَ السَّلَامَة => goodbye
+صَبَاح الْخَيْر => good morning
+مَسَاء الْخَيْر => good afternoon
+مَسَاء الْخَيْر => good evening
+تُصْبِح عَلَى خَيْر => good night
+شُكْرًا => thank you
+أَرْضَى => please
+آسِف => sorry
+نَعَم => yes
+أَهْلًا وَسَهْلًا => welcome
+كَيْف الْحال؟ => how are you
+مَا ٱسْمُكَ؟ => what is your name
+اسمي => my name is
+أَيْن => where
+كَمْ => how much
+مُسَاعَدَة => help
+سَقَى => water
+طَعَام => food
+بَيْت => home
+طَلَب => search
+تَرْجَمَ => translate
+مَفْتُوح => open
+أَغْلَقَ => close
+قَرَأَ => read
+خَطَأ => error
+الْيَوْمَ => today
+غَدًا => tomorrow
+أَمْس => yesterday
+عَالَم => world
+أَخْبَار => news
+حَسَن => good
+سَيِّئ => bad
+قَدِيم => old
+أَكْثَر => more
+قَائِمَة => menu
+أَرْسَلَ => send
+أَلْغَى => cancel
+أَنْقَذَ => save
+حَذَفَ => delete
+تَنْزِيل => download
+فِيدِيُو => video
+مُوسِيقَى => music
+تَعْلِيق => comment
+نَصِيب => share
+تَبِعَ => follow
+تَسْجِيل دُخُول => login
+تَالٍ => next
+سَابِق => previous
+طَقْس => weather
+حِسَاب => account
+حُدُود خَارِجِيَّة => profile
+اِشْتَرَكَ => subscribe
+مَقَال => article
+لَيْلَة => night
+عَفْوًا! => excuse me
+إِلَى اللِّقَاء => see you later
+إِفْطَار => breakfast
+غَدَاء => lunch
+عَشَاء => dinner
+بِيرَة => beer
+نُقُود => money
+ثَمَن => price
+ذَيْل => train
+مَحَطَّة => station
+مَطَار => airport
+فُنْدُق => hotel
+مُسْتَشْفًى => hospital
+دُكْتُور => doctor
+شُرْطَة => police
+شَارِع => street
+مَدِينَة => city
+بَلَد => country
+حَاسُوب => computer
+تَلْفَنَ => phone
+بَرِيد إِلِكْتْرُونِيّ => email
+كَلِمَةُ سِرّ => password
+اِسْم => name
+خُطْبَة => address
+سُؤَال => question
+جَوَاب => answer
+مُشْكِلَة => problem
+عَائِلَة => family
+وَلَد => child
+مَن => who
+يَا لَ => what
+مَتَى => when
+لِمَاذَا => why
+كَيْفَ => how

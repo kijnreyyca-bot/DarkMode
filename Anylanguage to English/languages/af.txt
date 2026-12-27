@@ -1,0 +1,85 @@
+# AnyLanguage to English - Afrikaans dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code af
+@name Afrikaans
+@native Afrikaans
+@direction ltr
+@markers die,en,van,is,was,nie,met,sonder,op,uit,by,na,oor,onder,tussen,ek,jy,hy,sy,ons,julle,my,jou,hoe,wat,wie,waar,wanneer,waarom,omdat,dat,ook,nog,net,alle,alles,baie,meer,elke,ander,meneer,tannie,dankie,asseblief,ja,nee,goeie,môre,dag,aand,totsiens,jammer,kos,soektog,vertaal,oop,toemaak,lees,vandag,gister,wêreld,nuus,sleg,spyskaart,stuur,doodtrek,skrap,musiek,volgende,nag,ontbyt,middagete
+@signals éèêëïôû
+
+hallo => hello
+totsiens => goodbye
+goeie môre => good morning
+goeie middag => good afternoon
+goeie naand => good evening
+dankie => thank you
+tevrede stel => please
+jammer => sorry
+ja => yes
+welkom! => welcome
+wat is jou naam? => what is your name
+my naam is => my name is
+waar => where
+hoeveel => how much
+hulp => help
+kos => food
+huis => home
+soektog => search
+vertaal => translate
+oop => open
+toemaak => close
+lees => read
+fout => error
+vandag => today
+môre => tomorrow
+gister => yesterday
+bevriend wees => friend
+wêreld => world
+nuus => news
+goed => good
+sleg => bad
+ou => old
+meer => more
+spyskaart => menu
+stuur => send
+doodtrek => cancel
+skrap => delete
+musiek => music
+volgende => next
+weer => weather
+artikel => article
+nag => night
+sien jou later => see you later
+ontbyt => breakfast
+middagete => lunch
+aandete => dinner
+bier => beer
+geld => money
+prys => price
+trein => train
+stasie => station
+lughawe => airport
+hospitaal => hospital
+doktor => doctor
+polisie => police
+straat => street
+stad => city
+land => country
+rekenaar => computer
+telefoneer => phone
+e-pos => email
+wagwoord => password
+naam => name
+adres => address
+vraag => question
+antwoord => answer
+probleem => problem
+familie => family
+kind => child
+wie => who
+wat => what
+wanneer => when
+waarom => why
+hoe => how

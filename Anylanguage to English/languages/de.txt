@@ -1,0 +1,99 @@
+# AnyLanguage to English - German dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code de
+@name German
+@native Deutsch
+@direction ltr
+@markers der,die,das,den,dem,des,ein,eine,einen,einem,einer,eines,und,oder,aber,ist,sind,war,waren,sein,haben,hat,hatte,werden,wird,wurde,nicht,kein,keine,mit,ohne,für,auf,aus,bei,nach,von,vor,über,unter,durch,gegen,zwischen,ich,du,er,sie,es,wir,ihr,mein,meine,dein,deine,seine,ihre,unser,unsere,wie,was,wer,wo,wann,warum,weil,dass,wenn,als,auch,noch,schon,nur,sehr,mehr,alle,alles,viele,wenige,bitte,danke,hallo,guten,morgen,abend,nacht,tschüss,wiedersehen,ja,nein,herr,frau,kinder,zeit,jahr,tag,gefallen,beklagenswert,willkommen,hilfe,gießen,nahrung,heim,suche,übersetzen,schließen,lesen,ladung,fehler,heute,anfreunden,welt,neuigkeiten,gut,schlecht,senden,ausstreichen
+@signals äöüß
+
+hallo => hello
+auf Wiedersehen => goodbye
+guten Morgen => good morning
+guten Tag => good afternoon
+guten Abend => good evening
+gute Nacht => good night
+danke => thank you
+gefallen => please
+beklagenswert => sorry
+ja => yes
+willkommen => welcome
+wie geht es dir => how are you
+wie heißen Sie? => what is your name
+ich heiße => my name is
+wo => where
+wie viel => how much
+Hilfe => help
+gießen => water
+Nahrung => food
+Heim => home
+Suche => search
+übersetzen => translate
+auf => open
+schließen => close
+lesen => read
+Ladung => loading
+Fehler => error
+heute => today
+morgen => tomorrow
+gestriger Tag => yesterday
+anfreunden => friend
+null => love
+Welt => world
+Neuigkeiten => news
+Zeit nehmen => time
+gut => good
+schlecht => bad
+alt => old
+mehr => more
+Menü => menu
+senden => send
+ausstreichen => cancel
+retten => save
+streichen => delete
+Musikstück => music
+Kommentar => comment
+Anteil => share
+folgen => follow
+Abmeldung => logout
+nächster => next
+vorhergehend => previous
+Wetter => weather
+Konto => account
+Profil => profile
+abonnieren => subscribe
+Artikel => article
+Nacht => night
+Entschuldigung? => excuse me
+auf Wiedersehen => see you later
+Frühstück => breakfast
+Mittagessen => lunch
+Abendessen => dinner
+Bier => beer
+Geld => money
+Preis => price
+Schleppe => train
+Bahnhof => station
+Flughafen => airport
+Krankenhaus => hospital
+Doktor => doctor
+Polizei => police
+Straße => street
+Stadt => city
+Land => country
+anrufen => phone
+E-Mail => email
+Codewort => password
+Ansprache => address
+Frage => question
+Antwort => answer
+Familie => family
+Kind => child
+feminisieren => woman
+wer => who
+was => what
+wann => when
+warum => why
+wie => how

@@ -1,0 +1,101 @@
+# AnyLanguage to English - Korean dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code ko
+@name Korean
+@native 한국어
+@direction ltr
+@markers 
+@signals 
+
+안녕하십니까 => hello
+안녕히 가십시오 => goodbye
+안녕하세요 => good morning
+안녕-하세요 => good afternoon
+안녕하세요 => good evening
+안녕히 주무십시오 => good night
+고맙습니다 => thank you
+기쁘게 하다 => please
+죄송-하다 => sorry
+네 => yes
+잘 오셨습니다 => welcome
+처음 뵙겠습니다 => how are you
+성함-이 어떻게 되세요? => what is your name
+저-는 …-이라고 합니다 => my name is
+어디 => where
+얼마나 => how much
+도움 => help
+물-을 주다 => water
+음식(飮食) => food
+집 => home
+검색(檢索) => search
+번역하다 => translate
+열다 => open
+닫다 => close
+읽다 => read
+실수(失手) => error
+오늘 => today
+내일(來日) => tomorrow
+어제 => yesterday
+세계(世界) => world
+소식(消息) => news
+좋다 => good
+나쁘다 => bad
+낡다 => old
+더 => more
+메뉴 => menu
+보내다 => send
+취소하다 => cancel
+구하다 => save
+삭제(削除)하다 => delete
+다운로드 => download
+비디오 => video
+음악(音樂) => music
+논평(論評) => comment
+몫 => share
+따르다 => follow
+로그인 => login
+로그아웃 => logout
+다음 => next
+이전 => previous
+날씨 => weather
+계좌(計座) => account
+윤곽(輪廓) => profile
+구독하다 => subscribe
+기사(記事) => article
+밤 => night
+뭐라고요 => excuse me
+안녕하세요 => see you later
+아침 => breakfast
+점심(點心) => lunch
+저녁 => dinner
+맥주(麥酒) => beer
+돈 => money
+값 => price
+트레인 => train
+터미널 => station
+공항(空港) => airport
+호텔 => hotel
+병원(病院) => hospital
+박사(博士) => doctor
+경찰(警察) => police
+거리 => street
+도시(都市) => city
+나라 => country
+컴퓨터 => computer
+전화를 걸다 => phone
+전자메일 => email
+암호(暗號) => password
+이름 => name
+연설(演說) => address
+질문(質問) => question
+대답(對答) => answer
+문제(問題) => problem
+가족(家族) => family
+어린이 => child
+누구 => who
+무엇 => what
+언제 => when
+왜 => why
+얼마나 => how

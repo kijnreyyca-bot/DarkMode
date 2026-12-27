@@ -1,0 +1,101 @@
+# AnyLanguage to English - Italian dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code it
+@name Italian
+@native Italiano
+@direction ltr
+@markers il,lo,la,i,gli,le,di,del,della,dello,dei,delle,degli,che,chi,cui,quale,quali,in,nel,nella,con,per,tra,fra,su,sul,sulla,da,dal,dalla,un,uno,una,è,sono,sei,siamo,siete,essere,avere,ho,hai,ha,abbiamo,avete,hanno,come,dove,quando,perché,perche,ma,più,piu,molto,molta,poco,ciao,buongiorno,buonasera,grazie,prego,sì,si,no,signore,signora,io,tu,lui,lei,noi,voi,loro,mio,mia,tuo,tua,suo,sua,nostro,nostra,questo,questa,questi,queste,quello,quella,qui,qua,lì,li,ora,anche,tutto,tutti,tutte,altro,altra,ogni,qualche,niente,nessuno,sempre,mai,allora,dunque,però,pero,perchè,arrivederci,accontentare,benvenuto,aiuto,annaffiare,cibo,casa,ricerca,tradurre,aperto,chiudere,leggere,errore,oggi,domani,novità,fissare,buono,cattivo,vecchio
+@signals àèéìíîòóùú
+
+ciao => hello
+arrivederci => goodbye
+buon giorno => good morning
+buon pomeriggio => good afternoon
+buona sera => good evening
+buona notte => good night
+grazie => thank you
+accontentare => please
+stare dispiaciuto => sorry
+sì => yes
+benvenuto => welcome
+come stai? => how are you
+come si chiama? => what is your name
+mi chiamo => my name is
+dove => where
+quanto => how much
+aiuto => help
+annaffiare => water
+cibo => food
+casa => home
+ricerca => search
+tradurre => translate
+aperto => open
+chiudere => close
+leggere => read
+errore => error
+oggi => today
+domani => tomorrow
+ieri => yesterday
+zero => love
+mondo => world
+novità => news
+fissare => time
+buono => good
+cattivo => bad
+vecchio => old
+più => more
+carta => menu
+inviare => send
+depennare => cancel
+salvare => save
+cancellare => delete
+musica => music
+fotografare => photo
+commento => comment
+parte => share
+seguire => follow
+credenziali => login
+seguente => next
+previo => previous
+tempo => weather
+contabilità => account
+profilo => profile
+abbonarsi => subscribe
+articolo => article
+notte => night
+scusi => excuse me
+a più tardi => see you later
+colazione => breakfast
+pranzo => lunch
+cena => dinner
+birra => beer
+denaro => money
+prezzo => price
+treno => train
+stazione => station
+aeroporto => airport
+albergo => hotel
+ospedale => hospital
+dottore => doctor
+polizia => police
+strada => street
+città => city
+Paese => country
+calcolatore => computer
+telefonare => phone
+posta elettronica => email
+parola d'ordine => password
+nome => name
+maniera => address
+domanda => question
+risposta => answer
+problema => problem
+famiglia => family
+bambino => child
+chi => who
+quanto => what
+quando => when
+perché => why
+quanto => how

@@ -1,0 +1,99 @@
+# AnyLanguage to English - Czech dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code cs
+@name Czech
+@native Čeština
+@direction ltr
+@markers a,se,na,je,jsou,není,že,ze,jsem,jsme,jste,byl,byla,bylo,byli,byly,být,mít,mám,máš,má,máme,máte,mají,do,od,z,po,při,pro,pod,nad,mezi,přes,bez,s,ale,nebo,než,protože,když,kde,kdy,proč,jak,co,kdo,který,která,které,kteří,ten,ta,to,tyto,ty,dobrý,den,večer,noc,ahoj,děkuji,děkuju,prosím,ano,ne,velmi,velice,ještě,už,jen,pouze,také,taky,všechno,všichni,každý,jiný,hodně,málo,paní,pan,potěšit,žalostný,vítaný,kolik,zalít,potrava,hledání,překládat,otevřený,zavírat,číst,zítra,včerejšek,svět,noviny,načasovat,špatný,víc,poslat,škrtnout,zachránit,vymazat,stažení
+@signals áčďéěíňóřšťúůýž
+
+ahoj => hello
+na shledanou => goodbye
+dobré ráno => good morning
+dobrý den => good afternoon
+dobrý večer => good evening
+dobrou noc => good night
+děkuji => thank you
+potěšit => please
+žalostný => sorry
+ano => yes
+vítaný => welcome
+jak se máš => how are you
+jak se jmenuješ? => what is your name
+jmenuji se => my name is
+kde => where
+kolik => how much
+pomoc => help
+zalít => water
+potrava => food
+domov => home
+hledání => search
+překládat => translate
+otevřený => open
+zavírat => close
+číst => read
+chyba => error
+dnes => today
+zítra => tomorrow
+včerejšek => yesterday
+svět => world
+noviny => news
+načasovat => time
+dobrý => good
+špatný => bad
+starý => old
+víc => more
+jídelní lístek => menu
+poslat => send
+škrtnout => cancel
+zachránit => save
+vymazat => delete
+stažení => download
+pořad => video
+hudba => music
+komentář => comment
+podíl => share
+sledovat => follow
+příští => next
+předchozí => previous
+počasí => weather
+účet => account
+profil => profile
+předplácet => subscribe
+článek => article
+noc => night
+promiňte => excuse me
+zatím => see you later
+snídaně => breakfast
+oběd => lunch
+večeře => dinner
+pivo => beer
+peníze => money
+cena => price
+vlak => train
+nádraží => station
+letiště => airport
+nemocnice => hospital
+doktor => doctor
+policie => police
+ulice => street
+město => city
+země => country
+počítač => computer
+telefonovat => phone
+e-mail => email
+heslo => password
+jméno => name
+proslov => address
+otázka => question
+odpověď => answer
+problém => problem
+rodina => family
+dítě => child
+kdo => who
+jaký => what
+kdy => when
+proč => why
+jak => how

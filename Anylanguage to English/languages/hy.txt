@@ -1,0 +1,98 @@
+# AnyLanguage to English - Armenian dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code hy
+@name Armenian
+@native Հայերեն
+@direction ltr
+@markers 
+@signals 
+
+բարև => hello
+ցտեսություն => goodbye
+բարի լույս => good morning
+բարի օր => good afternoon
+բարի երեկո => good evening
+բարի գիշեր => good night
+շնորհակալություն => thank you
+գոհացնել => please
+ներեցեք => sorry
+այո => yes
+ցանկալի => welcome
+ինչպե՞ս ես => how are you
+անունդ ի՞նչ է => what is your name
+անունս… է => my name is
+որտեղ => where
+որքան => how much
+օգնություն => help
+ջրել => water
+ուտելիք => food
+տուն => home
+որոնում => search
+թարգմանել => translate
+բաց => open
+փակել => close
+կարդալ => read
+սխալ => error
+այսօր => today
+վաղը => tomorrow
+երեկ => yesterday
+աշխարհ => world
+նորություն => news
+լավ => good
+վատ => bad
+հին => old
+ավելի շատ => more
+ճաշացուցակ => menu
+ուղարկել => send
+չեղարկել => cancel
+փրկել => save
+ներբեռնում => download
+վիդէո => video
+երաժշտություն => music
+մեկնաբանություն => comment
+բաժին => share
+հետևել => follow
+մուտքաբառ => login
+հաջորդ => next
+նախորդ => previous
+եղանակ => weather
+հաշիվ => account
+հատկագիր => profile
+բաժանորդագրվել => subscribe
+հոդված => article
+գիշեր => night
+ներողություն => excuse me
+նախաճաշ => breakfast
+լանչ => lunch
+ճաշ => dinner
+գարեջուր => beer
+փող => money
+գին => price
+գնացք => train
+կանգառ => station
+օդանավակայան => airport
+հյուրանոց => hotel
+հիվանդանոց => hospital
+դոկտոր => doctor
+ոստիկանություն => police
+փողոց => street
+քաղաք => city
+երկիր => country
+համակարգիչ => computer
+զանգել => phone
+էլեկտրոնային փոստ => email
+գաղտնաբառ => password
+անուն => name
+հասցե => address
+հարց => question
+պատասխան => answer
+խնդիր => problem
+ընտանիք => family
+երեխա => child
+ով => who
+ինչպիսի => what
+երբ => when
+ինչու => why
+որքան => how

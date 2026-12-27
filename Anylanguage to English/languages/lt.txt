@@ -1,0 +1,89 @@
+# AnyLanguage to English - Lithuanian dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code lt
+@name Lithuanian
+@native Lietuvių
+@direction ltr
+@markers ir,yra,buvo,būti,ne,kad,kaip,su,be,nuo,iki,per,pas,prie,už,po,tarp,bet,arba,nes,kai,kur,kodėl,kas,aš,tu,jis,ji,mes,jūs,jie,jos,mano,tavo,jo,mūsų,jūsų,jų,šis,ši,šie,tas,ta,tie,čia,ten,dabar,labai,daug,mažai,visi,viskas,kiekvienas,kitas,geras,blogas,naujas,senas,laikas,diena,naktis,labas,ačiū,prašau,taip,ponas,ponia,labanaktis,atsiprašau,kiek,pagalba,maistas,namas,paieška,išversti,atidaryta,uždaryti,skaityti,klaida,šiandien,rytoj,pasaulis,naujiena,siųsti
+@signals ąčęėįšųūž
+
+labas => hello
+viso gero => goodbye
+lãbas rýtas => good morning
+laba diena => good afternoon
+labas vakaras => good evening
+labanaktis => good night
+ačiū => thank you
+prašau => please
+atsiprašau => sorry
+taip => yes
+sveiki atvykę => welcome
+koks jūsų vardas? => what is your name
+mano vardas => my name is
+kur => where
+kiek => how much
+pagalba => help
+maistas => food
+namas => home
+paieška => search
+išversti => translate
+atidaryta => open
+uždaryti => close
+skaityti => read
+klaida => error
+šiandien => today
+rytoj => tomorrow
+vakar => yesterday
+pasaulis => world
+naujiena => news
+geras => good
+blogas => bad
+senas => old
+meniu => menu
+siųsti => send
+išgelbėti => save
+parsiuntimas => download
+muzika => music
+komentaras => comment
+dalis => share
+sekti => follow
+ankstesnis => previous
+oras => weather
+sąskaita => account
+straipsnis => article
+naktis => night
+atsiprašau => excuse me
+pusryčiai => breakfast
+pietūs => lunch
+vakarienė => dinner
+alus => beer
+pinigai => money
+kaina => price
+traukinys => train
+stotis => station
+oro uostas => airport
+viešbutis => hotel
+ligoninė => hospital
+daktaras => doctor
+policija => police
+gatvė => street
+miestas => city
+šalis => country
+kompiuteris => computer
+skambinti => phone
+el. paštas => email
+slaptažodis => password
+vardas => name
+adresas => address
+klausimas => question
+atsakymas => answer
+problema => problem
+šeima => family
+vaikas => child
+kas => who
+koks => what
+kada => when
+kodėl => why
+kaip => how

@@ -1,0 +1,97 @@
+# AnyLanguage to English - Turkish dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code tr
+@name Turkish
+@native Türkçe
+@direction ltr
+@markers ve,veya,ile,ama,fakat,ancak,çünkü,için,gibi,kadar,sonra,önce,şimdi,burada,orada,nasıl,neden,niçin,ne,zaman,nerede,kim,bu,şu,bunlar,şunlar,onlar,ben,sen,biz,siz,benim,senin,onun,bizim,sizin,onların,bir,iki,üç,çok,az,daha,en,her,hiç,tüm,bütün,bazı,diğer,değil,var,yok,olur,oldu,olan,olmak,merhaba,selam,günaydın,iyi,akşamlar,geceler,teşekkür,ederim,teşekkürler,lütfen,evet,hayır,özür,dilerim,hoşça,kalın,görüşürüz,adam,kadın,sevindirmek,üzgün,adım,yardım,sulamak,yiyecek,arama,açık,kapatmak,okumak,yanlış,yarın,dün,haber,kötü,göndermek,kurtarmak,silmek,indirme
+@signals çğıöşü
+
+merhaba => hello
+güle güle => goodbye
+günaydın => good morning
+iyi günler => good afternoon
+iyi akşamlar => good evening
+iyi geceler => good night
+sağ olun => thank you
+sevindirmek => please
+üzgün => sorry
+evet => yes
+hoş geldiniz => welcome
+adım => my name is
+nerede => where
+ne kadar => how much
+yardım => help
+sulamak => water
+yiyecek => food
+ev => home
+arama => search
+tercüme etmek => translate
+açık => open
+kapatmak => close
+okumak => read
+yanlış => error
+bugün => today
+yarın => tomorrow
+dün => yesterday
+dünya => world
+haber => news
+iyi => good
+kötü => bad
+eski => old
+daha fazla => more
+menü => menu
+göndermek => send
+iptal etmek => cancel
+kurtarmak => save
+silmek => delete
+indirme => download
+müzik => music
+fotoğraf çekmek => photo
+yorum => comment
+pay => share
+izlemek => follow
+gelecek => next
+önceki => previous
+hava => weather
+hesap => account
+profil => profile
+abone olmak => subscribe
+makale => article
+gece => night
+efendim? => excuse me
+görüşmek üzere => see you later
+kahvaltı => breakfast
+öğle yemeği => lunch
+akşam yemeği => dinner
+bira => beer
+para => money
+fiyat => price
+kuyruk => train
+durak => station
+havalimanı => airport
+otel => hotel
+hastane => hospital
+doktor => doctor
+polis => police
+sokak => street
+kent => city
+eyalet => country
+bilgisayar => computer
+aramak => phone
+e-posta => email
+parola => password
+ad => name
+hitabe => address
+soru => question
+yanıt => answer
+sorun => problem
+aile => family
+çocuk => child
+kim => who
+ne => what
+ne zaman => when
+neden => why
+nasıl => how

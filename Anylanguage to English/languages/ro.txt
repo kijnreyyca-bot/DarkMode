@@ -1,0 +1,92 @@
+# AnyLanguage to English - Romanian dictionary
+# Generated from English Wiktionary translation data (CC BY-SA 4.0). See NOTICE.md.
+# Regenerate with: node tools/build-databases.mjs
+# Format: <source phrase> => <English>
+@code ro
+@name Romanian
+@native Română
+@direction ltr
+@markers și,în,este,sunt,nu,cu,pe,din,la,un,o,niște,care,că,dar,sau,pentru,fără,sub,peste,între,prin,după,înainte,eu,tu,el,ea,noi,voi,ei,ele,meu,mea,tău,ta,său,sa,nostru,noastră,acest,această,aceste,acel,aceea,unde,când,de,ce,cum,cine,bun,rea,zi,noapte,bună,mult,puțin,toate,toți,fiecare,alt,altă,acum,aici,acolo,foarte,deja,doar,încă,salut,mulțumesc,mulțumi,binevenit,cât,ajutor,uda,aliment,casă,căuta,traduce,deschis,închide,citi,eroare,astăzi,mâine,lume,știre,rău,vechi,trimite
+@signals ăâîșț
+
+salut => hello
+la revedere => goodbye
+bună dimineața => good morning
+bună ziua => good afternoon
+bună seara => good evening
+noapte bună => good night
+mulțumesc => thank you
+mulțumi => please
+îmi pare rău => sorry
+da => yes
+binevenit => welcome
+cum vă numiți? => what is your name
+mă numesc => my name is
+unde => where
+cât => how much
+ajutor => help
+uda => water
+aliment => food
+casă => home
+căuta => search
+traduce => translate
+deschis => open
+închide => close
+citi => read
+eroare => error
+astăzi => today
+mâine => tomorrow
+ieri => yesterday
+lume => world
+știre => news
+bun => good
+rău => bad
+vechi => old
+mai mult => more
+meniu => menu
+trimite => send
+anula => cancel
+salva => save
+șterge => delete
+descărcare => download
+muzică => music
+comentariu => comment
+parte => share
+urma => follow
+următor => next
+vreme => weather
+cont => account
+abona => subscribe
+articol => article
+noapte => night
+poftim? => excuse me
+pe mai târziu => see you later
+mic dejun => breakfast
+prânz => lunch
+cină => dinner
+bere => beer
+ban => money
+preț => price
+tren => train
+stație => station
+aeroport => airport
+spital => hospital
+poliție => police
+stradă => street
+oraș => city
+țară => country
+telefona => phone
+e-mail => email
+parolă => password
+nume => name
+comportare => address
+întrebare => question
+răspuns => answer
+problemă => problem
+familie => family
+fiu => child
+cine => who
+ce => what
+când => when
+de ce => why
+cât => how
