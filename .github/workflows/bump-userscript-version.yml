@@ -1,0 +1,58 @@
+name: Auto-bump userscript version
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Anylanguage to English/anylanguage-to-english.user.js'
+
+permissions:
+  contents: write
+
+jobs:
+  bump-version:
+    if: ${{ github.actor != 'github-actions[bot]' && !contains(github.event.head_commit.message, '[skip version]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Bump patch version when the userscript changed without one
+        shell: bash
+        run: |
+          set -euo pipefail
+          file='Anylanguage to English/anylanguage-to-english.user.js'
+          current=$(sed -n 's|^// @version[[:space:]]\{1,\}\([0-9][0-9.]*\).*$|\1|p' "$file" | head -n 1 | tr -d '\r')
+          previous=$(git show "HEAD~1:$file" 2>/dev/null | sed -n 's|^// @version[[:space:]]\{1,\}\([0-9][0-9.]*\).*$|\1|p' | head -n 1 | tr -d '\r' || true)
+
+          if [ -z "$previous" ]; then
+            echo "Userscript file is new in this push; validating version $current."
+            node 'Anylanguage to English/tools/bump-version.mjs' --check
+            exit 0
+          fi
+
+          if [ "$current" != "$previous" ]; then
+            echo "Version already bumped in this push: $previous -> $current."
+            node 'Anylanguage to English/tools/bump-version.mjs' --check
+            exit 0
+          fi
+
+          next=$(node 'Anylanguage to English/tools/bump-version.mjs' --bump)
+          echo "Auto-bumping userscript version: $current -> $next."
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$file"
+          if git diff --cached --quiet; then
+            echo "No version change was staged."
+            exit 0
+          fi
+          git commit -m "Auto-bump userscript version to $next [skip version]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

@@ -58,6 +58,36 @@ The default online state is **Smart** with auto-translation enabled. Use the on-
 dashboard button **文A** or press `Alt+Shift+T` to change engines, pause translation,
 show the original text, or disable the script on the current website.
 
+### Automatic updates
+
+The script header includes `@updateURL` and `@downloadURL` pointing at the raw GitHub
+file. Tampermonkey checks that URL on its own schedule and installs the new version
+when the `@version` in the header is higher than the installed one. A push that
+changes the userscript **without** increasing `@version` is ignored by userscript
+managers.
+
+This repository automates the version bump:
+
+- The workflow `.github/workflows/bump-userscript-version.yml` runs on every push to
+  `main` that touches
+  `Anylanguage to English/anylanguage-to-english.user.js`. If `@version` was not
+  changed in that push, it bumps the patch version, commits it with
+  `[skip version]`, and pushes back to `main`. Tampermonkey then sees the higher
+  version on its next update check.
+- `node tools/bump-version.mjs` bumps `@version` and the runtime `VERSION` constant
+  together. `--set 1.2.0` sets an explicit version and `--check` validates that both
+  entries match without modifying the file. If you bump the version yourself before
+  pushing, the workflow detects the change and does nothing.
+- The workflow requires GitHub Actions to be enabled and **Read and write**
+  permissions for `GITHUB_TOKEN` (the workflow declares `contents: write`). If Actions
+  are unavailable, just run `node tools/bump-version.mjs` before pushing.
+
+Updates are not instant: GitHub's raw content can be cached for a few minutes and
+Tampermonkey only checks periodically (depending on its update settings). To update
+immediately, use Tampermonkey's check-for-updates action in the dashboard/Utilities
+area, or open the raw install URL again. Setting a shorter update-check interval in
+Tampermonkey's settings makes periodic checks more frequent.
+
 > **Privacy:** Smart and Online only modes send text not handled locally to MyMemory
 > and, on failure, Google. Dictionary only mode makes no provider requests. See
 > [NOTICE.md](NOTICE.md) for attribution and provider details.
@@ -237,13 +267,18 @@ Anylanguage to English/
 │   └── *.txt                        # 63 per-language dictionaries
 ├── tools/
 │   ├── language-metadata.mjs        # Language list, manual markers/signals, terms
-│   └── build-databases.mjs          # Fetches Wiktionary and regenerates index + DBs
+│   ├── build-databases.mjs          # Fetches Wiktionary and regenerates index + DBs
+│   └── bump-version.mjs             # Syncs @version and runtime VERSION
 ├── tests/
 │   ├── run.mjs                      # Automated database + headless Chrome tests
 │   └── fixtures/*.html              # Test pages (multilingual, dynamic, CSP, etc.)
 ├── README.md
 └── NOTICE.md
 ```
+
+At the repository root (outside this folder), `.github/workflows/bump-userscript-version.yml`
+handles the automatic version bump described under
+[Automatic updates](#automatic-updates).
 
 ## Regenerating the databases
 
@@ -286,10 +321,12 @@ set `CHROME_PATH` to use another location). The runner:
 3. Spawns headless Chrome and injects the real userscript with a local `dbBase` and
    mock endpoints.
 
-Latest result: **166 checks, 166 passed, 0 failed**.
+Latest result: **169 checks, 169 passed, 0 failed**.
 
 The suite covers:
 
+- **Userscript metadata:** header `@version` matches runtime `VERSION`, and
+  `@updateURL`/`@downloadURL` point at the raw GitHub userscript.
 - **English page:** no false positives, only `index.txt` fetched, no language DBs
   downloaded, dashboard mounted once.
 - **Multilingual page:** 34 phrases across 34 languages translated by the offline

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AnyLanguage to English
 // @namespace    https://github.com/kijnreyyca-bot/DarkMode
-// @version      1.0.0
+// @version      1.0.1
 // @description  Automatically detects foreign-language text on webpages and translates it to English using Wiktionary-derived language databases loaded on demand, with optional online translation for arbitrary sentences.
 // @author       kijnreyyca-bot
 // @match        *://*/*
@@ -21,7 +21,7 @@
 (function () {
   'use strict';
 
-  const VERSION = '1.0.0';
+  const VERSION = '1.0.1';
   const SETTINGS_KEY = 'anylang-settings-v1';
   const DB_BASE_KEY = 'anylang-db-base-v1';
   const DEFAULT_DB_BASE = 'https://raw.githubusercontent.com/kijnreyyca-bot/DarkMode/main/Anylanguage%20to%20English/';

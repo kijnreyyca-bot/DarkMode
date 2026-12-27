@@ -16,6 +16,7 @@ const projectDir = path.resolve(here, '..');
 const fixturesDir = path.join(here, 'fixtures');
 const languagesDir = path.join(projectDir, 'languages');
 const userScript = fs.readFileSync(path.join(projectDir, 'anylanguage-to-english.user.js'), 'utf8');
+const scriptVersion = (userScript.match(/^\/\/ @version[ \t]+(\S+)/m) || [])[1];
 const chromePath = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const debugPort = 9300 + (process.pid % 500);
 
@@ -34,6 +35,31 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 // ---------------------------------------------------------------------------
 // Static database validation (no browser required)
 // ---------------------------------------------------------------------------
+function validateUserscriptMetadata() {
+  section('Userscript metadata');
+  const header = userScript.split(/\r?\n/).slice(0, 30).join('\n');
+  const headerVersion = (header.match(/^\/\/ @version[ \t]+(\S+)/m) || [])[1];
+  const runtimeVersion = (userScript.match(/const VERSION = '([^']+)';/) || [])[1];
+  check('userscript header and runtime VERSION match semver',
+    /^\d+\.\d+\.\d+$/.test(headerVersion || '') && headerVersion === runtimeVersion,
+    JSON.stringify({ headerVersion, runtimeVersion }));
+
+  const rawInstallUrl = 'https://raw.githubusercontent.com/kijnreyyca-bot/DarkMode/main/Anylanguage%20to%20English/anylanguage-to-english.user.js';
+  const updateUrl = (header.match(/^\/\/ @updateURL[ \t]+(\S+)/m) || [])[1];
+  const downloadUrl = (header.match(/^\/\/ @downloadURL[ \t]+(\S+)/m) || [])[1];
+  check('@updateURL and @downloadURL point at the raw GitHub userscript',
+    updateUrl === rawInstallUrl && downloadUrl === rawInstallUrl,
+    JSON.stringify({ updateUrl, downloadUrl }));
+
+  const grants = ['GM_xmlhttpRequest', 'GM_getValue', 'GM_setValue', 'unsafeWindow'];
+  const connects = ['raw.githubusercontent.com', 'api.mymemory.translated.net', 'translate.googleapis.com'];
+  const missingGrants = grants.filter(grant => !new RegExp('^// @grant[ \\t]+' + grant + '$', 'm').test(header));
+  const missingConnects = connects.filter(host => !new RegExp('^// @connect[ \\t]+' + host.replace(/\./g, '\\.') + '$', 'm').test(header));
+  check('script metadata declares the required grants and @connect hosts',
+    missingGrants.length === 0 && missingConnects.length === 0,
+    JSON.stringify({ missingGrants, missingConnects }));
+}
+
 function validateDatabases() {
   section('Database validation');
   const indexPath = path.join(projectDir, 'index.txt');
@@ -590,7 +616,7 @@ async function runBrowserTests() {
     check('no dictionaries are marked loaded', Array.isArray(stats.loadedDictionaries) && stats.loadedDictionaries.length === 0, JSON.stringify(stats.loadedDictionaries));
 
     const report = await page.cdp.eval('window.__anyLang.getReport()');
-    check('public API exposes version and expected report fields', report.script === 'AnyLanguage to English' && report.version === '1.0.0' && report.url.includes('english.html'));
+    check('public API exposes version and expected report fields', report.script === 'AnyLanguage to English' && report.version === scriptVersion && report.url.includes('english.html'));
     check('report lists all 63 available languages from index.txt', report.availableLanguages.length === 63, 'count=' + report.availableLanguages.length);
     check('report has no errors on the English page', Array.isArray(report.errors) && report.errors.length === 0, JSON.stringify(report.errors));
     check('status reports idle / no foreign text detected', report.status.code === 'idle' && /No foreign text detected/i.test(report.status.text), JSON.stringify(report.status));
@@ -1225,6 +1251,7 @@ async function runBrowserTests() {
 }
 
 try {
+  validateUserscriptMetadata();
   validateDatabases();
   await runBrowserTests();
 } catch (err) {
