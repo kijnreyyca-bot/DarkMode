@@ -1,6 +1,6 @@
 # Pure Black — Adaptive Dark Theme
 
-`pure-black.user.js` is a single Tampermonkey userscript (v2.0.1) that converts unwanted page colors to a dark palette - absolute black (`#000000`) by default - while preserving readable contrast, accents, controls, native dark themes, and all media. It needs no extension conversion, external server, build step, or dependencies.
+`pure-black.user.js` is a single Tampermonkey userscript that converts unwanted page colors to a dark palette - absolute black (`#000000`) by default - while preserving readable contrast, accents, controls, native dark themes, and all media. It needs no extension conversion, external server, build step, or dependencies.
 
 ## Install
 

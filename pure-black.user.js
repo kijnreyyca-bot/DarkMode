@@ -17,6 +17,9 @@
 // @updateURL    https://raw.githubusercontent.com/kijnreyyca-bot/DarkMode/main/pure-black.user.js
 // ==/UserScript==
 
+// Updates are published from:
+// https://raw.githubusercontent.com/kijnreyyca-bot/DarkMode/main/pure-black.user.js
+
 /*
  * Pure Black works in layers:
  *   1. detect the page's native theme (light, dark, or blackout override);
