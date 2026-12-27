@@ -896,6 +896,10 @@
     'svg', 'math', 'canvas', 'iframe', 'object', 'embed', 'video', 'audio', 'head',
     '[translate="no"]', '.notranslate',
     '[contenteditable]:not([contenteditable="false"])',
+    // Caption overlays must keep their original timing, styling and text.
+    // YouTube renders captions in .ytp-caption-* elements and may update them
+    // at any time while a video plays.
+    '.ytp-caption-window-container', '[class*="ytp-caption"]', '.caption-window', '.captions-text',
     '[data-anylang-ui]', '[data-anylang-ignore]', '#anylang-root'
   ].join(',');
 

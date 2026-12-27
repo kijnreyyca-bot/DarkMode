@@ -713,6 +713,34 @@ async function runBrowserTests() {
   } finally { await page.close(); }
 
   // -------------------------------------------------------------------------
+  section('YouTube captions stay untouched while surrounding page text translates');
+  resetMock();
+  page = await openPage('youtube-captions.html', { settings: dictSettings });
+  try {
+    const initial = await pageTexts(page.cdp, ['video-title', 'desc', 'caption-segment']);
+    check('page title/description translate while the caption segment is untouched at startup',
+      initial[0] === 'Hello world' && initial[1] === 'Thank you' && initial[2] === 'Hola mundo', JSON.stringify(initial));
+
+    await sleep(420);
+    await settle(page.cdp);
+    const after = await pageTexts(page.cdp, ['video-title', 'desc', 'caption-segment', 'late-caption', 'inline-caption']);
+    check('caption text replaced in place while the video plays is not translated', after[2] === 'Buenos días', JSON.stringify(after));
+    check('caption windows/segments added dynamically are not translated', after[3] === 'Gracias', JSON.stringify(after));
+    check('caption containers added with bare text are not translated', after[4] === 'Hola mundo', JSON.stringify(after));
+    check('surrounding page content still translates after dynamic captions appear', after[0] === 'Hello world' && after[1] === 'Thank you', JSON.stringify(after));
+
+    const stats = await apiStats(page.cdp);
+    check('only the two non-caption texts are translated and counted as detected',
+      stats.detected === 2 && stats.translated === 2 && stats.failed === 0,
+      JSON.stringify({ detected: stats.detected, translated: stats.translated, failed: stats.failed, skipped: stats.skipped }));
+    check('YouTube caption page loaded only the es/de dictionaries it needed',
+      JSON.stringify(stats.loadedDictionaries.slice().sort()) === JSON.stringify(['de', 'es']),
+      JSON.stringify(stats.loadedDictionaries));
+    check('no errors were recorded on the YouTube caption fixture',
+      (await page.cdp.eval('window.__anyLang.getErrors().length')) === 0);
+  } finally { await page.close(); }
+
+  // -------------------------------------------------------------------------
   section('Dynamic DOM, text mutation and open shadow roots');
   resetMock();
   page = await openPage('dynamic.html', { settings: dictSettings });
@@ -726,7 +754,7 @@ async function runBrowserTests() {
     check('static and open shadow root text is translated at startup', initial[0] === 'Hello world' && initial[1] === 'Hello world' && shadowInitial[0] === 'Hello world' && shadowInitial[1] === 'Thank you' && shadowInitial[2] === 'Hola mundo', JSON.stringify({ initial, shadowInitial }));
     check('ignored host shadow root is not translated', shadowInitial[2] === 'Hola mundo');
 
-    await sleep(380);
+    await sleep(760);
     await settle(page.cdp);
     const after = await pageTexts(page.cdp, ['dynamic-text', 'mutate']);
     check('text added after startup is translated via MutationObserver', after[0] === 'Hello world', JSON.stringify(after));

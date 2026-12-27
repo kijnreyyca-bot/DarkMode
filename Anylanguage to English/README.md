@@ -36,7 +36,8 @@ and only the specific language file(s) a page actually needs.
   with keyboard shortcut `Alt+Shift+T` and `Escape` to close.
 - Excludes code/pre blocks, inputs, textareas, editable areas, `.notranslate`,
   `translate="no"`, `[data-anylang-ignore]`, SVGs, templates, URLs, email addresses,
-  and numbers.
+  numbers, and **YouTube caption overlays** (static, dynamically added, and text
+  replaced while a video plays).
 - No build step or bundler is required to install the userscript.
 
 ## Installation
@@ -285,7 +286,7 @@ set `CHROME_PATH` to use another location). The runner:
 3. Spawns headless Chrome and injects the real userscript with a local `dbBase` and
    mock endpoints.
 
-Latest result: **158 checks, 158 passed, 0 failed**.
+Latest result: **166 checks, 166 passed, 0 failed**.
 
 The suite covers:
 
@@ -300,6 +301,9 @@ The suite covers:
 - **Exclusions:** pre/code/textarea/inputs/contenteditable/`.notranslate`/
   `translate="no"`/`[data-anylang-ignore]`/SVG/kbd/template, URLs, emails, and numbers
   untouched.
+- **YouTube captions:** caption windows/segments (`.ytp-caption-*`, `.caption-window`,
+  `.captions-text`) stay untouched at startup, when replaced in place during playback,
+  and when added dynamically, while surrounding page text still translates.
 - **Dynamic DOM / shadow DOM:** startup text, open shadow roots, nested shadow roots,
   ignored subtrees, added nodes, replaced text, and no repeated translation passes.
 - **Client-rendered app page:** delayed rendering picked up by MutationObserver.

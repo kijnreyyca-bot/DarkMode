@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AnyLanguage fixture: YouTube captions</title>
+</head>
+<body>
+  <main id="player" class="html5-video-player">
+    <h1 id="video-title">Hola mundo</h1>
+    <p id="desc">Danke</p>
+
+    <!-- Typical YouTube caption overlay markup. -->
+    <div id="caption-container" class="ytp-caption-window-container">
+      <div id="caption-window" class="caption-window">
+        <span id="captions-text" class="captions-text">
+          <span id="caption-segment" class="ytp-caption-segment">Hola mundo</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Containers populated by the script below. -->
+    <div id="generated-caption" class="ytp-caption-window-container"></div>
+    <div id="caption-element-host"></div>
+  </main>
+  <script>
+    // Captions are replaced and added dynamically while a video plays.
+    setTimeout(() => {
+      document.getElementById('caption-segment').textContent = 'Buenos días';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'ytp-caption-window-container';
+      const win = document.createElement('div');
+      win.className = 'caption-window';
+      const txt = document.createElement('span');
+      txt.className = 'captions-text';
+      const seg = document.createElement('span');
+      seg.className = 'ytp-caption-segment';
+      seg.id = 'late-caption';
+      seg.textContent = 'Gracias';
+      txt.appendChild(seg);
+      win.appendChild(txt);
+      wrap.appendChild(win);
+      document.getElementById('generated-caption').appendChild(wrap);
+
+      const inline = document.createElement('div');
+      inline.className = 'ytp-caption-window-container';
+      inline.id = 'inline-caption';
+      inline.textContent = 'Hola mundo';
+      document.getElementById('caption-element-host').appendChild(inline);
+    }, 220);
+  </script>
+</body>
+</html>
