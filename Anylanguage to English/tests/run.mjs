@@ -767,6 +767,41 @@ async function runBrowserTests() {
   } finally { await page.close(); }
 
   // -------------------------------------------------------------------------
+  section('YouTube titles stay in their original language while other text translates');
+  resetMock();
+  page = await openPage('youtube-titles.html', { settings: dictSettings });
+  try {
+    const initial = await pageTexts(page.cdp, [
+      'watch-title', 'legacy-watch-title', 'video-title', 'lockup-title', 'short-title',
+      'player-title', 'player-title-text', 'description', 'subtitle'
+    ]);
+    check('watch, feed, Shorts and player titles are untouched at startup',
+      JSON.stringify(initial.slice(0, 7)) === JSON.stringify(['Hola mundo', 'Buenas noches', 'Buenos días', 'Gracias', 'Hola mundo', 'Hola mundo', 'Gracias']),
+      JSON.stringify(initial.slice(0, 7)));
+    check('non-title text on the YouTube title fixture still translates',
+      initial[7] === 'Hello world' && initial[8] === 'Thank you', JSON.stringify(initial.slice(7)));
+
+    await page.cdp.eval('window.__changeYoutubeTitles()');
+    await sleep(180);
+    await settle(page.cdp);
+    const after = await pageTexts(page.cdp, ['watch-title', 'video-title', 'late-title', 'late-short-title']);
+    check('titles replaced in place by YouTube navigation stay untranslated',
+      after[0] === 'Buenos días' && after[1] === 'Buenas tardes', JSON.stringify(after.slice(0, 2)));
+    check('video and Shorts titles added by YouTube navigation stay untranslated',
+      after[2] === 'Hola mundo' && after[3] === 'Gracias', JSON.stringify(after.slice(2)));
+
+    const stats = await apiStats(page.cdp);
+    check('only non-title text is translated and counted as detected',
+      stats.detected === 2 && stats.translated === 2 && stats.failed === 0,
+      JSON.stringify({ detected: stats.detected, translated: stats.translated, failed: stats.failed, skipped: stats.skipped }));
+    check('YouTube title page loaded only the es/de dictionaries it needed',
+      JSON.stringify(stats.loadedDictionaries.slice().sort()) === JSON.stringify(['de', 'es']),
+      JSON.stringify(stats.loadedDictionaries));
+    check('no errors were recorded on the YouTube title fixture',
+      (await page.cdp.eval('window.__anyLang.getErrors().length')) === 0);
+  } finally { await page.close(); }
+
+  // -------------------------------------------------------------------------
   section('Dynamic DOM, text mutation and open shadow roots');
   resetMock();
   page = await openPage('dynamic.html', { settings: dictSettings });

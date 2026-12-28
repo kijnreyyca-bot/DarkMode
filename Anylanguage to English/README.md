@@ -36,8 +36,10 @@ and only the specific language file(s) a page actually needs.
   with keyboard shortcut `Alt+Shift+T` and `Escape` to close.
 - Excludes code/pre blocks, inputs, textareas, editable areas, `.notranslate`,
   `translate="no"`, `[data-anylang-ignore]`, SVGs, templates, URLs, email addresses,
-  numbers, and **YouTube caption overlays** (static, dynamically added, and text
-  replaced while a video plays).
+  numbers, **YouTube caption overlays** (static, dynamically added, and text
+  replaced while a video plays), and **YouTube video titles** (watch page, feed,
+  search/playlist lockups, Shorts, and the player/embed title overlay, including
+  titles replaced or added during single-page navigation).
 - No build step or bundler is required to install the userscript.
 
 ## Installation
@@ -321,7 +323,7 @@ set `CHROME_PATH` to use another location). The runner:
 3. Spawns headless Chrome and injects the real userscript with a local `dbBase` and
    mock endpoints.
 
-Latest result: **169 checks, 169 passed, 0 failed**.
+Latest result: **176 checks, 176 passed, 0 failed**.
 
 The suite covers:
 
@@ -341,6 +343,9 @@ The suite covers:
 - **YouTube captions:** caption windows/segments (`.ytp-caption-*`, `.caption-window`,
   `.captions-text`) stay untouched at startup, when replaced in place during playback,
   and when added dynamically, while surrounding page text still translates.
+- **YouTube titles:** watch-page, feed/search/playlist lockup, Shorts, and player/embed
+  titles stay in their original language at startup, when replaced in place, and when
+  added during navigation; non-title page text still translates.
 - **Dynamic DOM / shadow DOM:** startup text, open shadow roots, nested shadow roots,
   ignored subtrees, added nodes, replaced text, and no repeated translation passes.
 - **Client-rendered app page:** delayed rendering picked up by MutationObserver.
@@ -394,6 +399,8 @@ The suite covers:
 - Closed shadow roots, cross-origin iframes (`@noframes`), canvas-rendered text,
   images, and text in non-DOM formats are not translated. Open shadow roots and dynamic
   DOM changes are handled.
+- YouTube video titles and caption overlays are intentionally left in their original
+  language.
 - A page that intentionally overwrites text with translated text or runs its own
   translation can conflict with this script; use **Show original** or disable it on
   that site.

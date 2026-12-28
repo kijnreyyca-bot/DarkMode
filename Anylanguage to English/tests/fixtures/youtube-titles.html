@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AnyLanguage fixture: YouTube titles</title>
+</head>
+<body>
+  <ytd-app>
+  <main id="player" class="html5-video-player">
+    <!-- Watch page title (current layout). -->
+    <div id="watch">
+      <ytd-watch-metadata>
+        <div id="title">
+          <h1><yt-formatted-string id="watch-title">Hola mundo</yt-formatted-string></h1>
+        </div>
+      </ytd-watch-metadata>
+
+      <!-- Older watch layout kept for compatibility. -->
+      <ytd-video-primary-info-renderer>
+        <div id="title">
+          <h1><yt-formatted-string id="legacy-watch-title">Buenas noches</yt-formatted-string></h1>
+        </div>
+      </ytd-video-primary-info-renderer>
+
+      <!-- Non-title page text must still be translated. -->
+      <div id="description">Hola mundo</div>
+      <p id="subtitle">Danke</p>
+    </div>
+
+    <!-- Feed/search/playlist titles. -->
+    <div id="feed">
+      <a id="video-title-link" href="/watch?v=feed">
+        <yt-formatted-string id="video-title">Buenos días</yt-formatted-string>
+      </a>
+
+      <div class="yt-lockup-metadata-view-model__title">
+        <a class="yt-lockup-metadata-view-model__title-link" href="/watch?v=lockup">
+          <span id="lockup-title" class="yt-lockup-metadata-view-model__title-text">Gracias</span>
+        </a>
+      </div>
+
+      <div class="shortsLockupViewModelHostMetadataTitle">
+        <a href="/shorts/xyz"><span id="short-title">Hola mundo</span></a>
+      </div>
+    </div>
+
+    <!-- Player/embed title overlay. -->
+    <div class="ytp-title">
+      <a class="ytp-title-link" href="/watch?v=feed">
+        <span id="player-title">Hola mundo</span>
+      </a>
+      <div id="player-title-text" class="ytp-title-text">Gracias</div>
+    </div>
+
+    <!-- Titles added or replaced while navigating the single-page app. -->
+    <div id="dynamic-host"></div>
+  </main>
+  </ytd-app>
+  <script>
+    // Called by the test after the startup checks so timing cannot race them.
+    window.__changeYoutubeTitles = () => {
+      document.getElementById('watch-title').textContent = 'Buenos días';
+      document.getElementById('video-title').textContent = 'Buenas tardes';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'yt-lockup-metadata-view-model__title';
+      const link = document.createElement('a');
+      link.className = 'yt-lockup-metadata-view-model__title-link';
+      link.href = '/watch?v=late';
+      const title = document.createElement('span');
+      title.id = 'late-title';
+      title.className = 'yt-lockup-metadata-view-model__title-text';
+      title.textContent = 'Hola mundo';
+      link.appendChild(title);
+      wrap.appendChild(link);
+      document.getElementById('dynamic-host').appendChild(wrap);
+
+      const shortTitle = document.createElement('h3');
+      shortTitle.id = 'late-short-title';
+      shortTitle.className = 'shortsLockupViewModelHostMetadataTitle';
+      shortTitle.textContent = 'Gracias';
+      document.getElementById('dynamic-host').appendChild(shortTitle);
+    };
+  </script>
+</body>
+</html>

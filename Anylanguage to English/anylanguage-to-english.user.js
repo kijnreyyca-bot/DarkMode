@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AnyLanguage to English
 // @namespace    https://github.com/kijnreyyca-bot/DarkMode
-// @version      1.0.2
+// @version      1.0.3
 // @description  Automatically detects foreign-language text on webpages and translates it to English using Wiktionary-derived language databases loaded on demand, with optional online translation for arbitrary sentences.
 // @author       kijnreyyca-bot
 // @match        *://*/*
@@ -23,7 +23,7 @@
 
   // Keep this in sync with the @version header using tools/bump-version.mjs.
   // The repository workflow auto-bumps the patch version when needed.
-  const VERSION = '1.0.2';
+  const VERSION = '1.0.3';
   const SETTINGS_KEY = 'anylang-settings-v1';
   const DB_BASE_KEY = 'anylang-db-base-v1';
   const DEFAULT_DB_BASE = 'https://raw.githubusercontent.com/kijnreyyca-bot/DarkMode/main/Anylanguage%20to%20English/';
@@ -902,6 +902,17 @@
     // YouTube renders captions in .ytp-caption-* elements and may update them
     // at any time while a video plays.
     '.ytp-caption-window-container', '[class*="ytp-caption"]', '.caption-window', '.captions-text',
+    // Keep YouTube video titles in their original language across watch pages,
+    // feed/search/playlist lockups, Shorts, and the player/embed title overlay.
+    // These selectors are scoped to YouTube markup so generic page titles still work.
+    'ytd-watch-metadata #title', 'ytd-watch-metadata h1',
+    'ytd-video-primary-info-renderer #title', 'ytd-video-primary-info-renderer h1',
+    'ytd-app #video-title', 'ytd-app #video-title-link',
+    'ytm-app #video-title', 'ytm-app #video-title-link', 'yt-formatted-string#video-title',
+    '.yt-lockup-metadata-view-model__title', '.yt-lockup-metadata-view-model__title-link',
+    '.yt-lockup-metadata-view-model__title-text',
+    '[class*="shortsLockupViewModelHostMetadataTitle"]',
+    '.ytp-title', '.ytp-title-link', '.ytp-title-text',
     '[data-anylang-ui]', '[data-anylang-ignore]', '#anylang-root'
   ].join(',');
 
